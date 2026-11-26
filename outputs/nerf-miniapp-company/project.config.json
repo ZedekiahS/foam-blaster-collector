@@ -1,0 +1,66 @@
+{
+  "description": "软弹收藏家公司版",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "软弹收藏家-公司版",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true,
+    "postcss": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "enhance": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "data/catalog.js",
+        "type": "file"
+      },
+      {
+        "value": "data/directory.js",
+        "type": "file"
+      },
+      {
+        "value": "data/normalized-directory.js",
+        "type": "file"
+      },
+      {
+        "value": "data/directory-images.js",
+        "type": "file"
+      },
+      {
+        "value": "data/expanded-models.js",
+        "type": "file"
+      },
+      {
+        "value": "data/release-years.js",
+        "type": "file"
+      },
+      {
+        "value": "data/remote-reference-images.js",
+        "type": "file"
+      }
+    ],
+    "include": []
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

@@ -1,0 +1,146 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createStore, STORAGE_KEY } = require('../miniprogram/core/store');
+
+const catalog = [{ id: 'alpha', variantIds: ['alpha-one'] }, { id: 'beta', variantIds: ['beta-one'] }];
+const clone = value => JSON.parse(JSON.stringify(value));
+function setup() {
+  const adapter = { value: undefined, writes: 0, fail: false,
+    get(key) { assert.equal(key, STORAGE_KEY); return this.value === undefined ? undefined : clone(this.value); },
+    set(key, value) { assert.equal(key, STORAGE_KEY); if (this.fail) throw new Error('storage full'); this.value = clone(value); this.writes++; }
+  };
+  const store = createStore(adapter, catalog);
+  store.saveItem({ modelId: 'alpha', variantId: 'alpha-one', quantity: 2, note: '原有收藏', photos: ['saved://original.jpg'] });
+  return { adapter, store };
+}
+function backup() {
+  const source = setup().store;
+  source.toggleWanted('beta-one');
+  source.saveCollectionSet({ name: '今年目标', targetDate: '2027-01-01', modelIds: ['alpha', 'beta'] });
+  source.saveReview({ modelId: 'alpha', variantId: 'alpha-one', score: 9, text: '私人记录' });
+  return { app: '软弹收藏家', exportedAt: '2026-10-23T12:00:00.000Z', data: source.snapshot() };
+}
+
+test('备份预览不写入，确认后恢复文字与进度，不恢复旧照片路径或论坛字段', () => {
+  const { store, adapter } = setup();
+  const incoming = backup();
+  incoming.data.forum = [{ text: '不能恢复的公开内容' }];
+  incoming.data.items[0].public = true;
+  const text = JSON.stringify(incoming), before = store.snapshot(), writes = adapter.writes;
+  const summary = store.inspectBackup(text);
+  assert.deepEqual(summary, { itemCount: 1, wantedCount: 1, collectionSetCount: 1, reviewCount: 1, photoCount: 1 });
+  assert.deepEqual(store.snapshot(), before);
+  assert.equal(adapter.writes, writes);
+  assert.throws(() => store.restoreBackup(text), /确认/);
+  store.restoreBackup(text, true);
+  const state = store.snapshot();
+  assert.deepEqual(state.items[0].photos, []);
+  assert.equal(state.items[0].note, '原有收藏');
+  assert.equal(state.items[0].public, undefined);
+  assert.equal(state.forum, undefined);
+  assert.equal(state.collectionSets[0].name, '今年目标');
+  assert.equal(state.reviews[0].currentScore, 9);
+  assert.equal(store.stats().itemCount, 2);
+  assert.equal(adapter.writes, writes + 1);
+});
+
+test('坏 JSON、其他应用、未来 schema、错误型号与版本均不能覆盖现有数据', () => {
+  const mutations = [
+    b => { b.app = 'other'; }, b => { b.backupVersion = 2; },
+    b => { b.data.schemaVersion = 99; }, b => { b.data.scope = 'public'; },
+    b => { b.data.items[0].modelId = 'missing'; },
+    b => { b.data.items[0].variantId = 'beta-one'; },
+    b => { b.data.collectionSets[0].modelIds.push('missing'); },
+    b => { b.data.wanted.push('missing'); },
+    b => { b.data.reviews[0].userId = 'other'; }
+  ];
+  const { store, adapter } = setup(), before = store.snapshot(), writes = adapter.writes;
+  const invalid = ['{', '{}', 'null', ...mutations.map(mutate => { const b = backup(); mutate(b); return JSON.stringify(b); })];
+  invalid.forEach(text => {
+    assert.throws(() => store.restoreBackup(text, true), { code: 'INVALID_BACKUP' });
+    assert.deepEqual(store.snapshot(), before);
+    assert.deepEqual(adapter.value, before);
+    assert.equal(adapter.writes, writes);
+  });
+});
+
+test('存储失败时原数据与内存状态均保留，可以重试', () => {
+  const { store, adapter } = setup(), before = store.snapshot(), text = JSON.stringify(backup());
+  adapter.fail = true;
+  assert.throws(() => store.restoreBackup(text, true), { code: 'STORAGE_WRITE_FAILED' });
+  assert.deepEqual(store.snapshot(), before);
+  assert.deepEqual(adapter.value, before);
+  adapter.fail = false;
+  store.restoreBackup(text, true);
+  assert.equal(store.snapshot().wanted.length, 1);
+});
+
+test('新文字备份不含照片路径，并兼容没有收藏集的旧备份', () => {
+  const { store } = setup();
+  const exported = store.exportBackup();
+  assert.equal(exported.backupVersion, 1);
+  assert.equal(exported.photosOmitted, 1);
+  assert.deepEqual(exported.data.items[0].photos, []);
+  assert.equal(JSON.stringify(exported).includes('saved://original.jpg'), false);
+  assert.equal(store.inspectBackup(JSON.stringify(exported)).photoCount, 1);
+  const legacy = backup(); delete legacy.data.collectionSets;
+  store.restoreBackup(JSON.stringify(legacy), true);
+  assert.deepEqual(store.snapshot().collectionSets, []);
+});
+
+function pageHarness(store) {
+  let definition, modal;
+  global.Page = value => { definition = value; };
+  global.getApp = () => ({ store });
+  global.wx = { showModal(options) { modal = options; }, showToast() {} };
+  const path = require.resolve('../miniprogram/pages/about/about');
+  delete require.cache[path]; require(path);
+  const page = Object.assign({}, definition, { data: clone(definition.data), setData(values) { Object.assign(this.data, values); } });
+  return { page, modal: () => modal };
+}
+
+test('恢复页面要求确认覆盖，取消不修改；成功后清除输入', () => {
+  const { store, adapter } = setup(), h = pageHarness(store), writes = adapter.writes;
+  h.page.backupInput({ detail: { value: JSON.stringify(backup()) } });
+  h.page.importData();
+  assert.match(h.modal().content, /替换/);
+  assert.match(h.modal().content, /照片/);
+  assert.equal(adapter.writes, writes);
+  h.modal().success({ confirm: false });
+  assert.equal(adapter.writes, writes);
+  h.page.importData(); h.modal().success({ confirm: true });
+  assert.equal(adapter.writes, writes + 1);
+  assert.equal(h.page.data.backupText, '');
+  assert.equal(h.page.data.showImport, false);
+});
+
+test('恢复页面不会用坏备份或读取失败时的空白存储覆盖本机记录', () => {
+  const { store, adapter } = setup(), h = pageHarness(store), writes = adapter.writes;
+  h.page.backupInput({ detail: { value: 'broken' } });
+  h.page.importData();
+  assert.ok(h.page.data.error);
+  assert.equal(h.modal(), undefined);
+  assert.equal(adapter.writes, writes);
+  const broken = pageHarness(null);
+  broken.page.backupInput({ detail: { value: JSON.stringify(backup()) } });
+  broken.page.importData();
+  assert.ok(broken.page.data.error);
+  assert.equal(broken.modal(), undefined);
+});
+
+test('恢复写入失败时页面保留输入以便重试，且不显示成功', () => {
+  const { store, adapter } = setup(), h = pageHarness(store), text = JSON.stringify(backup()), before = store.snapshot();
+  h.page.backupInput({ detail: { value: text } });
+  h.page.setData({ showImport: true });
+  adapter.fail = true;
+  h.page.importData(); h.modal().success({ confirm: true });
+  assert.match(h.page.data.error, /保存到本机失败/);
+  assert.equal(h.page.data.backupText, text);
+  assert.equal(h.page.data.showImport, true);
+  assert.deepEqual(store.snapshot(), before);
+  adapter.fail = false;
+  h.page.importData(); h.modal().success({ confirm: true });
+  assert.equal(h.page.data.backupText, '');
+  assert.equal(h.page.data.error, '');
+});

@@ -1,0 +1,74 @@
+<view class="page detail-page {{brandClass}}">
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+  <view class="error" wx:if="{{storageError}}">{{storageError}}</view>
+  <block wx:if="{{model}}">
+    <view class="product-hero">
+      <view class="hero-topline"><view><text class="brand-detail-label">{{brand.shortLabel}}</text><text class="series-label">{{model.series}}</text></view></view>
+      <view class="product-stage">
+        <image wx:if="{{activeImage}}" class="official-cover" src="{{activeImage.displaySrc || activeImage.src}}" mode="aspectFit" bindtap="previewGallery" data-index="{{activeImageIndex}}" data-src="{{activeImage.src}}" bindload="imageLoaded" binderror="galleryError" aria-label="{{model.name}} 产品图片，点击放大"/>
+        <view wx:if="{{!activeImage || imageLoading}}" class="cover-placeholder {{activeImage ? 'image-loading-placeholder' : ''}}"><view class="target-ring"><view class="target-center"/></view><text>{{galleryFailed ? '图片未能加载' : activeImage ? brand.shortLabel : '暂无产品图片'}}</text><button wx:if="{{galleryFailed}}" class="link" bindtap="retryGallery">重新加载</button></view>
+        <text wx:if="{{gallery.length > 1}}" class="gallery-count">{{activeImageIndex + 1}} / {{gallery.length}}</text>
+      </view>
+      <scroll-view wx:if="{{gallery.length > 1}}" class="gallery-strip" scroll-x enhanced show-scrollbar="false" aria-label="{{model.name}} 的更多图片"><view class="gallery-track"><button wx:for="{{gallery}}" wx:key="src" class="gallery-thumb {{index === activeImageIndex ? 'is-active' : ''}}" data-index="{{index}}" bindtap="selectImage" aria-label="查看第 {{index + 1}} 张图片"><image class="gallery-thumb-image" src="{{item.thumbSrc || item.src}}" mode="aspectFit" lazy-load/></button></view></scroll-view>
+      <view class="hero-body"><view class="product-name">{{model.name}}</view><view wx:if="{{model.englishName && model.englishName !== model.name}}" class="english-name">{{model.englishName}}</view></view>
+    </view>
+
+    <view id="detail-tabs" class="detail-tabs">
+      <button class="tab-button {{activeTab === 'info' ? 'is-active' : ''}}" data-tab="info" bindtap="selectTab" aria-label="资料{{activeTab === 'info' ? '，已选中' : ''}}" hover-class="control-pressed">资料</button>
+      <button class="tab-button {{activeTab === 'collection' ? 'is-active' : ''}}" data-tab="collection" bindtap="selectTab" aria-label="我的收藏{{activeTab === 'collection' ? '，已选中' : ''}}" hover-class="control-pressed">我的收藏</button>
+      <button class="tab-button {{activeTab === 'experience' ? 'is-active' : ''}}" data-tab="experience" bindtap="selectTab" aria-label="玩家评分{{activeTab === 'experience' ? '，已选中' : ''}}" hover-class="control-pressed">玩家评分</button>
+    </view>
+
+    <view class="tab-panel" hidden="{{activeTab !== 'info'}}">
+      <view class="content-card play-card">
+        <view class="section-heading"><text class="panel-title">型号资料</text></view>
+        <view wx:if="{{overview}}" class="play-summary">{{overview}}</view>
+        <view wx:if="{{detailFacts.length}}" class="quick-facts"><view wx:for="{{detailFacts}}" wx:key="key" class="quick-fact"><view class="quick-label">{{item.title}}</view><view class="quick-value">{{item.value}}</view></view></view>
+        <view wx:if="{{!overview && !detailFacts.length}}" class="empty-copy">暂无详细参数。</view>
+      </view>
+
+      <view class="content-card disclosure-card">
+        <button class="disclosure-button" bindtap="toggleSection" aria-label="详细参数，{{specsExpanded ? '已展开' : '已折叠'}}" hover-class="control-pressed"><view class="disclosure-text"><view class="panel-title">详细参数</view><view class="disclosure-hint">结构、配置与发行信息</view></view><text class="disclosure-mark">{{specsExpanded ? '−' : '+'}}</text></button>
+        <view wx:if="{{specsExpanded}}" class="disclosure-body">
+          <view wx:if="{{!hasDetails}}" class="empty-copy">暂无详细参数。</view>
+          <view wx:for="{{units}}" wx:key="id" wx:for-item="unit" class="unit-block"><view class="unit-title">{{unit.name}}</view><view wx:for="{{unit.modes}}" wx:key="id" wx:for-item="mode" class="mode-block"><view class="mode-title">{{mode.name}}</view><view class="spec-row" wx:for="{{mode.rows}}" wx:key="key"><view class="spec-key">{{item.title}}</view><view class="spec-value">{{item.value}}</view></view><view wx:if="{{mode.features.length}}" class="feature-tags"><text wx:for="{{mode.features}}" wx:key="*this" class="tag">{{item}}</text></view></view></view>
+          <view wx:if="{{missingDetailCopy}}" class="empty-copy">{{missingDetailCopy}}</view>
+          <view wx:if="{{variantNotes.length}}" class="variant-specs"><view class="unit-title">版本说明</view><view wx:for="{{variantNotes}}" wx:key="key" class="edition-row"><view class="edition-heading"><text>{{item.name}}</text><text>{{item.year ? item.year + ' 年' : ''}}</text></view><view class="edition-meta"><text wx:if="{{item.type}}">{{item.type}}</text><text wx:if="{{item.region}}">{{item.region}}</text><text wx:if="{{item.productCode}}">货号 {{item.productCode}}</text></view><view wx:if="{{item.note}}" class="edition-note">{{item.note}}</view></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="tab-panel" hidden="{{activeTab !== 'collection'}}">
+      <view class="content-card collection-card">
+        <view class="section-heading"><text class="panel-title">{{itemId ? '我的收藏' : '加入我的收藏'}}</text><text class="small-label">私人记录</text></view>
+        <view class="quantity-row"><view><label class="form-label quantity-label" for="quantity">实物数量</label></view><view class="quantity-input-wrap"><input id="quantity" class="input quantity-input" type="number" value="{{quantity}}" data-field="quantity" bindinput="input" bindfocus="formFocus" bindblur="formBlur" maxlength="5"/><text>把</text></view></view>
+        <label class="form-label" for="note">收藏备注</label>
+        <textarea id="note" class="textarea detail-textarea" value="{{note}}" data-field="note" bindinput="input" bindfocus="formFocus" bindblur="formBlur" maxlength="2000" placeholder="入手时间、品相、包装或自己的备注…" cursor-spacing="28"/>
+        <view class="section-heading photo-heading"><text class="form-label">我的实物照片</text><text class="quiet-count">{{photos.length}} / 6</text></view>
+        <view class="photo-grid"><view wx:for="{{photos}}" wx:key="*this" class="photo-tile"><image class="photo" src="{{item}}" mode="aspectFill" lazy-load fade-in="{{false}}" data-path="{{item}}" bindtap="preview" aria-label="实物照片，点击预览"/><button class="photo-remove" data-index="{{index}}" bindtap="removePhoto" hover-class="control-pressed">移除</button></view></view>
+        <button class="add-photo-button" loading="{{photoBusy}}" disabled="{{photoBusy || photos.length >= 6 || !canWrite}}" bindtap="addPhoto" hover-class="control-pressed"><text class="add-symbol">+</text><text>{{photoBusy ? '正在保存照片' : photos.length ? '继续添加照片' : '添加实物照片'}}</text></button>
+        <view class="fine-print">收藏备注和实物照片仅自己可见。最多 6 张照片。</view>
+      </view>
+    </view>
+
+    <view class="tab-panel" hidden="{{activeTab !== 'experience'}}">
+      <view class="content-card experience-card">
+        <view class="section-heading"><text class="panel-title">玩家评分</text><text wx:if="{{publicCount}}" class="public-count">{{publicCount}} 人评分</text></view>
+        <view class="public-score" wx:if="{{publicCount}}"><view class="public-average">{{publicAverage}}<text> / 10</text></view><view class="supporting-copy">来自玩家公开体验</view></view>
+        <view wx:elif="{{publicState === 'loading'}}" class="empty-copy">正在加载玩家评分…</view>
+        <view wx:elif="{{publicState === 'ready'}}" class="empty-copy">还没有玩家评分，来写第一条。</view>
+        <view wx:else class="empty-copy">暂时无法加载玩家评分，请稍后重试。</view>
+
+        <view class="score-editor"><view class="section-heading"><text class="form-label">{{review ? '更新我的评分' : '我给它几分？'}}</text><view class="score-value">{{score}}<text> / 10</text></view></view><slider min="1" max="10" step="1" value="{{score}}" activeColor="#1753c3" backgroundColor="#dbe5f5" block-color="#1753c3" block-size="24" bindchange="score"/><view class="score-endpoints"><text>1 分 · 不满意</text><text>10 分 · 很喜欢</text></view></view>
+        <label class="form-label" for="review-text">使用体验</label>
+        <textarea id="review-text" class="textarea detail-textarea" value="{{reviewText}}" data-field="reviewText" bindinput="input" bindfocus="formFocus" bindblur="formBlur" maxlength="600" placeholder="上手感受、玩法、优点和遇到的问题…" cursor-spacing="28"/>
+        <view class="fine-print field-hint">发布评分会自动把这款加入“我的收藏”。体验会公开给其他玩家。</view>
+        <button class="primary form-submit" loading="{{publishing}}" disabled="{{!canWrite || publishing}}" bindtap="saveReview" hover-class="control-pressed">{{review ? '更新评分与体验' : '发布评分与体验'}}</button>
+
+        <view wx:if="{{publicComments.length}}" class="public-comments"><view class="subsection-title">玩家体验</view><view wx:for="{{publicComments}}" wx:key="id" class="public-comment"><view class="comment-heading"><text>{{item.mine ? '我的评价' : '玩家评价'}}</text><text class="comment-score">{{item.score}} / 10</text></view><view class="review-text">{{item.text}}</view><view wx:if="{{item.date}}" class="history-date">{{item.date}}</view></view></view>
+      </view>
+    </view>
+
+    <view wx:if="{{!formFocused}}" class="detail-action-bar"><view class="action-bar-inner"><button class="wanted-button {{wanted ? 'is-wanted' : ''}}" disabled="{{!canWrite || !selectedVariant}}" bindtap="toggleWanted" hover-class="control-pressed">{{wanted ? '已加入想收' : '加入想收'}}</button><button class="collection-button" disabled="{{!canWrite || photoBusy}}" loading="{{photoBusy}}" bindtap="collectionAction" hover-class="control-pressed">{{activeTab === 'collection' ? itemId ? '保存修改' : '保存收藏' : itemId ? '查看收藏' : '记入收藏'}}</button></view></view>
+  </block>
+</view>

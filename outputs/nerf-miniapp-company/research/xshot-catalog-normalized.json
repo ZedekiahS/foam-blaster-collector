@@ -1,0 +1,3101 @@
+{
+  "generatedAt": "2026-09-17",
+  "scope": {
+    "brand": "ZURU XSHOT",
+    "includes": [
+      "foam-dart launchers",
+      "foam-round launchers",
+      "historical foam-arrow launchers",
+      "Hyper Gel launchers"
+    ],
+    "excludes": [
+      "water-only blasters",
+      "non-firing Role Play props",
+      "masks",
+      "ammunition and accessories sold without a launcher"
+    ],
+    "defaultProjectileKinds": [
+      "foam-dart",
+      "foam-round"
+    ],
+    "note": "This is a defensible research snapshot, not a claim of exhaustive historical completeness. Null product codes or years mean no sufficiently strong source was found."
+  },
+  "models": [
+    {
+      "id": "xshot-dual",
+      "name": "Dual",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Zombie",
+      "ammo": "XSHOT foam darts and XSHOT discs",
+      "projectileKind": "foam-dart",
+      "firstYear": 2011,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Dual",
+        "https://nerf.fandom.com/wiki/X-Shot"
+      ],
+      "versions": [
+        {
+          "id": "xshot-dual-2011",
+          "name": "Dual (2011 original)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dual"
+          ]
+        },
+        {
+          "id": "xshot-dual-air-zone-2012",
+          "name": "Air Zone X-Shot Dual",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dual"
+          ]
+        },
+        {
+          "id": "xshot-dual-excel-2013",
+          "name": "Excel Dual",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dual_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-dual-zombie-2013",
+          "name": "Zombie Dual",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dual_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-dual-2-pack",
+          "name": "2x Dual set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dual_(X-Shot_Excel)"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-micro",
+      "name": "Micro",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Girl / Pink / Zombie",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2013,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Micro"
+      ],
+      "versions": [
+        {
+          "id": "xshot-micro-2013",
+          "name": "Micro (2013)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Micro"
+          ]
+        },
+        {
+          "id": "xshot-micro-excel-2013",
+          "name": "Excel Micro",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Micro_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-micro-girl-2013",
+          "name": "X-Shot Girl Micro / Pink Series Mini",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Micro_(X-Shot_Girl)"
+          ]
+        },
+        {
+          "id": "xshot-micro-zombie-2013",
+          "name": "Zombie Micro",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Micro_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-micro-ninja-stealth-2019",
+          "name": "Ninja Stealth",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stealth_(X-Shot_Ninja)"
+          ]
+        },
+        {
+          "id": "xshot-micro-excel-current",
+          "name": "Excel Micro",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-micro-2-current",
+          "name": "Excel Micro 2.0",
+          "type": "retailer-named-generation",
+          "region": "US",
+          "retailer": "Target",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-94882653"
+          ]
+        },
+        {
+          "id": "xshot-micro-2-pack",
+          "name": "2x Micro set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-stalker",
+      "name": "Stalker",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Zombie / Girl / Pink",
+      "ammo": "XSHOT foam arrows",
+      "projectileKind": "foam-arrow",
+      "firstYear": 2012,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Stalker",
+        "https://nerf.fandom.com/wiki/Artemis"
+      ],
+      "versions": [
+        {
+          "id": "xshot-stalker-2012",
+          "name": "Stalker (2012)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stalker"
+          ]
+        },
+        {
+          "id": "xshot-stalker-excel-2013",
+          "name": "Excel Stalker",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stalker_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-stalker-zombie-2013",
+          "name": "Zombie Stalker",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stalker_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-stalker-artemis-2013",
+          "name": "X-Shot Girl Artemis",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Artemis"
+          ]
+        },
+        {
+          "id": "xshot-stalker-angel-fire-2014",
+          "name": "Pink Series Angel Fire",
+          "type": "renamed-colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Artemis"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-sidewinder",
+      "name": "Sidewinder",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT",
+      "ammo": "XSHOT foam darts / water",
+      "projectileKind": "foam-dart",
+      "firstYear": 2011,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Sidewinder_(X-Shot)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-sidewinder-2011",
+          "name": "Sidewinder",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Sidewinder_(X-Shot)"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-stealth-2011",
+      "name": "Stealth (2011)",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT",
+      "ammo": "XSHOT foam darts / water",
+      "projectileKind": "foam-dart",
+      "firstYear": 2011,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Stealth"
+      ],
+      "versions": [
+        {
+          "id": "xshot-stealth-2011-original",
+          "name": "Stealth",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stealth"
+          ]
+        },
+        {
+          "id": "xshot-stealth-air-zone",
+          "name": "Air Zone Stealth",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stealth"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-thundershot",
+      "name": "Thundershot",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT",
+      "ammo": "shelled XSHOT foam darts / water",
+      "projectileKind": "foam-dart",
+      "firstYear": 2011,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Thundershot"
+      ],
+      "versions": [
+        {
+          "id": "xshot-thundershot-2011",
+          "name": "Thundershot",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Thundershot"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-turbo-fire-legacy",
+      "name": "Turbo-Fire (legacy)",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Zombie",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2011,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Turbo-Fire"
+      ],
+      "versions": [
+        {
+          "id": "xshot-turbo-fire-2011",
+          "name": "Turbo-Fire (2011)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo-Fire"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-excel-2013",
+          "name": "Excel Turbo-Fire",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo-Fire_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-zombie-2013",
+          "name": "Zombie Turbo-Fire",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo-Fire_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-air-zone",
+          "name": "Air Zone Turbo-Fire",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo-Fire"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-vigilante",
+      "name": "Vigilante",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Zombie",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2012,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Vigilante"
+      ],
+      "versions": [
+        {
+          "id": "xshot-vigilante-2012",
+          "name": "Vigilante (2012)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Vigilante"
+          ]
+        },
+        {
+          "id": "xshot-vigilante-excel-2013",
+          "name": "Excel Vigilante",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Vigilante_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-vigilante-zombie-2013",
+          "name": "Zombie Vigilante",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Vigilante_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-vigilante-2018",
+          "name": "Vigilante (2018 redesign)",
+          "type": "redesign",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Vigilante_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-vigilante-current",
+          "name": "Excel Vigilante",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-vigilante-micro-pack",
+          "name": "Vigilante & Micro set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-xcess",
+      "name": "Xcess",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT / Excel / Zombie",
+      "ammo": "XSHOT foam darts; early versions also fire XSHOT discs",
+      "projectileKind": "foam-dart",
+      "firstYear": 2012,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Xcess"
+      ],
+      "versions": [
+        {
+          "id": "xshot-xcess-2012",
+          "name": "Xcess (2012)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Xcess"
+          ]
+        },
+        {
+          "id": "xshot-xcess-excel-2013",
+          "name": "Excel Xcess",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Xcess_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-xcess-zombie-2013",
+          "name": "Zombie Xcess",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Xcess_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-xcess-2018",
+          "name": "Xcess (2018 redesign)",
+          "type": "redesign",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Xcess_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-xcess-current",
+          "name": "Excel Xcess",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-xcess-2-pack",
+          "name": "2x Xcess set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hurricane",
+      "name": "Hurricane",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2015,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Hurricane"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hurricane-2015",
+          "name": "Hurricane (2015)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Hurricane"
+          ]
+        },
+        {
+          "id": "xshot-hurricane-current",
+          "name": "Excel Hurricane Clip Blaster",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-bug-attack-rapid-fire",
+      "name": "Bug Attack Rapid Fire",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack",
+      "ammo": "Bug foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2015,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Rapid_Fire"
+      ],
+      "versions": [
+        {
+          "id": "xshot-bug-rapid-fire-2015",
+          "name": "Rapid Fire",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Rapid_Fire"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-bug-attack-eliminator",
+      "name": "Bug Attack Eliminator",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack",
+      "ammo": "Bug foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2015,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Eliminator_(Bug_Attack)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-bug-eliminator-2015",
+          "name": "Eliminator",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Eliminator_(Bug_Attack)"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-bug-attack-crossbow",
+      "name": "Bug Attack Crossbow",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack",
+      "ammo": "Bug foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2017,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Crossbow_(Bug_Attack)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-bug-crossbow-2017",
+          "name": "Crossbow",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Crossbow_(Bug_Attack)"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-bug-blaster-bow",
+      "name": "Bug Blaster Bow",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack",
+      "ammo": "Bug Blaster foam arrow",
+      "projectileKind": "foam-arrow",
+      "firstYear": 2015,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Bug_Blaster_Bow",
+        "https://blasterhub.com/2016/07/xshot-zuru-free-giveaway-exclusive/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-bug-blaster-bow-original",
+          "name": "Bug Blaster Bow / Attack Bow",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Bug_Blaster_Bow"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "xshot-bug-attack-predator-tk3",
+      "name": "Bug Attack Predator TK-3",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack",
+      "ammo": "Bug foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": null,
+      "status": "historical",
+      "sourceUrls": [
+        "https://www.target.com.au/p/x-shot-bug-attack-tk-3-predator-blaster-by-zuru/60509024"
+      ],
+      "versions": [
+        {
+          "id": "xshot-bug-attack-predator-tk3-au",
+          "name": "Predator TK-3",
+          "type": "retailer-evidenced-version",
+          "region": "Australia",
+          "retailer": "Target Australia",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.target.com.au/p/x-shot-bug-attack-tk-3-predator-blaster-by-zuru/60509024"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "xshot-reflex-revolver-tk6",
+      "name": "Reflex Revolver TK-6",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2016,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Reflex_Revolver_TK-6"
+      ],
+      "versions": [
+        {
+          "id": "xshot-reflex-revolver-tk6-2016",
+          "name": "Reflex Revolver TK-6 / Reflex 6",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_Revolver_TK-6"
+          ]
+        },
+        {
+          "id": "xshot-reflex-revolver-rapid-fury",
+          "name": "Rapid Fury",
+          "type": "performance-variant",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_Revolver_TK-6"
+          ]
+        },
+        {
+          "id": "xshot-reflex-revolver-playtive",
+          "name": "Playtive Reflex Revolver",
+          "type": "retailer-rebrand",
+          "region": "Germany",
+          "retailer": "Lidl",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_Revolver_TK-6"
+          ]
+        },
+        {
+          "id": "xshot-reflex-revolver-double-pack",
+          "name": "Reflex Revolver TK-6 Double Pack",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-max-attack",
+      "name": "Max Attack",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2016,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Max_Attack"
+      ],
+      "versions": [
+        {
+          "id": "xshot-max-attack-2016",
+          "name": "Max Attack (2016)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Max_Attack"
+          ]
+        },
+        {
+          "id": "xshot-max-attack-2018",
+          "name": "Max Attack (2018 update)",
+          "type": "redesign",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Max_Attack_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-max-attack-current",
+          "name": "Excel Max Attack",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-max-attack-hurricane-pack",
+          "name": "Max Attack & Hurricane set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        },
+        {
+          "id": "xshot-max-attack-hurricane-promo-pack",
+          "name": "Promo Pack Large Max Attack & Hurricane",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-regenerator",
+      "name": "Regenerator",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Ninja",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2017,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Regenerator"
+      ],
+      "versions": [
+        {
+          "id": "xshot-regenerator-2017",
+          "name": "Regenerator / Reformer（2017 初版）",
+          "type": "original",
+          "region": null,
+          "year": 2017,
+          "retailer": null,
+          "productCode": null,
+          "regionNote": "尚未找到中国大陆独立版本证据；不能仅凭配色推断中外性能差异。",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Regenerator"
+          ]
+        },
+        {
+          "id": "xshot-regenerator-ninja-justice-2019",
+          "name": "Ninja Justice（2019 蓝黄联名配色）",
+          "type": "licensed-series-version",
+          "region": null,
+          "year": 2019,
+          "retailer": null,
+          "productCode": null,
+          "regionNote": "现有来源证明其为 Regenerator 的 Ninja 联名换装；发行市场仍待核。",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Justice"
+          ]
+        },
+        {
+          "id": "xshot-regenerator-current",
+          "name": "Excel Regenerator（后续白色系配色）",
+          "type": "current-series-version",
+          "region": null,
+          "yearUnknown": true,
+          "retailer": null,
+          "productCode": null,
+          "regionNote": "现有来源支持后续配色／再版关系，未核到独立中国大陆性能版本。",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/",
+            "https://nerf.fandom.com/wiki/Regenerator"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-turbo-advance",
+      "name": "Turbo Advance",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2017,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Turbo_Advance"
+      ],
+      "versions": [
+        {
+          "id": "xshot-turbo-advance-2017",
+          "name": "Turbo Advance",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo_Advance"
+          ]
+        },
+        {
+          "id": "xshot-turbo-advance-adventure-force",
+          "name": "Adventure Force Super Drum",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo_Advance"
+          ]
+        },
+        {
+          "id": "xshot-turbo-advance-royale",
+          "name": "Royale Turbo Advance",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo_Advance"
+          ]
+        },
+        {
+          "id": "xshot-turbo-advance-current",
+          "name": "Excel Turbo Advance",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-mk3",
+      "name": "MK 3",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2017,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/MK_3"
+      ],
+      "versions": [
+        {
+          "id": "xshot-barrel-breaker-tk3-2017",
+          "name": "Barrel Breaker TK-3",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Barrel_Breaker_TK-3"
+          ]
+        },
+        {
+          "id": "xshot-mk3-2018",
+          "name": "MK 3 / Tek 3",
+          "type": "redesign",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK_3"
+          ]
+        },
+        {
+          "id": "xshot-mk3-playtive",
+          "name": "Playtive MK 3 two-pack",
+          "type": "retailer-bundle",
+          "region": "Germany",
+          "retailer": "Lidl",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK_3"
+          ]
+        },
+        {
+          "id": "xshot-mk3-current",
+          "name": "Excel MK 3",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-mk3-two-pack",
+          "name": "2x MK 3 set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        },
+        {
+          "id": "xshot-mk3-four-pack",
+          "name": "4x Tek 3 Shotgun Shootout Set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-fury-4",
+      "name": "Fury 4",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Ninja",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2018,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Fury_4"
+      ],
+      "versions": [
+        {
+          "id": "xshot-fury-4-2018",
+          "name": "Fury 4",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36185",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Fury_4",
+            "https://manuals.plus/asin/B07DG1276T.pdf"
+          ]
+        },
+        {
+          "id": "xshot-fury-4-ninja-no-rez",
+          "name": "Ninja No Rez",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/No_Rez"
+          ]
+        },
+        {
+          "id": "xshot-fury-4-current",
+          "name": "Excel Fury 4",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-recoil-kickback",
+      "name": "Recoil / Kickback",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Royale",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2018,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Recoil"
+      ],
+      "versions": [
+        {
+          "id": "xshot-recoil-2018",
+          "name": "Recoil / Kickback / Pulse",
+          "type": "original-and-aliases",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Recoil"
+          ]
+        },
+        {
+          "id": "xshot-recoil-adventure-force",
+          "name": "Adventure Force Hypershot / Recoil",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Recoil"
+          ]
+        },
+        {
+          "id": "xshot-kickback-playtive",
+          "name": "Playtive Kick Back",
+          "type": "retailer-rebrand",
+          "region": "Germany",
+          "retailer": "Lidl",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Recoil"
+          ]
+        },
+        {
+          "id": "xshot-kickback-royale-2021",
+          "name": "Royale Kickback",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Kickback_(Royale)"
+          ]
+        },
+        {
+          "id": "xshot-kickback-current",
+          "name": "Excel Kickback",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-reflex-6",
+      "name": "Reflex 6 (2018)",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Royale",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2018,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Reflex_6_(2018)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-reflex-6-2018",
+          "name": "Reflex 6 (2018)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_6_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-adventure-force",
+          "name": "Adventure Force Destroyer",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_6_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-playtive",
+          "name": "Playtive Reflex 6",
+          "type": "retailer-rebrand",
+          "region": "Germany",
+          "retailer": "Lidl",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_6_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-gendarmerie",
+          "name": "Gendarmerie Nationale promotional colorway",
+          "type": "regional-colorway",
+          "region": "France",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_6_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-royale-2021",
+          "name": "Royale Reflex 6",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Reflex_6_(Royale)"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-current",
+          "name": "Excel Reflex 6",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-reflex-6-bundles",
+          "name": "Reflex 6 multi-packs and Ultimate Shootout Packs",
+          "type": "bundle-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hawk-eye",
+      "name": "Hawk Eye",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Zombie / Ninja / Royale",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2013,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Hawk_Eye_(2018)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-scope-excel-2013",
+          "name": "Excel Scope",
+          "type": "original-lineage",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scope_(X-Shot_Excel)"
+          ]
+        },
+        {
+          "id": "xshot-scope-zombie-2013",
+          "name": "Zombie Scope",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scope_(X-Shot_Zombie)"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-classic",
+          "name": "Hawk Eye (classic)",
+          "type": "series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Hawk_Eye"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-2018",
+          "name": "Hawk Eye (2018 redesign)",
+          "type": "redesign",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Hawk_Eye_(2018)"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-ninja-quick-scope",
+          "name": "Ninja Quick Scope",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quick_Scope"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-royale",
+          "name": "Royale Hawk Eye",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": "800973839",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Hawk_Eye_(Royale)"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-current",
+          "name": "Excel Hawk Eye",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-hawk-eye-micro-pack",
+          "name": "2x Hawk Eye & 2x Micro set",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-turbo-fire-2019",
+      "name": "Turbo Fire (2019)",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Ninja",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2019,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Turbo_Fire_(2019)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-turbo-fire-2019-original",
+          "name": "Turbo Fire (2019)",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo_Fire_(2019)"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-ninja-turbo-strike",
+          "name": "Ninja Turbo Strike",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Turbo_Strike"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-current",
+          "name": "Excel Turbo Fire",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-turbo-fire-combo",
+          "name": "Turbo Combo / Turbo Fire, Fury 4 & Micro sets",
+          "type": "bundle-group",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-dark-angel-bow",
+      "name": "Dark Angel Bow & Arrow",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT",
+      "ammo": "Dark Angel foam arrow",
+      "projectileKind": "foam-arrow",
+      "firstYear": 2019,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Dark_Angel_Bow_%26_Arrow",
+        "https://nerf.fandom.com/wiki/X-Shot"
+      ],
+      "versions": [
+        {
+          "id": "xshot-dark-angel-bow-2019",
+          "name": "Dark Angel Bow & Arrow",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dark_Angel_Bow_%26_Arrow"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-max-havoc",
+      "name": "Max Havoc",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2020,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Max_Havoc_(X-Shot)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-max-havoc-2020",
+          "name": "Max Havoc",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Max_Havoc_(X-Shot)"
+          ]
+        },
+        {
+          "id": "xshot-max-havoc-adventure-force",
+          "name": "Adventure Force Max Havoc",
+          "type": "retailer-rebrand",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Max_Havoc_(X-Shot)"
+          ]
+        },
+        {
+          "id": "xshot-max-havoc-current",
+          "name": "Excel Max Havoc",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-crusher",
+      "name": "Crusher",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2020,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Crusher"
+      ],
+      "versions": [
+        {
+          "id": "xshot-crusher-2020",
+          "name": "Crusher",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Crusher"
+          ]
+        },
+        {
+          "id": "xshot-crusher-current",
+          "name": "Excel Crusher",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        },
+        {
+          "id": "xshot-crusher-reflex-bundle",
+          "name": "Crusher & 2x Reflex 6",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-Shot"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-omega",
+      "name": "Omega",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel / Royale",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2020,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Omega"
+      ],
+      "versions": [
+        {
+          "id": "xshot-omega-2020",
+          "name": "Omega",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Omega"
+          ]
+        },
+        {
+          "id": "xshot-omega-royale",
+          "name": "Omega Royale",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Omega"
+          ]
+        },
+        {
+          "id": "xshot-omega-dino-bundle",
+          "name": "Dino Attack Omega & 2x Extinct",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Omega"
+          ]
+        },
+        {
+          "id": "xshot-omega-current",
+          "name": "Excel Omega",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-quick-slide",
+      "name": "Quick-Slide",
+      "brand": "ZURU XSHOT",
+      "series": "Bug Attack / XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2018,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Quick-Slide"
+      ],
+      "versions": [
+        {
+          "id": "xshot-swarm-seeker-2018",
+          "name": "Bug Attack Swarm Seeker",
+          "type": "original-lineage",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Swarm_Seeker"
+          ]
+        },
+        {
+          "id": "xshot-quick-slide-2020",
+          "name": "Quick-Slide",
+          "type": "modified-re-release",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quick-Slide"
+          ]
+        },
+        {
+          "id": "xshot-quick-slide-current",
+          "name": "Excel Quick-Slide",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-dino-striker",
+      "name": "Dino Striker",
+      "brand": "ZURU XSHOT",
+      "series": "Dino Attack",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2020,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/x-shot/dino-attack/",
+        "https://nerf.fandom.com/wiki/Dino_Striker"
+      ],
+      "versions": [
+        {
+          "id": "xshot-dino-striker-2020",
+          "name": "Dino Attack Dino Striker",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "4866",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/x-shot/dino-attack/",
+            "https://nerf.fandom.com/wiki/Dino_Striker"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-claw-hunter",
+      "name": "Claw Hunter",
+      "brand": "ZURU XSHOT",
+      "series": "Dino Attack",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2020,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/x-shot/dino-attack/",
+        "https://nerf.fandom.com/wiki/Claw_Hunter"
+      ],
+      "versions": [
+        {
+          "id": "xshot-claw-hunter-2020",
+          "name": "Dino Attack Claw Hunter",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "4867",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/x-shot/dino-attack/",
+            "https://nerf.fandom.com/wiki/Claw_Hunter"
+          ]
+        },
+        {
+          "id": "xshot-claw-hunter-blue-2022",
+          "name": "Blue Claw Hunter",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Claw_Hunter"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-extinct",
+      "name": "Extinct",
+      "brand": "ZURU XSHOT",
+      "series": "Dino Attack",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2021,
+      "status": "historical",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Extinct"
+      ],
+      "versions": [
+        {
+          "id": "xshot-extinct-2021",
+          "name": "Dino Attack Extinct / Kickback",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Extinct"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-fortress",
+      "name": "Fortress",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/Fortress"
+      ],
+      "versions": [
+        {
+          "id": "xshot-fortress-current",
+          "name": "Excel Fortress",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/",
+            "https://nerf.fandom.com/wiki/Fortress"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-menace",
+      "name": "Menace",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Menace"
+      ],
+      "versions": [
+        {
+          "id": "xshot-menace-skins",
+          "name": "Menace Skins: Alpha Zone, Apocalypse, Beast Out, Camo, Defence Form, Game Over, Scream, Spray Tag, Sonic",
+          "type": "skin-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Menace"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-flux",
+      "name": "Flux",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Flux"
+      ],
+      "versions": [
+        {
+          "id": "xshot-flux-skins",
+          "name": "Flux Skins: Beast Out, Crucifer, Graffiti, Game Over, Ninja X, Reckoning, Striper, Warzone, Zombie Stomper, licensed Poppy Playtime and Sonic designs",
+          "type": "skin-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Flux"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-dread",
+      "name": "Dread",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Dread"
+      ],
+      "versions": [
+        {
+          "id": "xshot-dread-skins",
+          "name": "Dread Skins: Alpha Zone, Boom, Camo, Defence Form, Elektro, K.O., Malice, Sketch, Sonic, Warzone",
+          "type": "skin-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Dread"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-griefer",
+      "name": "Griefer",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Griefer"
+      ],
+      "versions": [
+        {
+          "id": "xshot-griefer-skins",
+          "name": "Griefer Skins: Apocalypse, Beast Out, Camo, Game Over, Graffiti, Shark Thrasher",
+          "type": "skin-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Griefer"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-last-stand",
+      "name": "Last Stand",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2022,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Last_Stand"
+      ],
+      "versions": [
+        {
+          "id": "xshot-last-stand-skins",
+          "name": "Last Stand Skins: Apocalypse, Beast Mode, Defence Form, Dragon, Enigma, FaZe Clan, Graffiti, Game Over, Specter",
+          "type": "skin-group",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Last_Stand"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-lock-blaster",
+      "name": "Lock Blaster",
+      "brand": "ZURU XSHOT",
+      "series": "Skins",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/skins/",
+        "https://nerf.fandom.com/wiki/Lock_Blaster"
+      ],
+      "versions": [
+        {
+          "id": "xshot-lock-blaster-current",
+          "name": "Skins Lock Blaster",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/skins/",
+            "https://nerf.fandom.com/wiki/Lock_Blaster"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-pro-longshot",
+      "name": "Pro Series Longshot",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Pro / Skins",
+      "ammo": "Pro Series full-length and half-length foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/pro-series/",
+        "https://nerf.fandom.com/wiki/Longshot_(X-Shot_Pro)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-pro-longshot-standard",
+          "name": "Pro Series Longshot standard",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/pro-series/"
+          ]
+        },
+        {
+          "id": "xshot-pro-longshot-2-current",
+          "name": "Pro Series Longshot 2.0",
+          "type": "retailer-named-generation",
+          "region": "US",
+          "retailer": "Target",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-95006138"
+          ]
+        },
+        {
+          "id": "xshot-pro-longshot-walcoms7",
+          "name": "WalcomS7 special edition",
+          "type": "limited-colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Longshot_(X-Shot_Pro)"
+          ]
+        },
+        {
+          "id": "xshot-pro-longshot-pacman",
+          "name": "Pac-Man skin",
+          "type": "licensed-skin",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Longshot_(X-Shot_Pro)"
+          ]
+        },
+        {
+          "id": "xshot-pro-longshot-anime",
+          "name": "Anime skin",
+          "type": "retailer-colorway",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://business.walmart.com/blocked?g=b&url=L3NlYXJjaD9mYWNldD1icmFuZCUzQVhTSE9UJnE9WFNIT1Q%3D"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-pro-fury-x",
+      "name": "Pro Series Fury-X",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Pro / Skins",
+      "ammo": "Pro Series half-length foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/pro-series/",
+        "https://manuals.plus/asin/B0D1SLNJGQ"
+      ],
+      "versions": [
+        {
+          "id": "xshot-pro-fury-x-current",
+          "name": "Skins Pro Series Fury-X",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/pro-series/",
+            "https://manuals.plus/asin/B0D1SLNJGQ"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-pro-aeb",
+      "name": "Pro Series Piston Pump AEB",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Pro",
+      "ammo": "Pro Series half-length foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2025,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/pro-series/",
+        "https://nerf.fandom.com/wiki/AEB_(X-Shot)"
+      ],
+      "versions": [
+        {
+          "id": "xshot-pro-aeb-current",
+          "name": "Pro Series Piston Pump AEB",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/pro-series/",
+            "https://nerf.fandom.com/wiki/AEB_(X-Shot)"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-pro-motorized-thrasher",
+      "name": "Pro Series Motorized Thrasher",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Pro",
+      "ammo": "Pro Series half-length foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2026,
+      "status": "current-retailer",
+      "sourceUrls": [
+        "https://www.walmart.com/ip/18893214387"
+      ],
+      "versions": [
+        {
+          "id": "xshot-pro-motorized-thrasher-current",
+          "name": "Pro Series Motorized Thrasher",
+          "type": "retailer-current-version",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.walmart.com/ip/18893214387"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-pro-break-barrel",
+      "name": "Pro Series Break Barrel",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Pro",
+      "ammo": "Pro Series half-length foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2026,
+      "status": "current-retailer",
+      "sourceUrls": [
+        "https://www.target.com/p/-/A-1006432822"
+      ],
+      "versions": [
+        {
+          "id": "xshot-pro-break-barrel-current",
+          "name": "Pro Series Break Barrel",
+          "type": "retailer-current-version",
+          "region": "US",
+          "retailer": "Target",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-1006432822"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-caliber",
+      "name": "Caliber",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/X-Shot"
+      ],
+      "versions": [
+        {
+          "id": "xshot-caliber-current",
+          "name": "Excel Caliber",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-ranger-x8",
+      "name": "Ranger X8",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://nerf.fandom.com/wiki/X-Shot"
+      ],
+      "versions": [
+        {
+          "id": "xshot-ranger-x8-current",
+          "name": "Excel Ranger X8",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-ejector-shell",
+      "name": "Ejector Shell Blaster",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Excel",
+      "ammo": "shelled XSHOT foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2026,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/excel/",
+        "https://manuals.plus/asin/B0FJJJ8G2V",
+        "https://cdon.fi/tuote/xshot-excel-ejector-shell-blaster-a422bfb541a05dad/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-ejector-shell-current",
+          "name": "Excel Ejector Shell Blaster",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/excel/",
+            "https://manuals.plus/asin/B0FJJJ8G2V",
+            "https://cdon.fi/tuote/xshot-excel-ejector-shell-blaster-a422bfb541a05dad/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-blastercorn",
+      "name": "Blastercorn",
+      "brand": "ZURU XSHOT",
+      "series": "Blastercorn",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/blastercorn/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-blastercorn-white",
+          "name": "Blastercorn white",
+          "type": "current-colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/blastercorn/"
+          ]
+        },
+        {
+          "id": "xshot-blastercorn-purple",
+          "name": "Blastercorn purple",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/blastercorn/"
+          ]
+        },
+        {
+          "id": "xshot-blastercorn-white-purple-pack",
+          "name": "Blastercorn White and Purple Pack",
+          "type": "bundle",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/blastercorn/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-blastercorn-big-rizz",
+      "name": "Big Rizz Blastercorn",
+      "brand": "ZURU XSHOT",
+      "series": "Blastercorn",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2025,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/blastercorn/",
+        "https://www.youtube.com/watch?v=e4QTMUhHPGM"
+      ],
+      "versions": [
+        {
+          "id": "xshot-blastercorn-big-rizz-current",
+          "name": "Big Rizz Blastercorn",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/blastercorn/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-rage-fire",
+      "name": "Motorized Rage Fire",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://nerf.fandom.com/wiki/Motorized_Rage_Fire"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-rage-fire-current",
+          "name": "Insanity Motorized Rage Fire",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36654",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/",
+            "https://manuals.plus/xshot/xshot-36654-insanity-zuru-blasting-toy-user-manual.pdf"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-micro",
+      "name": "Insanity Micro",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-micro-current",
+          "name": "Insanity Micro",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-insanity-mad-mega-barrel",
+      "name": "Mad Mega Barrel",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://nerf.fandom.com/wiki/Mad_Mega_Barrel"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-mad-mega-barrel-current",
+          "name": "Insanity Mad Mega Barrel",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-berzerko",
+      "name": "Berzerko",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://nerf.fandom.com/wiki/Berzerko"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-berzerko-current",
+          "name": "Insanity Berzerko",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-manic",
+      "name": "Manic",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-manic-current",
+          "name": "Insanity Manic",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-smoking-barrel",
+      "name": "Smoking Barrel",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://nerf.fandom.com/wiki/Smoking_Barrel"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-smoking-barrel-current",
+          "name": "Insanity Smoking Barrel",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/",
+            "https://nerf.fandom.com/wiki/Smoking_Barrel"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-clip-mania",
+      "name": "Motorized Clip Mania",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2025,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://www.toyfair.co.uk/wp-content/uploads/2025/01/New-Product-Guide.pdf"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-clip-mania-current",
+          "name": "Insanity Motorized Clip Mania",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36786",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/",
+            "https://www.toyfair.co.uk/wp-content/uploads/2025/01/New-Product-Guide.pdf"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-dartstorm",
+      "name": "Motorized Dartstorm",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2026,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://blasterhub.com/2026/08/xshot-insanity-motorized-dartstorm-review/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-dartstorm-current",
+          "name": "Insanity Motorized Dartstorm",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-insanity-blitz-hammer",
+      "name": "Blitz Hammer",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Insanity",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2026,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/insanity/",
+        "https://www.target.com/p/-/A-95006137"
+      ],
+      "versions": [
+        {
+          "id": "xshot-insanity-blitz-hammer-current",
+          "name": "Insanity Blitz Hammer",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36917",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/insanity/",
+            "https://www.target.com/p/-/A-95006137"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-horrorfire-dread-hammer",
+      "name": "HorrorFire Dread Hammer",
+      "brand": "ZURU XSHOT",
+      "series": "Insanity HorrorFire",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/horrorfire/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-horrorfire-dread-hammer-current",
+          "name": "Insanity HorrorFire Dread Hammer",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/horrorfire/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-horrorfire-doomsday",
+      "name": "HorrorFire Doomsday",
+      "brand": "ZURU XSHOT",
+      "series": "Insanity HorrorFire",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/horrorfire/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-horrorfire-doomsday-current",
+          "name": "Insanity HorrorFire Doomsday",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/horrorfire/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-horrorfire-reaper-x",
+      "name": "HorrorFire Reaper X",
+      "brand": "ZURU XSHOT",
+      "series": "Insanity HorrorFire",
+      "ammo": "Air Pocket Technology foam darts",
+      "projectileKind": "foam-dart",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/horrorfire/",
+        "https://www.newsroom.komlm.com/xshot-nouveautes/?lang=fr"
+      ],
+      "versions": [
+        {
+          "id": "xshot-horrorfire-reaper-x-current",
+          "name": "Insanity HorrorFire Reaper X",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/horrorfire/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-chaos-meteor",
+      "name": "Chaos Meteor RXB-0060",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Chaos / Royale / FaZe",
+      "ammo": "Chaos foam rounds",
+      "projectileKind": "foam-round",
+      "firstYear": 2019,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/chaos/",
+        "https://nerf.fandom.com/wiki/Meteor_RXB-0060"
+      ],
+      "versions": [
+        {
+          "id": "xshot-chaos-meteor-2019",
+          "name": "Meteor RXB-0060 / Meteor RDB-1000",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Meteor_RXB-0060"
+          ]
+        },
+        {
+          "id": "xshot-chaos-meteor-royale-2020",
+          "name": "Royale Meteor",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Meteor_RXB-0060_(Royale)"
+          ]
+        },
+        {
+          "id": "xshot-chaos-meteor-faze-respawn-2022",
+          "name": "FaZe Respawn RXB-0060",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Respawn_RXB-0060"
+          ]
+        },
+        {
+          "id": "xshot-chaos-meteor-current",
+          "name": "Chaos Meteor",
+          "type": "current-colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/chaos/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-chaos-orbit",
+      "name": "Chaos Orbit RXB-0140",
+      "brand": "ZURU XSHOT",
+      "series": "XSHOT Chaos / Royale / FaZe",
+      "ammo": "Chaos foam rounds",
+      "projectileKind": "foam-round",
+      "firstYear": 2019,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/chaos/",
+        "https://nerf.fandom.com/wiki/Orbit_RXB-0140"
+      ],
+      "versions": [
+        {
+          "id": "xshot-chaos-orbit-2019",
+          "name": "Orbit RXB-0140",
+          "type": "original",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Orbit_RXB-0140"
+          ]
+        },
+        {
+          "id": "xshot-chaos-orbit-royale-2020",
+          "name": "Royale Orbit",
+          "type": "colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Orbit_RXB-0140_(Royale)"
+          ]
+        },
+        {
+          "id": "xshot-chaos-orbit-faze-ragequit-2022",
+          "name": "FaZe Ragequit RXB-0140",
+          "type": "licensed-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Ragequit_RXB-0140"
+          ]
+        },
+        {
+          "id": "xshot-chaos-orbit-current",
+          "name": "Chaos Orbit",
+          "type": "current-colorway",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/chaos/"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-havoc",
+      "name": "Hyper Gel Motorized Havoc",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2026,
+      "status": "current-retailer",
+      "sourceUrls": [
+        "https://www.target.com/p/-/A-95006139"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-havoc-current",
+          "name": "Hyper Gel Motorized Havoc",
+          "type": "retailer-current-version",
+          "region": "US",
+          "retailer": "Target",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.target.com/p/-/A-95006139"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-hyper-gel-hpg-700",
+      "name": "Hyper Gel HPG-700",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/",
+        "https://patents.zuru.com/wp-content/uploads/2025/11/EC-DECLARATION-OF-CONFORMITY.pdf"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-hpg-700-200fps",
+          "name": "HPG-700 200 FPS / 20,000 pellet pack",
+          "type": "performance-and-packaging-version",
+          "region": "US and selected markets",
+          "retailer": null,
+          "productCode": "36620",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://www.elpalaciodehierro.com/zuru-pistola-de-balines-x-shot-hyper-gel-43857389.html"
+          ]
+        },
+        {
+          "id": "xshot-hyper-gel-hpg-700-70fps",
+          "name": "HPG-700 reduced-power / 3,500 pellet pack",
+          "type": "regional-performance-version",
+          "region": "UK and selected markets",
+          "retailer": "Argos",
+          "productCode": "36620",
+          "sourceUrls": [
+            "https://www.argos.co.uk/product/3931107"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-trace-fire",
+      "name": "Hyper Gel Trace Fire",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-trace-fire-current",
+          "name": "Trace Fire",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36621",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://www.suprabazar.be/x-shot-hyper-gel-medium-blaster-trace-fire-31248961"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-clutch",
+      "name": "Hyper Gel Clutch",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/",
+        "https://manuals.plus/asin/B0CR8XRJS4"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-clutch-current",
+          "name": "Clutch",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36622",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://manuals.plus/asin/B0CR8XRJS4"
+          ]
+        },
+        {
+          "id": "xshot-hyper-gel-clutch-2-pack",
+          "name": "Clutch 2 Pack",
+          "type": "retailer-bundle",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.walmart.com/c/kp/x-shot-gel-blaster"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-stinger",
+      "name": "Hyper Gel Stinger",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2023,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-stinger-current",
+          "name": "Stinger",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/"
+          ]
+        },
+        {
+          "id": "xshot-hyper-gel-stinger-2-pack",
+          "name": "Stinger 2 Pack",
+          "type": "bundle",
+          "region": "various",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://www.hippoland.net/media/wysiwyg/pdf/A5_2.pdf"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "xshot-hyper-gel-nightmare",
+      "name": "Hyper Gel Glow Nightmare",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel Glow",
+      "ammo": "glow-in-the-dark Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/",
+        "https://manuals.plus/asin/B0CZS7YL11"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-nightmare-current",
+          "name": "Glow In The Dark Nightmare",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": "36783",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://manuals.plus/asin/B0CZS7YL11"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-nightstrike",
+      "name": "Hyper Gel Glow NightStrike",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel Glow",
+      "ammo": "glow-in-the-dark Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2024,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/",
+        "https://www.walmart.com/ip/7327009047"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-nightstrike-current",
+          "name": "Glow In The Dark NightStrike",
+          "type": "current-series-version",
+          "region": "global",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://www.walmart.com/ip/7327009047"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xshot-hyper-gel-gatling",
+      "name": "Hyper Gel Motorized Gatling",
+      "brand": "ZURU XSHOT",
+      "series": "Hyper Gel / Hyper Gel Glow",
+      "ammo": "Hyper Gel pellets",
+      "projectileKind": "gel",
+      "firstYear": 2025,
+      "status": "current",
+      "sourceUrls": [
+        "https://zurutoys.com/brands/xshot/hyper-gel/",
+        "https://www.youtube.com/watch?v=cZdn66HQoSI",
+        "https://www.youtube.com/watch?v=tkcCLgT1W8M"
+      ],
+      "versions": [
+        {
+          "id": "xshot-hyper-gel-gatling-standard",
+          "name": "Motorized Gatling 70 FPS",
+          "type": "regional-performance-version",
+          "region": "selected markets",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://www.youtube.com/watch?v=cZdn66HQoSI"
+          ]
+        },
+        {
+          "id": "xshot-hyper-gel-gatling-glow",
+          "name": "Glow Motorized Gatling 200 FPS",
+          "type": "glow-performance-version",
+          "region": "US and selected markets",
+          "retailer": null,
+          "productCode": "36824",
+          "sourceUrls": [
+            "https://zurutoys.com/brands/xshot/hyper-gel/",
+            "https://www.walmart.com/ip/14567917415",
+            "https://manuals.plus/asin/B0DSPZX161.pdf"
+          ]
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

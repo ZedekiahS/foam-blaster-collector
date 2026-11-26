@@ -1,0 +1,33 @@
+<view class="page directory-page {{brand.className}}">
+  <view class="brand-switch" aria-label="切换品牌"><button wx:for="{{brands}}" wx:key="id" class="brand-choice {{brand.id === item.id ? 'active' : ''}} {{item.className}}" data-brand="{{item.id}}" bindtap="switchBrand">{{item.shortLabel}}</button></view>
+
+  <view class="finder-hero">
+    <view class="eyebrow">{{brand.shortLabel}} · 快速查找</view>
+    <view class="title">先缩小范围</view>
+    <view class="finder-intro">搜名字，或者选择系列和首次发行年份，再回图鉴浏览。</view>
+  </view>
+
+  <view class="field finder-search"><label class="small muted" for="directory-query">型号、系列或货号</label><input id="directory-query" class="input" value="{{query}}" placeholder="例如 Dual、Excel、2024" bindinput="search" confirm-type="search"/></view>
+
+  <view class="finder-pickers">
+    <view><view class="filter-label">系列</view><picker mode="selector" range="{{seriesOptions}}" value="{{seriesIndex}}" bindchange="series"><view class="finder-picker"><text>{{seriesOptions[seriesIndex]}}</text><text>⌄</text></view></picker></view>
+    <view><view class="filter-label">首次发行年份</view><picker mode="selector" range="{{yearOptions}}" value="{{yearIndex}}" bindchange="year"><view class="finder-picker"><text>{{yearOptions[yearIndex]}}</text><text>⌄</text></view></picker></view>
+  </view>
+
+  <view wx:if="{{otherFilterCount}}" class="active-note">另外有 {{otherFilterCount}} 项弹种或玩法条件正在生效。</view>
+
+  <view class="result-card">
+    <view><view class="result-number">{{count}}</view><view class="result-copy">款符合当前条件</view></view>
+    <button class="result-apply" bindtap="apply">回图鉴查看</button>
+  </view>
+  <view class="finder-actions"><button class="advanced-button" bindtap="advanced">按弹种、结构和玩法继续筛选</button><button class="reset-button" bindtap="reset">清空全部条件</button></view>
+
+  <view wx:if="{{!hasCriteria}}" class="finder-empty"><view class="heading">不用一次翻完全部型号</view><view>先输入关键词或选一个范围；这里只在缩小范围后展示少量匹配预览。</view></view>
+  <view wx:elif="{{!count}}" class="finder-empty"><view class="heading">没有匹配型号</view><view>换一个关键词，或者清空部分条件。</view></view>
+
+  <view wx:if="{{preview.length}}" class="preview-section">
+    <view class="row between preview-heading"><view class="heading">匹配预览</view><view class="small muted">最多 8 款</view></view>
+    <view class="preview-grid"><button wx:for="{{preview}}" wx:key="id" class="preview-item" data-id="{{item.id}}" bindtap="open"><view class="preview-name">{{item.name}}</view><view class="preview-meta">{{item.series}}</view><view class="preview-year">{{item.yearLabel}}</view></button></view>
+    <view wx:if="{{remaining}}" class="remaining-note">还有 {{remaining}} 款，在图鉴中继续查看。</view>
+  </view>
+</view>

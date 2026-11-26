@@ -1,0 +1,25 @@
+<view class="page forum-page">
+  <view class="forum-hero"><view class="title">论坛</view><view class="forum-intro">发主题、聊玩法、晒收藏，也可以发布求购。</view></view>
+  <view class="forum-actions"><button class="primary new-topic" bindtap="toggleComposer">{{composerOpen ? '收起发帖' : '发布主题'}}</button></view>
+
+  <view wx:if="{{composerOpen}}" class="card composer">
+    <view class="heading">新主题</view>
+    <view class="category-picker" aria-label="主题分类"><button class="category-option {{category === 'discussion' ? 'active' : ''}}" data-category="discussion" bindtap="chooseCategory">交流讨论</button><button class="category-option {{category === 'wanted' ? 'active' : ''}}" data-category="wanted" bindtap="chooseCategory">求购信息</button></view>
+    <label class="label" for="topic-title">标题</label><input id="topic-title" class="input" value="{{title}}" data-field="title" bindinput="input" maxlength="60" placeholder="一句话说明想聊什么"/>
+    <label class="label" for="topic-body">内容</label><textarea id="topic-body" class="textarea topic-text" value="{{text}}" data-field="text" bindinput="input" maxlength="1000" placeholder="分享问题、玩法、改装思路或求购要求…"/>
+    <label class="label" for="topic-model">关联型号 <text class="muted">{{category === 'wanted' ? '（求购必选）' : '（可选）'}}</text></label><input id="topic-model" class="input" value="{{query}}" data-field="query" bindinput="input" placeholder="搜索型号或系列"/>
+    <view wx:if="{{matches.length}}" class="model-matches"><button wx:for="{{matches}}" wx:key="id" class="model-match" data-id="{{item.id}}" bindtap="selectModel"><text>{{item.name}}</text><text>{{item.series}}</text></button></view>
+    <view wx:if="{{selectedModel}}" class="selected-model"><text>已关联：{{selectedModel.name}}</text><button bindtap="clearModel">移除</button></view>
+    <button class="primary publish-button" loading="{{publishing}}" disabled="{{publishing}}" bindtap="publish">发布主题</button>
+  </view>
+
+  <view class="forum-tabs" aria-label="帖子范围"><button class="forum-tab {{active === 'all' ? 'active' : ''}}" data-section="all" bindtap="selectSection">全部帖子</button><button class="forum-tab {{active === 'mine' ? 'active' : ''}}" data-section="mine" bindtap="selectSection">我的帖子</button></view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:if="{{loading}}" class="card empty">正在加载论坛主题…</view>
+  <view wx:elif="{{!posts.length}}" class="card empty"><view class="heading">还没有帖子</view><view>来发布第一条内容吧。</view></view>
+  <button wx:for="{{posts}}" wx:key="id" class="card topic-card" data-id="{{item.id}}" bindtap="openThread">
+    <view class="topic-meta"><text class="topic-badge {{item.category}}">{{item.categoryLabel}}</text><text wx:if="{{item.modelName}}" class="model-chip">{{item.modelName}}</text><text class="date">{{item.dateLabel}}</text></view>
+    <view class="topic-title">{{item.title}}</view><view class="topic-excerpt">{{item.text}}</view>
+    <view class="topic-foot"><text>{{item.authorName || '玩家'}}</text><text>{{item.replyCount || 0}} 条回复 ›</text></view>
+  </button>
+</view>

@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="collection-heading">
+    <view class="title">我的收藏</view>
+    <view class="muted small">从第一把开始，把喜欢的版本慢慢集齐。</view>
+  </view>
+  <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:if="{{ready}}">
+    <view class="collection-sets section">
+      <view class="row between set-section-heading"><view><view class="heading">我的收藏集</view><view class="small muted">自己挑选目标，购买后完成度会自动更新。</view></view><button class="set-create" bindtap="createSet">＋ 新建</button></view>
+      <view wx:if="{{!collectionSets.length}}" class="card set-empty">
+        <view class="heading">规划下一组想收的发射器</view>
+        <view class="small muted">例如“明年前集齐的 8 把”，不受品牌完整目录限制。</view>
+        <button class="primary set-empty-action" bindtap="createSet">创建收藏集</button>
+      </view>
+      <button wx:for="{{collectionSets}}" wx:key="id" class="card collection-set-card" data-id="{{item.id}}" bindtap="openSet">
+        <view class="row between set-card-top"><view class="grow"><view class="set-name">{{item.name}}</view><view class="small muted">{{item.targetDateLabel}}</view></view><text class="set-arrow">›</text></view>
+        <view class="row between set-progress-label"><text>已收集 {{item.ownedCount}} / {{item.modelCount}}</text><text wx:if="{{item.remainingCount}}">还差 {{item.remainingCount}} 把</text><text wx:else class="set-complete">已完成</text></view>
+        <view class="progress"><view class="progress-fill" style="width: {{item.progress}}%;"></view></view>
+        <view wx:if="{{item.preview}}" class="small muted set-preview">{{item.preview}}{{item.modelCount > 3 ? '…' : ''}}</view>
+      </button>
+    </view>
+    <view class="completion card">
+      <view class="row between">
+        <view class="heading">已点亮的图鉴</view>
+        <text class="tag orange">仅自己可见</text>
+      </view>
+      <view class="completion-line">
+        <view class="row between"><text>型号完成度</text><text class="completion-count">{{stats.modelCount}} / {{modelTotal}}</text></view>
+        <view class="progress"><view class="progress-fill" style="width: {{modelProgress}}%;"></view></view>
+      </view>
+      <view class="completion-line">
+        <view class="row between"><text>版本完成度</text><text class="completion-count orange-text">{{stats.variantCount}} / {{variantTotal}}</text></view>
+        <view class="progress"><view class="progress-fill version-fill" style="width: {{variantProgress}}%;"></view></view>
+      </view>
+      <view class="small muted completion-note">分母来自三个品牌当前已归并的目录。相同版本收藏多把，只点亮一次。</view>
+    </view>
+    <view class="stat-grid section">
+      <view class="stat"><view class="stat-value">{{stats.itemCount}}</view><view class="small muted">实物总数 · 把</view></view>
+      <view class="stat"><view class="stat-value orange-text">{{stats.unknownCount}}</view><view class="small muted">版本待确认 · 把</view></view>
+    </view>
+    <view wx:if="{{stats.unknownCount > 0}}" class="notice">版本待确认的实物已计入型号完成度，确认具体版本后才会点亮版本。</view>
+    <view class="section">
+      <view class="heading">按品牌看进度</view>
+      <view class="card series-card brand-progress-card {{item.className}}" wx:for="{{brandProgress}}" wx:key="id">
+        <view class="row between"><view class="series-name">{{item.name}}</view><view class="brand-shape"></view></view>
+        <view class="row between small"><text class="muted">型号 {{item.modelCount}} / {{item.modelTotal}}</text><text class="muted">版本 {{item.variantCount}} / {{item.variantTotal}}</text></view>
+        <view class="progress"><view class="progress-fill" style="width: {{item.modelProgress}}%;"></view></view>
+        <view class="progress series-variant"><view class="progress-fill version-fill" style="width: {{item.variantProgress}}%;"></view></view>
+      </view>
+    </view>
+    <view class="section">
+      <view class="row between"><view class="heading">收藏记录</view><text class="small muted">{{items.length}} 条</text></view>
+      <view wx:if="{{!items.length}}" class="card empty">
+        <view class="heading">收藏架等你点亮</view>
+        <view>去图鉴找到手里的那一把，选好版本就能加入。</view>
+        <button class="primary section" bindtap="catalog">去看图鉴</button>
+      </view>
+      <view wx:for="{{items}}" wx:key="id" wx:for-item="record" class="card collection-record {{record.brandClass}}">
+        <view class="row between record-heading">
+          <view class="grow"><view class="brand-record-label">{{record.brandLabel}}</view><view class="heading">{{record.modelName}}</view><view class="small muted">{{record.seriesName}}</view></view>
+          <view class="quantity">{{record.quantity}}<text class="small"> 把</text></view>
+        </view>
+        <view class="variant-name {{record.unknown ? 'unknown' : ''}}">{{record.variantName}}</view>
+        <view wx:if="{{record.note}}" class="record-note">{{record.note}}</view>
+        <view wx:if="{{record.photos.length}}" class="photo-grid">
+          <block wx:for="{{record.photos}}" wx:for-item="photo" wx:for-index="photoIndex" wx:key="path">
+            <image wx:if="{{!photo.broken}}" src="{{photo.path}}" mode="aspectFill" class="photo" lazy-load fade-in="{{false}}" data-id="{{record.id}}" data-index="{{photoIndex}}" bindtap="preview" binderror="imageError" aria-label="预览收藏照片" />
+            <view wx:else class="photo photo-missing small">照片无法读取</view>
+          </block>
+        </view>
+        <view class="row record-actions">
+          <button class="outline grow" data-id="{{record.id}}" bindtap="open">查看 / 编辑</button>
+          <button class="link remove-link" data-id="{{record.id}}" bindtap="remove">删除</button>
+        </view>
+      </view>
+    </view>
+    <view class="footer-note">收藏仅保存在当前设备，暂不支持换机同步。</view>
+  </block>
+</view>

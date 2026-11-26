@@ -1,0 +1,20 @@
+<view class="page more-page">
+  <view class="more-heading"><view class="title">其他</view></view>
+  <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
+  <button class="tool-card wanted-tool" bindtap="wanted">
+    <view class="tool-icon heart-icon"><image class="tool-icon-image" src="/assets/tabbar/wanted.png" mode="aspectFit" aria-label="想收清单"/></view><view class="tool-copy"><view class="tool-title">想收清单</view><view class="tool-note">准备购买或交换的目标</view></view><view class="tool-side"><text class="tool-count">{{wantedCount}}</text><text>›</text></view>
+  </button>
+  <button class="tool-card recognition-tool is-coming" bindtap="recognize" aria-label="拍照识别，即将开放">
+    <view class="tool-icon scan-icon"><view></view></view><view class="tool-copy"><view class="tool-title">拍照识别</view><view class="tool-note">拍照查找可能的型号</view></view><view class="tool-side"><text class="beta">即将开放</text></view>
+  </button>
+  <button class="tool-card forum-tool" bindtap="forumProfile">
+    <view class="tool-icon profile-icon"><image wx:if="{{profile.avatarUrl}}" src="{{profile.avatarUrl}}" mode="aspectFill"/><text wx:else>人</text></view><view class="tool-copy"><view class="tool-title">论坛资料</view><view class="tool-note">{{profile.nickname}} · 设置昵称和头像</view></view><view class="tool-side"><text>›</text></view>
+  </button>
+  <button wx:if="{{profile.isAdmin}}" class="tool-card admin-tool" bindtap="communityAdmin">
+    <view class="tool-icon admin-icon">管</view><view class="tool-copy"><view class="tool-title">内容管理</view><view class="tool-note">处理玩家举报</view></view><view class="tool-side"><text>›</text></view>
+  </button>
+  <button class="tool-card about-tool" bindtap="about">
+    <view class="tool-icon info-icon">i</view><view class="tool-copy"><view class="tool-title">资料与设置</view><view class="tool-note">数据备份、版权与使用说明</view></view><view class="tool-side"><text>›</text></view>
+  </button>
+  <view class="collection-summary"><text>已收藏 {{ownedCount}} 条实物记录</text><text>清单和收藏保持独立</text></view>
+</view>

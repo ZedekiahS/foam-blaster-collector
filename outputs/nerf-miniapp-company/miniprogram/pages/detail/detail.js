@@ -1,0 +1,168 @@
+const { getModel } = require('../../data/unified-catalog');
+const { getBrand } = require('../../data/brands');
+const { getProductDetails } = require('../../data/product-details');
+const imageGalleries = require('../../data/image-galleries');
+const openImages = require('../../data/open-images');
+const { compactImageSource } = require('../../utils/image-source');
+const ui = require('../../utils/ui');
+const photos = require('../../utils/photos');
+const share = require('../../utils/share');
+
+const VERSION_TYPE_LABELS={original:'首发版本',colorway:'配色版本','current-colorway':'当前配色','series-version':'系列换装','current-series-version':'后续系列版','licensed-series-version':'联名换装','retailer-version':'渠道版本','retailer-current-version':'渠道在售版','regional-performance-version':'地区性能版','performance-and-packaging-version':'性能／包装版',bundle:'套装版本',standard:'标准版本'};
+
+function userFacingSummary(value) {
+  const text=String(value||'').trim();
+  return /归并|待核|复核|资料.*补|来源/.test(text)?'':text;
+}
+
+function variantView(variant) {
+  if(!variant)return null;
+  const rawRegion=variant.regionLabel||ui.label('region',variant.region);
+  return Object.assign({},variant,{
+    regionLabel:/^global$/i.test(rawRegion)?'多个市场':rawRegion,
+    versionKindLabel:VERSION_TYPE_LABELS[variant.type]||'版本资料',
+    triggerLabel:variant.trigger?ui.label('trigger',variant.trigger):''
+  });
+}
+
+Page({
+  data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],itemId:null,score:8,reviewText:'',review:null,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,activeImage:null,activeImageIndex:0,publicAverage:null,publicCount:0,publicComments:[],publicState:'loading',publishing:false},
+  onLoad(options){
+    this.unloaded=false;
+    this.pendingPhotos=[];
+    const model=getModel(options.id);
+    if(!model){this.setData({error:'这条型号资料不存在，请返回图鉴。'});return;}
+    this.model=model;
+    const snapshot=ui.state();
+    const item=snapshot.items.find(i=>i.id===options.item&&i.modelId===model.id)||snapshot.items.find(i=>i.modelId===model.id)||null;
+    const variants=model.variants||[];
+    const preferredId=(item&&item.variantId)||options.variant;
+    const selectedVariant=variantView(variants.find(v=>v.id===preferredId)||variants[0]||null);
+    const modelUnits=model.units||[];
+    const units=modelUnits.map(unit=>({id:unit.id,name:unit.name,modes:(unit.modes||[]).map(mode=>({id:mode.id,name:mode.name,rows:['power','priming','feed','loading','firing','projectiles','ammo'].filter(key=>mode[key]!=null&&mode[key]!=='').map(key=>({key,title:({power:'动力',priming:'上膛动作',feed:'供弹结构',loading:'装填方式',firing:'发射方式',projectiles:'每次射出',ammo:'适用弹种'})[key],value:ui.label(key,mode[key])})),features:(mode.features||[]).map(f=>ui.label('features',f))}))}));
+    const modes=modelUnits.reduce((all,unit)=>all.concat(unit.modes||[]),[]);
+    const fallbackFacts=['power','priming','ammo'].map(key=>{
+      const values=modes.map(mode=>mode[key]).filter(value=>value!=null&&value!=='');
+      if(key==='ammo'&&!values.length&&model.ammo)values.push(model.ammo);
+      return {key,title:({power:'动力',priming:'上膛',ammo:'适用弹种'})[key],value:Array.from(new Set(values.map(value=>ui.label(key,value)))).join(' / ')};
+    }).filter(fact=>fact.value);
+    if(model.releaseYear)fallbackFacts.unshift({key:'releaseYear',title:'首次发行',value:model.releaseYear+' 年'});
+    const detail=getProductDetails(model);
+    const detailFacts=(detail.facts||fallbackFacts).map((fact,index)=>Object.assign({key:'fact-'+index},fact));
+    const variantNotes=(detail.editions||variants.map(variant=>({name:variant.name||model.englishName||model.name,type:VERSION_TYPE_LABELS[variant.type]||'版本资料',year:variant.year||'',region:variant.regionLabel||ui.label('region',variant.region),productCode:variant.productCode||'',note:variant.regionNote||''}))).map((entry,index)=>Object.assign({key:'edition-'+index},entry));
+    const openImage=openImages[model.id]||null;
+    const gallery=(imageGalleries[model.id]||[]).map(src=>{
+      const image=openImage&&openImage.src===src?openImage:{src,publicationRights:'reference-only',remote:!src.startsWith('/')};
+      return Object.assign({},image,{displaySrc:compactImageSource(src,640),thumbSrc:compactImageSource(src,240),reusable:image.publicationRights==='licensed'||image.publicationRights==='public-domain'});
+    });
+    this.originalGallery=gallery.slice();
+    const cover=gallery[0]||null;
+    const brand=getBrand(model.brandId);
+    const requestedTab=options.tab==='info'?'info':options.tab==='review'?'experience':options.tab==='collection'?'collection':'';
+    this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
+    wx.setNavigationBarTitle({title:model.name});
+    share.enable();
+    this.refreshLocalReview();
+    this.loadPublicReviews();
+  },
+  onShareAppMessage(){return share.detail(this.model);},
+  onShareTimeline(){return share.detailTimeline(this.model);},
+  onUnload(){this.unloaded=true;if(this.pendingPhotos&&this.pendingPhotos.length)photos.removeUnreferenced(this.pendingPhotos,ui.state());},
+  refreshLocalReview(resetDraft){
+    const variant=this.data.selectedVariant;
+    const snapshot=ui.state();
+    const review=variant?snapshot.reviews.find(r=>r.variantId===variant.id):null;
+    const displayReview=review?Object.assign({},review,{history:review.history.map((h,index)=>Object.assign({},h,{key:review.id+'-'+index,date:ui.dateText(h.at)}))}):null;
+    const update={wanted:!!(variant&&snapshot.wanted.includes(variant.id)),review:displayReview};
+    if(resetDraft!==false)Object.assign(update,{score:review?review.currentScore:8,reviewText:''});
+    this.setData(update);
+  },
+  applyPublic(result){
+    if(this.unloaded)return;
+    this.setData({publicAverage:result.average,publicCount:result.count,publicComments:(result.comments||[]).map(comment=>Object.assign({},comment,{date:comment.date?ui.dateText(comment.date):''})),publicState:result.available===false?'unavailable':'ready'});
+  },
+  loadPublicReviews(){
+    const service=getApp().publicReviews;
+    if(!service){this.setData({publicState:'unavailable'});return Promise.resolve();}
+    this.setData({publicState:'loading'});
+    return service.list(this.model.id).then(result=>this.applyPublic(result)).catch(()=>{if(!this.unloaded)this.setData({publicState:'error'});});
+  },
+  selectTab(e){const tab=e.currentTarget.dataset.tab;if(['info','collection','experience'].includes(tab))this.setData({activeTab:tab,formFocused:false});},
+  toggleSection(){this.setData({specsExpanded:!this.data.specsExpanded});},
+  collectionAction(){
+    if(this.data.activeTab==='collection'){this.saveItem();return;}
+    this.setData({activeTab:'collection',formFocused:false},()=>{if(typeof wx.pageScrollTo==='function')wx.pageScrollTo({selector:'#detail-tabs',duration:200});});
+  },
+  formFocus(){this.setData({formFocused:true});},
+  formBlur(){this.setData({formFocused:false});},
+  input(e){this.setData({[e.currentTarget.dataset.field]:e.detail.value});},
+  score(e){this.setData({score:Number(e.detail.value)});},
+  saveItem(){
+    ui.run(this,()=>{
+      if(!getApp().store)throw new Error('收藏暂时无法保存，请稍后重试。');
+      const previous=getApp().store.snapshot().items.find(i=>i.id===this.data.itemId);
+      const cleanup=(previous?previous.photos:[]).concat(this.pendingPhotos);
+      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:this.data.selectedVariant?this.data.selectedVariant.id:null,quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos});
+      photos.removeUnreferenced(cleanup,getApp().store.snapshot());
+      this.pendingPhotos=[];
+      this.setData({itemId:item.id});
+      wx.showToast({title:'收藏已保存',icon:'success'});
+    });
+  },
+  toggleWanted(){
+    ui.run(this,()=>{
+      if(!this.data.selectedVariant)throw new Error('这款暂时无法加入想收。');
+      if(!getApp().store)throw new Error('想收清单暂时无法保存。');
+      getApp().store.toggleWanted(this.data.selectedVariant.id);this.refreshLocalReview(false);
+    });
+  },
+  async saveReview(){
+    if(this.data.publishing)return;
+    try{
+      this.setData({error:'',publishing:true});
+      if(!getApp().store)throw new Error('评分暂时无法保存，请稍后重试。');
+      if(!this.data.selectedVariant)throw new Error('这款缺少基础资料，暂时无法评分。');
+      const text=this.data.reviewText.trim();
+      if(!text)throw new Error('请写一句使用体验。');
+      let owned=getApp().store.snapshot().items.find(item=>item.modelId===this.model.id);
+      if(!owned)owned=getApp().store.saveItem({modelId:this.model.id,variantId:this.data.selectedVariant.id,quantity:1,note:'',photos:[]});
+      getApp().store.saveReview({modelId:this.model.id,variantId:this.data.selectedVariant.id,score:this.data.score,text});
+      this.setData({itemId:owned.id,quantity:String(owned.quantity),reviewText:''});
+      this.refreshLocalReview(false);
+      const result=await getApp().publicReviews.save({modelId:this.model.id,score:this.data.score,text});
+      this.applyPublic(result);
+      wx.showToast({title:'评分与体验已发布',icon:'success'});
+    }catch(error){if(!this.unloaded)this.setData({error:error.message||'发布失败，请稍后重试。'});}
+    finally{if(!this.unloaded)this.setData({publishing:false});}
+  },
+  async addPhoto(){
+    if(this.data.photoBusy||!this.data.canWrite)return;
+    if(this.data.photos.length>=6){this.setData({error:'每条收藏最多保存 6 张实物照片。'});return;}
+    this.setData({photoBusy:true,error:''});
+    try{
+      const paths=await photos.chooseSavedPhotos(6-this.data.photos.length);
+      if(this.unloaded){photos.removeUnreferenced(paths,ui.state());return;}
+      this.pendingPhotos.push(...paths);this.setData({photos:this.data.photos.concat(paths)});
+    }catch(error){const message=error.errMsg||error.message||'';if(!this.unloaded&&!/cancel/i.test(message))this.setData({error:'照片未添加。请检查微信照片授权。'+message});}
+    finally{if(!this.unloaded)this.setData({photoBusy:false});}
+  },
+  removePhoto(e){this.setData({photos:this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index))});},
+  preview(e){wx.previewImage({current:e.currentTarget.dataset.path,urls:this.data.photos});},
+  selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true});},
+  imageLoaded(e){if(this.data.activeImage&&(!e.currentTarget.dataset.src||e.currentTarget.dataset.src===this.data.activeImage.src))this.setData({imageLoading:false});},
+  galleryError(e){
+    const src=e.currentTarget.dataset.src||(this.data.gallery[Number(e.currentTarget.dataset.index)]||{}).src;
+    if(!src||!this.data.gallery.some(image=>image.src===src))return;
+    const gallery=this.data.gallery.filter(image=>image.src!==src);
+    const activeSrc=this.data.activeImage&&this.data.activeImage.src;
+    const retained=gallery.findIndex(image=>image.src===activeSrc);
+    const nextIndex=retained>=0?retained:Math.min(this.data.activeImageIndex,gallery.length-1);
+    const activeImage=nextIndex>=0?gallery[nextIndex]:null;
+    this.setData({gallery,activeImageIndex:Math.max(0,nextIndex),activeImage,cover:activeImage,imageLoading:!!activeImage,galleryFailed:gallery.length===0});
+  },
+  retryGallery(){
+    const gallery=(this.originalGallery||[]).slice(), activeImage=gallery[0]||null;
+    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,galleryFailed:false});
+  },
+  previewGallery(){if(this.data.activeImage)wx.previewImage({current:this.data.activeImage.src,urls:this.data.gallery.map(image=>image.src)});}
+});

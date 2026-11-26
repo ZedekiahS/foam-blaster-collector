@@ -1,0 +1,11 @@
+<view class="page profile-page">
+  <view class="profile-heading"><view class="title">论坛资料</view><view class="small muted">设置帖子和回复中显示的昵称与头像。</view></view>
+  <view wx:if="{{loading}}" class="card empty">正在加载…</view>
+  <view wx:else class="card profile-form">
+    <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar"><image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill"/><text wx:else>选择头像</text></button>
+    <label class="label" for="profile-name">昵称</label>
+    <input id="profile-name" class="input" value="{{nickname}}" bindinput="input" maxlength="16" placeholder="2 至 16 个字"/>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <button class="primary save-profile" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存资料</button>
+  </view>
+</view>

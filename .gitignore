@@ -1,0 +1,29 @@
+**/project.private.config.json
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/*.zip
+**/*.pem
+**/*.key
+**/.DS_Store
+**/Thumbs.db
+.verification/
+work/native-compiled/
+work/preview-native/
+work/catalog-wxml-compiled.js
+work/catalog-wxss-compiled.css
+
+# The public build uses model facts and URL indexes. Raw page captures and legacy
+# research/prototype files stay on the maintainer's machine.
+/outputs/nerf-catalog/
+/work/*
+!/work/lib/
+!/work/build-product-details.js
+!/work/extract-model-facts.js
+!/work/build-image-covers.js
+!/work/battery-overrides.json
+!/work/BATTERY_DATA.md
+!/work/model-facts.json
+!/work/gallery-urls.json

@@ -1,0 +1,28 @@
+<view class="page brand-home">
+  <view class="brand-home-hero">
+    <view class="hero-kicker">软弹发射器收藏图鉴</view>
+    <view class="hero-title">选择一个品牌</view>
+    <view class="hero-copy">每个品牌单独浏览；收藏、想收和体验记录会合并保存。</view>
+    <view class="hero-orbits" aria-hidden="true"><view></view><view></view><view></view></view>
+  </view>
+  <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
+  <view class="brand-list">
+    <button wx:for="{{brands}}" wx:key="id" class="brand-choice {{item.className}}" data-brand="{{item.id}}" bindtap="open" aria-label="进入 {{item.label}}，{{item.modelCount}} 个型号">
+      <image class="brand-choice-image" src="{{item.heroImage}}" mode="aspectFill" aria-hidden="true" />
+      <view class="brand-choice-shade" aria-hidden="true"></view>
+      <view class="brand-edge" aria-hidden="true"><view></view><view></view><view></view></view>
+      <view class="brand-choice-content">
+        <view class="brand-choice-top">
+          <view class="brand-wordmark">{{item.shortLabel}}</view>
+          <view class="brand-arrow">›</view>
+        </view>
+        <view class="brand-tagline">{{item.tagline}}</view>
+        <view class="brand-counts">
+          <view><text class="brand-count-number">{{item.modelCount}}</text><text>款</text></view>
+          <view><text class="brand-count-number">{{item.ownedCount}}</text><text>已拥有</text></view>
+          <view><text class="brand-count-number">{{item.wantedCount}}</text><text>想收</text></view>
+        </view>
+      </view>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="wanted-heading">
+    <view class="title">想收清单</view>
+    <view class="muted small">记下喜欢的版本，下次找它更方便。</view>
+  </view>
+  <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:if="{{ready}}">
+    <view class="row between section"><view class="heading">我的目标版本</view><text class="small muted">{{entries.length}} 个</text></view>
+    <view wx:if="{{!entries.length}}" class="card empty">
+      <view class="heading">把心动款记在这里</view>
+      <view>在图鉴详情里选择具体版本，点“想收”加入清单。</view>
+      <button class="primary section" bindtap="catalog">去找喜欢的款</button>
+    </view>
+    <view wx:for="{{entries}}" wx:key="id" class="card wanted-card {{item.brandClass}}">
+      <view class="row between">
+        <view class="grow"><view class="brand-record-label">{{item.brandLabel}}</view><view class="heading">{{item.modelName}}</view><view class="small muted">{{item.seriesName}} · {{item.ammoLabel}}</view></view>
+        <text wx:if="{{item.owned}}" class="owned">已拥有</text>
+      </view>
+      <view class="variant-name">{{item.variantName}}</view>
+      <view wx:if="{{item.productCode}}" class="small muted product-code">产品编号 {{item.productCode}}</view>
+      <view class="row wanted-actions">
+        <button class="outline grow" data-id="{{item.id}}" bindtap="open">查看这个版本</button>
+        <button class="link" data-id="{{item.id}}" bindtap="remove">取消想收</button>
+      </view>
+    </view>
+    <view class="footer-note">按版本单独记录 · 清单仅保存在当前设备</view>
+  </block>
+</view>

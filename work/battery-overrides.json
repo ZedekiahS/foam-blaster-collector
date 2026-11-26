@@ -1,0 +1,55 @@
+{
+  "reviewedAt": "2026-10-23",
+  "models": {
+    "nerf-dir-pinpoint-91668": {
+      "value": "发射无需电池",
+      "verification": "curated-manual-detail",
+      "sources": [
+        {"url": "https://nerf.fandom.com/wiki/Pinpoint?oldid=234351", "kind": "source-snapshot", "supports": "既有详情的手动栓动发射资料，仅描述发射", "snapshot": "outputs/nerf-catalog/wiki-evidence.json", "pageId": 91668}
+      ],
+      "note": "保留既有人工整理的手动发射资料；并非本次重新核实为官方资料。"
+    },
+    "dart-zone-ptt-mk-3": {
+      "value": "8 节 AA（5号）电池；或 LiPo 电池（XT-60 接口）",
+      "verification": "mixed-official-and-snapshot",
+      "sources": [
+        {"url": "https://dartzoneblasters.com/blogs/blog/dart-zone-mk-3-pro-series", "kind": "official", "supports": "8 节 AA 电池，另售", "checkedAt": "2026-10-23"},
+        {"url": "https://nerf.fandom.com/wiki/MK-3", "kind": "source-snapshot", "supports": "LiPo 替代电源和 XT-60 接口", "snapshot": "work/dartzone-wiki-raw.json"}
+      ],
+      "note": "官方文章仅核实 AA 方案；LiPo 资料保留原快照含义，未推断适用电压、倍率或尺寸。"
+    },
+    "nerf-dir-hera-mxvii-1200-53221": {
+      "value": "6 节 C（2号）碱性电池；或 Nerf Rival 专用可充电电池组（均另售）",
+      "verification": "official",
+      "sources": [
+        {"url": "https://instructions.hasbro.com/en-sg/instruction/nerf-rival-phantom-corps-hera-mxvii-1200", "kind": "official", "supports": "6 节 C 碱性电池，兼容 Rival 专用充电电池组，均不随附", "checkedAt": "2026-10-23"}
+      ],
+      "note": "排除 Wiki 信息框中需要更换电池托盘的 D 电池方案，避免当作原装直接适用。"
+    },
+    "nerf-dir-nemesis-mxvii-10k-49879": {
+      "value": "6 节 D（1号）电池；或 Nerf Rival 专用可充电电池组（均另售）",
+      "verification": "snapshot-reviewed",
+      "sources": [
+        {"url": "https://nerf.fandom.com/wiki/Nemesis_MXVII-10K", "kind": "source-snapshot", "supports": "正文记载 6 节 D 或 Rival 电池组；官方描述转录记载替代电源及另售状态", "snapshot": "work/nerf-wiki-revisions", "pageId": 49879},
+        {"url": "https://web.archive.org/web/20191109232818/https://nerf.hasbro.com/en-us/product/nerf-rival-nemesis-mxvii-10-k-red:04EE367E-5056-9047-F5C3-F9328C984FB8", "kind": "official-archive-unavailable", "supports": "原始官方出处，本次未能重新读取"}
+      ],
+      "note": "排除需要更换 Hera 电池托盘的 C 电池方案。该型号未标为本次官方重新核实。"
+    },
+    "prometheus": {
+      "value": "1 块 9.6 V 可充电镍氢电池（随附）",
+      "verification": "official",
+      "sources": [
+        {"url": "https://instructions.hasbro.com/en-ca/instruction/nerf-rival-prometheus-mxviii-20k", "kind": "official", "supports": "随附一块 9.6 V NiMH 可充电电池", "checkedAt": "2026-10-23"}
+      ]
+    },
+    "nerf-dir-perses-mxix-5000-64699": {
+      "value": "1 块 9.6 V 可充电镍氢电池（随附）",
+      "verification": "snapshot-reviewed",
+      "sources": [
+        {"url": "https://nerf.fandom.com/wiki/Perses_MXIX-5000", "kind": "source-snapshot", "supports": "随附件记载镍氢电池，官方描述转录记载 9.6 V", "snapshot": "work/nerf-wiki-revisions", "pageId": 64699},
+        {"url": "https://web.archive.org/web/20190921212615/https://nerf.hasbro.com/en-us/product/perses-mxix-5000-nerf-rival-motorized-blaster-red:6722865A-CBDB-4FB0-A365-CCE45D7483D9", "kind": "official-archive-unavailable", "supports": "原始官方出处，本次未能重新读取"}
+      ],
+      "note": "容量存在不同资料数值，未写入 mAh，未标为本次官方重新核实。"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+.more-page {
+  width: 100%;
+}
+
+.more-heading {
+  margin-bottom: 28rpx;
+}
+
+.more-heading .title {
+  margin: 8rpx 0 12rpx;
+}
+
+button.tool-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20rpx;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 136rpx;
+  margin: 18rpx 0;
+  padding: 22rpx 24rpx;
+  border: 2rpx solid #dce5f0;
+  border-radius: 24rpx;
+  background: #fff;
+  text-align: left;
+  white-space: normal;
+}
+
+.tool-icon {
+  display: flex;
+  flex: 0 0 76rpx;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 22rpx;
+  background: #e8f0ff;
+  color: #1753c3;
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.tool-icon image {
+  width: 100%;
+  height: 100%;
+}
+
+.tool-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 0;
+}
+
+.tool-title,
+.tool-note {
+  display: block;
+  width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.wanted-tool {
+  border-left: 7rpx solid #f08a30;
+}
+
+.heart-icon {
+  background: #fff0df;
+  color: #a24a12;
+}
+
+.recognition-tool {
+  border-left: 7rpx solid #078d92;
+}
+
+.scan-icon {
+  position: relative;
+  background: #e2f4f3;
+}
+
+.scan-icon::before,
+.scan-icon::after,
+.scan-icon view::before,
+.scan-icon view::after {
+  content: "";
+  position: absolute;
+  width: 20rpx;
+  height: 20rpx;
+  border-color: #078d92;
+}
+
+.scan-icon::before {
+  left: 16rpx;
+  top: 16rpx;
+  border-left: 5rpx solid #078d92;
+  border-top: 5rpx solid #078d92;
+}
+
+.scan-icon::after {
+  right: 16rpx;
+  top: 16rpx;
+  border-right: 5rpx solid #078d92;
+  border-top: 5rpx solid #078d92;
+}
+
+.scan-icon view::before {
+  left: 16rpx;
+  bottom: 16rpx;
+  border-left: 5rpx solid #078d92;
+  border-bottom: 5rpx solid #078d92;
+}
+
+.scan-icon view::after {
+  right: 16rpx;
+  bottom: 16rpx;
+  border-right: 5rpx solid #078d92;
+  border-bottom: 5rpx solid #078d92;
+}
+
+.forum-tool {
+  border-left: 7rpx solid #1753c3;
+}
+
+.profile-icon {
+  border-radius: 50%;
+  font-size: 28rpx;
+}
+
+.admin-tool {
+  border-left: 7rpx solid #d58a18;
+}
+
+.admin-icon {
+  background: #fff0dd;
+  color: #8e5200;
+  font-size: 28rpx;
+}
+
+.about-tool {
+  border-left: 7rpx solid #315b96;
+}
+
+.info-icon {
+  font-size: 34rpx;
+}
+
+.tool-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #17314f;
+}
+
+.tool-note {
+  margin-top: 5rpx;
+  font-size: 23rpx;
+  line-height: 1.45;
+  color: #536780;
+}
+
+.tool-side {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12rpx;
+  margin-left: auto;
+  color: #1753c3;
+  font-size: 38rpx;
+}
+
+.tool-count {
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.beta {
+  padding: 5rpx 9rpx;
+  border-radius: 8rpx;
+  background: #e2f4f3;
+  color: #08787d;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.collection-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12rpx 18rpx;
+  margin-top: 30rpx;
+  padding: 20rpx 4rpx;
+  color: #536780;
+  font-size: 22rpx;
+}
+
+.tool-icon-image {
+  width: 46rpx;
+  height: 46rpx;
+}

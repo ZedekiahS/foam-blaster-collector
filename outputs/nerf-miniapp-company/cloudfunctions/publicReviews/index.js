@@ -1,0 +1,97 @@
+'use strict';
+
+const cloud = require('wx-server-sdk');
+const crypto = require('crypto');
+
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
+const db = cloud.database();
+const reviews = db.collection('reviews');
+const ownerships = db.collection('ownerships');
+const reports = db.collection('review_reports');
+
+function fail(message) { throw new Error(message); }
+function validModelId(value) { return typeof value === 'string' && /^[a-z0-9-]{1,120}$/i.test(value); }
+function validScore(value) { return Number.isInteger(value) && value >= 1 && value <= 10; }
+function recordId(kind, openid, modelId) { return crypto.createHash('sha256').update(kind + ':' + openid + ':' + modelId + ':base').digest('hex'); }
+function dateText(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (!Number.isFinite(date.getTime())) return '';
+  return date.toISOString();
+}
+
+async function list(modelId, currentReviewId) {
+  const match = { modelId, versionId: 'base', status: 'published' };
+  const response = await reviews.where(match).orderBy('updatedAt', 'desc').limit(50).get();
+  const rows = response.data || [];
+  const aggregate = db.command.aggregate;
+  const statsResponse = await reviews.aggregate().match(match).group({ _id: null, count: aggregate.sum(1), average: aggregate.avg('$score') }).end();
+  const stats = statsResponse.list && statsResponse.list[0] ? statsResponse.list[0] : { count: 0, average: null };
+  const mine = rows.find(row => row._id === currentReviewId);
+  return {
+    available: true,
+    count: stats.count || 0,
+    average: typeof stats.average === 'number' ? Number(stats.average.toFixed(1)) : null,
+    mine: mine ? { score: mine.score, text: mine.text, date: dateText(mine.updatedAt) } : null,
+    comments: rows.filter(row => row.text).map(row => ({
+      id: row._id,
+      score: row.score,
+      text: row.text,
+      date: dateText(row.updatedAt),
+      mine: row._id === currentReviewId
+    }))
+  };
+}
+
+async function feed(openid) {
+  const response = await reviews.where({ versionId: 'base', status: 'published' }).orderBy('updatedAt', 'desc').limit(50).get();
+  return {
+    available: true,
+    posts: (response.data || []).filter(row => row.text).map(row => ({
+      id: row._id, modelId: row.modelId, score: row.score, text: row.text,
+      date: dateText(row.updatedAt), mine: row._id === recordId('review', openid, row.modelId)
+    }))
+  };
+}
+
+async function report(targetId, reason, openid) {
+  if (!/^[a-f0-9]{64}$/i.test(String(targetId || ''))) fail('举报对象无效。');
+  const text = String(reason || '').trim();
+  if (!text || text.length > 80) fail('请选择举报原因。');
+  const id = crypto.createHash('sha256').update('review-report:' + openid + ':' + targetId).digest('hex');
+  await reports.doc(id).set({ data: { targetId, reason: text, status: 'pending', createdAt: db.serverDate() } });
+  return { ok: true };
+}
+
+async function checkText(content, openid) {
+  const response = await cloud.openapi.security.msgSecCheck({ content, version: 2, scene: 2, openid });
+  if (!response || !response.result || response.result.suggest !== 'pass') fail('体验内容未通过安全检查，请修改后重试。');
+}
+
+exports.main = async function (event) {
+  const context = cloud.getWXContext();
+  if (!context.OPENID) fail('无法识别当前用户。');
+  if (event.action === 'feed') return feed(context.OPENID);
+  if (event.action === 'report') return report(event.targetId, event.reason, context.OPENID);
+  const modelId = event && event.modelId;
+  if (!validModelId(modelId)) fail('型号无效。');
+  const reviewId = recordId('review', context.OPENID, modelId);
+  if (event.action === 'list') return list(modelId, reviewId);
+  if (event.action !== 'save') fail('不支持的操作。');
+  const score = Number(event.score);
+  const text = String(event.text || '').trim();
+  if (!validScore(score)) fail('评分必须为 1 至 10 分。');
+  if (!text || text.length > 600) fail('体验需为 1 至 600 个字。');
+  await checkText(text, context.OPENID);
+  const ownershipId = recordId('ownership', context.OPENID, modelId);
+  await db.runTransaction(async transaction => {
+    const prior = await transaction.collection('reviews').doc(reviewId).get().catch(() => null);
+    await transaction.collection('reviews').doc(reviewId).set({ data: {
+      modelId, versionId: 'base', score, text, displayName: '匿名玩家', status: 'published',
+      createdAt: prior && prior.data && prior.data.createdAt ? prior.data.createdAt : db.serverDate(),
+      updatedAt: db.serverDate()
+    } });
+    const owned = await transaction.collection('ownerships').doc(ownershipId).get().catch(() => null);
+    if (!owned || !owned.data) await transaction.collection('ownerships').doc(ownershipId).set({ data: { modelId, versionId: 'base', source: 'rating', createdAt: db.serverDate() } });
+  });
+  return list(modelId, reviewId);
+};

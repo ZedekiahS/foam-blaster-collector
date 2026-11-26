@@ -1,0 +1,5578 @@
+{
+  "reviewedAt": "2026-10-23",
+  "entries": {
+    "nerf-dir-3-in-1-spider-cycle-88378": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-4victory-30592": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-6-sh-87266": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "abolisher": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-accutrooper-61774": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ace-of-spades-91800": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Ace_of_Spades?oldid=235218",
+          "kind": "source-snapshot",
+          "pageId": 91800
+        }
+      ]
+    },
+    "nerf-dir-ace-sd-1-87886": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-aerofury-57299": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AeroFury?oldid=231866",
+          "kind": "source-snapshot",
+          "pageId": 57299
+        }
+      ]
+    },
+    "nerf-dir-agent-bow-23881": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-agility-91661": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-launcher-4322": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-1000-4992": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-2000-4393": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-3000-2981": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-4000-3772": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-ball-blaster-2474": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-air-tech-jet-squadron-4994": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alien-archer-15844": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-allegiant-blaster-35509": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-allegiant-six-shot-blaster-35549": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-allegiant-training-blaster-36304": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alpha-trooper-cs-12-12727": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alpha-trooper-cs-18-2705": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alpha-trooper-cs-6-31766": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alphahawk-47307": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-alternator-74239": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-amban-phase-pulse-blaster-86826": {
+      "value": "2 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Amban_Phase-Pulse_Blaster?oldid=231774",
+          "kind": "source-snapshot",
+          "pageId": 86826
+        }
+      ]
+    },
+    "nerf-dir-ammohawk-92179": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-amp-86759": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AMP?oldid=231782",
+          "kind": "source-snapshot",
+          "pageId": 86759
+        }
+      ]
+    },
+    "apollo": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-ar-durrr-burger-74159": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AR-Durrr_Burger?oldid=231776",
+          "kind": "source-snapshot",
+          "pageId": 74159
+        }
+      ]
+    },
+    "nerf-dir-ar-e-72775": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AR-E?oldid=231787",
+          "kind": "source-snapshot",
+          "pageId": 72775
+        }
+      ]
+    },
+    "nerf-dir-ar-goosebumps-82370": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AR-Goosebumps?oldid=231752",
+          "kind": "source-snapshot",
+          "pageId": 82370
+        }
+      ]
+    },
+    "nerf-dir-ar-l-65569": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AR-L?oldid=231779",
+          "kind": "source-snapshot",
+          "pageId": 65569
+        }
+      ]
+    },
+    "nerf-dir-ar-rippley-80455": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AR-Rippley?oldid=231786",
+          "kind": "source-snapshot",
+          "pageId": 80455
+        }
+      ]
+    },
+    "nerf-dir-arctic-zerostriker-91998": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-armorshot-4229": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-armorstrike-89061": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-armory-blaster-87874": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-arrow-revolution-bow-35097": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-arrow-strike-5174": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-arrowstorm-4317": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "artemis": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-atlas-xvi-1200-35995": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-atom-blaster-3086": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-atomizer-4842": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-autogrip-4634": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-avengers-hawkeye-bow-73432": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-b-ar-87810": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/B-AR?oldid=230459",
+          "kind": "source-snapshot",
+          "pageId": 87810
+        }
+      ]
+    },
+    "nerf-dir-b-va-blaster-83639": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-backlash-4559": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ball-blaster-nerf-2550": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ballzooka-4001": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ballzooka-mp150-4621": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Ballzooka_MP150?oldid=228238",
+          "kind": "source-snapshot",
+          "pageId": 4621
+        }
+      ]
+    },
+    "barrel-break": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-barrelstrike-50158": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-barricade-rv-10-2677": {
+      "value": "3 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "3 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Barricade_RV-10?oldid=234792",
+          "kind": "source-snapshot",
+          "pageId": 2677
+        }
+      ]
+    },
+    "nerf-dir-basr-l-80456": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-basr-r-86275": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-battle-action-millennium-falcon-88569": {
+      "value": "2 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Battle_Action_Millennium_Falcon?oldid=226173",
+          "kind": "source-snapshot",
+          "pageId": 88569
+        }
+      ]
+    },
+    "nerf-dir-battlescout-ics-10-35609": {
+      "value": "4 节 AA（5号）电池 （相机）",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries （camera）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Battlescout_ICS-10?oldid=231390",
+          "kind": "source-snapshot",
+          "pageId": 35609
+        }
+      ]
+    },
+    "nerf-dir-beast-x-king-mega-bow-84991": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bees-87593": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-big-bad-bow-5447": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-big-bad-titan-2373": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-big-cat-db-2-88160": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-big-rig-88062": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bigshock-30203": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-black-panther-assembler-gear-83473": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-black-panther-blaster-72527": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-black-panther-panther-slash-80250": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-black-widow-stinger-strike-81909": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blast-fire-dx500-3304": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blast-hammer-5079": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blast-a-ball-4318": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blast-a-matic-3216": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blast-tech-lightsaber-blaster-87166": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blaster-reveal-shield-59926": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blaster-stock-33308": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blazefire-32241": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blazin-bow-12932": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bliss-58525": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blowdart-blaster-nerf-54751": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-blue-shock-91248": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Blue_Shock?oldid=231278",
+          "kind": "source-snapshot",
+          "pageId": 91248
+        }
+      ]
+    },
+    "nerf-dir-boa-rc-6-88018": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-boba-fett-s-ee-3-blaster-88743": {
+      "value": "2 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Boba_Fett%27s_EE-3_Blaster?oldid=230111",
+          "kind": "source-snapshot",
+          "pageId": 88743
+        }
+      ]
+    },
+    "boom-dozer": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-boom-strike-87598": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bounty-hunter-blaster-86656": {
+      "value": "1 节 AA（5号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "1 \"AA\" battery （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Bounty_Hunter_Blaster?oldid=226076",
+          "kind": "source-snapshot",
+          "pageId": 86656
+        }
+      ]
+    },
+    "nerf-dir-bow-n-arrow-4319": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bowstrike-35515": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-boxy-buster-87594": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-brainsaw-35641": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bulldog-62424": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bulldog-sg-86566": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bumblebee-91127": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-bungee-blaster-5338": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-buzzsaw-4059": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cadet-90077": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cam-ecs-12-23987": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Cam_ECS-12?oldid=235162",
+          "kind": "source-snapshot",
+          "pageId": 23987
+        }
+      ]
+    },
+    "nerf-dir-captain-america-assembler-gear-61826": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-america-blaster-65597": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-america-monster-blast-shield-90329": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-america-shield-sling-83350": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-america-strikeshot-shield-87579": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-cassian-andor-eadu-deluxe-blaster-44375": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Captain_Cassian_Andor_(Eadu)_Deluxe_Blaster?oldid=226141",
+          "kind": "source-snapshot",
+          "pageId": 44375
+        }
+      ]
+    },
+    "nerf-dir-captain-marvel-assembler-gear-73845": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-marvel-blaster-72454": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-marvel-photon-blast-82802": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-captain-phasma-blaster-54415": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Captain_Phasma_Blaster?oldid=231325",
+          "kind": "source-snapshot",
+          "pageId": 54415
+        }
+      ]
+    },
+    "nerf-dir-catnip-disc-blaster-88352": {
+      "value": "2 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Catnip_Disc_Blaster?oldid=230118",
+          "kind": "source-snapshot",
+          "pageId": 88352
+        }
+      ]
+    },
+    "nerf-dir-cave-spider-91210": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "centurion": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-chainblazer-3296": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "charger": {
+      "value": "6 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Charger_MXX-1200?oldid=232393",
+          "kind": "source-snapshot",
+          "pageId": 77439
+        }
+      ]
+    },
+    "nerf-dir-cheetah-beast-blaster-70151": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-chewbacca-blaster-60681": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Chewbacca_Blaster?oldid=226203",
+          "kind": "source-snapshot",
+          "pageId": 60681
+        }
+      ]
+    },
+    "nerf-dir-chewbacca-bowcaster-36302": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-chicken-91232": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-clampdown-46850": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-claw-qs-4-87291": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-clear-shot-26846": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cobra-rc-6-71527": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-codebreaker-crossbow-36311": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-combow-52852": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-commander-rd-6-84576": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-commlink-ii-4188": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-compact-smg-blaster-88870": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries&#91;1&#93;",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Compact_SMG_(blaster)?oldid=230129",
+          "kind": "source-snapshot",
+          "pageId": 88870
+        }
+      ]
+    },
+    "nerf-dir-contender-90378": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-contractor-86328": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Contractor?oldid=226289",
+          "kind": "source-snapshot",
+          "pageId": 86328
+        }
+      ]
+    },
+    "nerf-dir-coral-viper-4299": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cornersight-36119": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-corrupter-92137": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-counter-strike-55933": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-courage-crossbow-34267": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crossbolt-29575": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crossbow-nerf-action-3294": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crosscut-34321": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crosscut-micro-shots-72531": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crossfire-2956": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-crossfire-bow-15921": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cyberlight-ghost-92119": {
+      "value": "2 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" （lights）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Cyberlight_Ghost?oldid=235138",
+          "kind": "source-snapshot",
+          "pageId": 92119
+        }
+      ]
+    },
+    "nerf-dir-cycloneshock-29530": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-cyclotron-4367": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dva": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-d-va-blaster-micro-shots-65601": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dart-blaster-pen-5346": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dartbringer-88689": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dauntless-34291": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-deadeye-92193": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dealer-91673": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-defender-t3-4197": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-delta-trooper-59232": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-demolisher-23810": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Demolisher?oldid=235044",
+          "kind": "source-snapshot",
+          "pageId": 23810
+        }
+      ]
+    },
+    "demolisher": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Demolisher_2-In-1?oldid=233602",
+          "kind": "source-snapshot",
+          "pageId": 23811
+        }
+      ]
+    },
+    "deploy": {
+      "value": "3 节 AAA（7号）电池 （照明）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （flashlight）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Deploy_CS-6?oldid=234775",
+          "kind": "source-snapshot",
+          "pageId": 2075
+        }
+      ]
+    },
+    "nerf-dir-desolator-36043": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Desolator?oldid=233530",
+          "kind": "source-snapshot",
+          "pageId": 36043
+        }
+      ]
+    },
+    "nerf-dir-detonator-5080": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dg-84709": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-diamond-sword-92002": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-diamondista-24390": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-diatron-11963": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-disc-shot-55934": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "disruptor": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-doom-cannon-92188": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doominator-30066": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dorado-82809": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/DORADO?oldid=233390",
+          "kind": "source-snapshot",
+          "pageId": 82809
+        }
+      ]
+    },
+    "nerf-dir-double-blast-55935": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-double-crossbow-4077": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-double-dealer-36000": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-double-impact-92004": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-double-launcher-9688": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-double-punch-90741": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Double_Punch?oldid=234026",
+          "kind": "source-snapshot",
+          "pageId": 90741
+        }
+      ]
+    },
+    "nerf-dir-double-crusher-88098": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doublebreach-48680": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doubleclutch-59298": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doubledown-30238": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doublestrike-24298": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-doublestrike-micro-shots-72533": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dp-e-72152": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dreadbolt-49957": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-driller-91450": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-dual-strike-34324": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-duelfury-54934": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-duet-49076": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-duo-ds-2-90098": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-eagle-eye-4091": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Eagle_Eye?oldid=234846",
+          "kind": "source-snapshot",
+          "pageId": 4091
+        }
+      ]
+    },
+    "nerf-dir-eaglepoint-rd-8-88399": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-eaglepoint-rd-8-world-s-smallest-91429": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-echo-cs-10-84772": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-egg-hunt-90483": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-elder-guardian-89943": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-electric-eel-4635": {
+      "value": "2 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Electric_Eel?oldid=233618",
+          "kind": "source-snapshot",
+          "pageId": 4635
+        }
+      ]
+    },
+    "nerf-dir-element-ex-6-2825": {
+      "value": "2 节 AAA（7号）电池",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Element_EX-6?oldid=234771",
+          "kind": "source-snapshot",
+          "pageId": 2825
+        }
+      ]
+    },
+    "nerf-dir-emberstrike-87974": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ender-dragon-88525": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-epic-action-bow-36118": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-evader-58682": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Evader?oldid=233459",
+          "kind": "source-snapshot",
+          "pageId": 58682
+        }
+      ]
+    },
+    "nerf-dir-everfierce-bow-34285": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-evolve-100-90020": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-expand-a-blast-4670": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-explorer-90111": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-fair-fortune-crossbow-34296": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-falconfire-47493": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-fang-qs-4-71532": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-fastblast-4771": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "fate": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-fearless-fire-34272": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Fearless_Fire?oldid=226792",
+          "kind": "source-snapshot",
+          "pageId": 34272
+        }
+      ]
+    },
+    "nerf-dir-finisher-xx-700-80351": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-firebrand-91552": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-firefly-rev-8-1808": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （lights）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Firefly_REV-8?oldid=234852",
+          "kind": "source-snapshot",
+          "pageId": 1808
+        }
+      ]
+    },
+    "nerf-dir-fireshot-87966": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "firestrike": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Firestrike_(Dart_Tag)?oldid=234924",
+          "kind": "source-snapshot",
+          "pageId": 5151
+        }
+      ]
+    },
+    "nerf-dir-firestrike-micro-shots-55314": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-first-order-stormtrooper-blaster-36297": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-first-order-stormtrooper-blaster-micro-shots-67202": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-first-order-stormtrooper-deluxe-blaster-36144": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-five-79674": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-five-by-five-62068": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flare-88403": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flarefusion-92120": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flashfury-54917": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flex-91709": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flex-xxi-100-87188": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flint-knock-90086": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flip-fire-gauntlet-23069": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flip-16-87849": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flip-32-87850": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flip-8-87848": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flipfury-29505": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flipfury-micro-shots-59429": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flipside-36120": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flyer-90170": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-flyte-cs-10-80140": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Flyte_CS-10?oldid=230178",
+          "kind": "source-snapshot",
+          "pageId": 80140
+        }
+      ]
+    },
+    "nerf-dir-focus-88014": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/FOCUS?oldid=234173",
+          "kind": "source-snapshot",
+          "pageId": 88014
+        }
+      ]
+    },
+    "nerf-dir-focusfire-crossbow-51266": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "forerunner": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-four-79673": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-frenz-4-ever-92051": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-frostfusion-92121": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-fuel-20-89113": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-furyfire-1996": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-fusefire-15922": {
+      "value": "3 节 AAA（7号）电池 （夜光功能）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （glow-in-the-dark feature）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Fusefire?oldid=226991",
+          "kind": "source-snapshot",
+          "pageId": 15922
+        }
+      ]
+    },
+    "nerf-dir-galactagon-21969": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-galactic-commander-92006": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Galactic_Commander?oldid=235199",
+          "kind": "source-snapshot",
+          "pageId": 92006
+        }
+      ]
+    },
+    "nerf-dir-gator-4093": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ghast-88527": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ghoulgrinder-80380": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-gi-40-blaster-90030": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/GI-40_Blaster?oldid=230654",
+          "kind": "source-snapshot",
+          "pageId": 90030
+        }
+      ]
+    },
+    "nerf-dir-gjallarhorn-88593": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （lights）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Gjallarhorn?oldid=233419",
+          "kind": "source-snapshot",
+          "pageId": 88593
+        }
+      ]
+    },
+    "nerf-dir-gl-80460": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-glider-launcher-4666": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-glowshot-35514": {
+      "value": "2 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/GlowShot?oldid=227033",
+          "kind": "source-snapshot",
+          "pageId": 35514
+        }
+      ]
+    },
+    "nerf-dir-grace-fire-52835": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-grip-blaster-41197": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-guardian-88529": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-guardian-crossbow-12972": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-gyro-strike-4908": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hades-xviii-6000-57070": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hail-fire-8663": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Hail-Fire?oldid=230820",
+          "kind": "source-snapshot",
+          "pageId": 8663
+        }
+      ]
+    },
+    "hammershot": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-hammershot-micro-shots-55331": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hammerstorm-79695": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-han-solo-blaster-36332": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-han-solo-blaster-micro-shots-65603": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-han-solo-launcher-28836": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hawkeye-longshot-bow-23072": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hc-e-blaster-71169": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hc-l-81015": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-heartbreaker-bow-12983": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-heartstealer-90215": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-heavy-sr-87896": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-helios-xviii-700-54403": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-helix-xxi-2000-87193": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hera-mxvii-1200-53221": {
+      "value": "6 节 C（2号）碱性电池；或 Nerf Rival 专用可充电电池组（均另售）",
+      "basis": "official",
+      "sources": [
+        {
+          "url": "https://instructions.hasbro.com/en-sg/instruction/nerf-rival-phantom-corps-hera-mxvii-1200",
+          "kind": "official",
+          "supports": "6 节 C 碱性电池，兼容 Rival 专用充电电池组，均不随附",
+          "checkedAt": "2026-10-23"
+        }
+      ]
+    },
+    "nerf-dir-hera-syndulla-s-a-wing-86554": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-heracles-xix-500-65738": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hidden-shot-4697": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-holdout-59345": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hornet-as-6-2095": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hotshock-43502": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hr-89233": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hulk-assembler-gear-63930": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-hulk-blaster-72451": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "hyperfire-dart-tag": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "hyperfire": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/HyperFire?oldid=233876",
+          "kind": "source-snapshot",
+          "pageId": 35456
+        }
+      ]
+    },
+    "nerf-dir-hypnos-xix-1200-62687": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-imperial-at-act-86535": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Imperial_AT-ACT?oldid=231920",
+          "kind": "source-snapshot",
+          "pageId": 86535
+        }
+      ]
+    },
+    "nerf-dir-imperial-death-trooper-blaster-54018": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Imperial_Death_Trooper_Blaster?oldid=230208",
+          "kind": "source-snapshot",
+          "pageId": 54018
+        }
+      ]
+    },
+    "nerf-dir-imperial-death-trooper-deluxe-blaster-54023": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Imperial_Death_Trooper_Deluxe_Blaster?oldid=227340",
+          "kind": "source-snapshot",
+          "pageId": 54023
+        }
+      ]
+    },
+    "nerf-dir-improv-49085": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-impulse-40-90041": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-incisor-36041": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Incisor?oldid=227343",
+          "kind": "source-snapshot",
+          "pageId": 36041
+        }
+      ]
+    },
+    "nerf-dir-infinite-91674": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-infinus-57035": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries&#91;1&#93;",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Infinus?oldid=233898",
+          "kind": "source-snapshot",
+          "pageId": 57035
+        }
+      ]
+    },
+    "nerf-dir-ionfire-33762": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ir-83329": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/IR?oldid=230210",
+          "kind": "source-snapshot",
+          "pageId": 83329
+        }
+      ]
+    },
+    "nerf-dir-iron-flyers-23075": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-assembler-gear-63931": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-blaster-65615": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-monster-blast-blade-90306": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-repulsor-blast-82821": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-repulsor-blaster-82716": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-man-strikeshot-gauntlet-87573": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-raptor-4095": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-spider-assembler-gear-63932": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-iron-strike-blaster-4533": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-jango-fett-blaster-83429": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-jedi-slingshot-89247": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-jolt-60614": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "jolt": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-jupiter-xix-1000-64593": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-khaos-mxvi-4000-35460": {
+      "value": "6 节 D（1号）电池 / 可充电电池组",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries / Rechargeable Battery Pack",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Khaos_MXVI-4000?oldid=227418",
+          "kind": "source-snapshot",
+          "pageId": 35460
+        }
+      ]
+    },
+    "nerf-dir-knockout-xx-100-74240": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-komet-hunter-21998": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "kronos": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-laser-fang-4636": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Laser_Fang?oldid=234918",
+          "kind": "source-snapshot",
+          "pageId": 4636
+        }
+      ]
+    },
+    "nerf-dir-lawbringer-31485": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-legendary-tac-89157": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lightnin-blitz-4456": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lightning-bow-34578": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lock-n-load-3326": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longarm-36051": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longshot-54914": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longshot-cs-12-26555": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "longshot": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longshot-cs-6-world-s-smallest-91428": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longshot-front-blaster-3602": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-longstrike-62700": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "longstrike": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lp-90087": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lu-cio-blaster-67332": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lumanate-35674": {
+      "value": "3 节 AAA（7号）电池 （发光功能）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （glow feature）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Lumanate?oldid=227523",
+          "kind": "source-snapshot",
+          "pageId": 35674
+        }
+      ]
+    },
+    "nerf-dir-lumitron-7864": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-lynx-sd-1-72783": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-m41-a-pulse-blaster-88104": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/M41-A_Pulse_Blaster?oldid=230224",
+          "kind": "source-snapshot",
+          "pageId": 88104
+        }
+      ]
+    },
+    "nerf-dir-ma40-80223": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries&#91;1&#93;",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/MA40?oldid=230226",
+          "kind": "source-snapshot",
+          "pageId": 80223
+        }
+      ]
+    },
+    "nerf-dir-mach-100-87408": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Mach-100?oldid=231914",
+          "kind": "source-snapshot",
+          "pageId": 87408
+        }
+      ]
+    },
+    "nerf-dir-mad-hornet-4104": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-magnus-20013": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-magstrike-4789": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-magstrike-as-10-1984": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mako-rc-6-83659": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mandalorian-rocket-gauntlet-82748": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mangler-86567": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-manta-ray-4133": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mantis-lr-1-87297": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-marvel-s-venom-strike-blaster-92047": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-master-blaster-4320": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "maverick": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mccree-blaster-64623": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mediator-54405": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mediator-barrel-54880": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mediator-stock-blaster-57488": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mega-dart-barrel-extension-41303": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mega-mastodon-35457": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Mega_Mastodon?oldid=231480",
+          "kind": "source-snapshot",
+          "pageId": 35457
+        }
+      ]
+    },
+    "nerf-dir-mega-missile-launcher-87256": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mega-thunderbow-23746": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-megalodon-64684": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mei-blaster-67993": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mercury-xix-500-64592": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-messenger-24393": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ar-i-82849": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ar-l-71119": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-battle-bus-71122": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-blaster-2996": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-bombs-away-88654": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-doggo-88862": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-grappler-90571": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-hc-e-82825": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-hc-i-82851": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-hc-r-71124": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-llama-65587": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-peely-80600": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-rainbow-smash-80635": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-rl-65592": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-rl-i-82846": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-rl-l-82885": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-tac-smg-89460": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-thunder-crash-87637": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-tricera-blast-90665": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ts-65595": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ts-e-82823": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ts-i-82842": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-ts-r-82888": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-micro-y0nd3r-87921": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-miles-morales-assembler-gear-82916": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-miles-morales-blaster-89825": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mini-jet-squadron-55939": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mini-mischief-30056": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-mirage-xxiv-800-91741": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-missile-launcher-3297": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-missile-launcher-stock-41277": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-missilestorm-4321": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-modulus-ecs-10-30084": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Modulus_ECS-10?oldid=231867",
+          "kind": "source-snapshot",
+          "pageId": 30084
+        }
+      ]
+    },
+    "nerf-dir-mono-blast-4695": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-motoblitz-cs-10-88989": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Motoblitz_CS-10?oldid=230481",
+          "kind": "source-snapshot",
+          "pageId": 88989
+        }
+      ]
+    },
+    "nerf-dir-motofury-54933": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/MotoFury?oldid=227816",
+          "kind": "source-snapshot",
+          "pageId": 54933
+        }
+      ]
+    },
+    "nerf-dir-motorized-arc-fx-gauntlet-14395": {
+      "value": "3 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "3 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Motorized_Arc_FX_Gauntlet?oldid=233394",
+          "kind": "source-snapshot",
+          "pageId": 14395
+        }
+      ]
+    },
+    "nerf-dir-motorized-disk-launcher-4704": {
+      "value": "2 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Motorized_Disk_Launcher?oldid=234945",
+          "kind": "source-snapshot",
+          "pageId": 4704
+        }
+      ]
+    },
+    "nerf-dir-motorized-spider-force-web-blaster-23078": {
+      "value": "3 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "3 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Motorized_Spider_Force_Web_Blaster?oldid=227821",
+          "kind": "source-snapshot",
+          "pageId": 23078
+        }
+      ]
+    },
+    "nerf-dir-motostryke-80335": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/MotoStryke?oldid=234410",
+          "kind": "source-snapshot",
+          "pageId": 80335
+        }
+      ]
+    },
+    "nerf-dir-multi-dart-blaster-87263": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-nailbiter-63763": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-nanofire-57584": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-nb-1-missile-blaster-4213": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-needler-86912": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-negotiator-49058": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-nemesis-mxvii-10k-49879": {
+      "value": "6 节 D（1号）电池；或 Nerf Rival 专用可充电电池组（均另售）",
+      "basis": "snapshot-reviewed",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Nemesis_MXVII-10K",
+          "kind": "source-snapshot",
+          "supports": "正文记载 6 节 D 或 Rival 电池组；官方描述转录记载替代电源及另售状态",
+          "snapshot": "work/nerf-wiki-revisions",
+          "pageId": 49879
+        },
+        {
+          "url": "https://web.archive.org/web/20191109232818/https://nerf.hasbro.com/en-us/product/nerf-rival-nemesis-mxvii-10-k-red:04EE367E-5056-9047-F5C3-F9328C984FB8",
+          "kind": "official-archive-unavailable",
+          "supports": "原始官方出处，本次未能重新读取"
+        }
+      ]
+    },
+    "nerf-dir-ninja-commando-blaster-8642": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-nite-finder-4791": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Nite_Finder?oldid=234951",
+          "kind": "source-snapshot",
+          "pageId": 4791
+        }
+      ]
+    },
+    "nite-finder": {
+      "value": "2 节 AA（5号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Nite_Finder_EX-3?oldid=229760",
+          "kind": "source-snapshot",
+          "pageId": 1793
+        }
+      ]
+    },
+    "nerf-dir-nitron-5249": {
+      "value": "6 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Nitron?oldid=234930",
+          "kind": "source-snapshot",
+          "pageId": 5249
+        }
+      ]
+    },
+    "nerf-dir-nitroquad-4550": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-on-the-go-blaster-keychain-50279": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-one-75545": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/ONE?oldid=230260",
+          "kind": "source-snapshot",
+          "pageId": 75545
+        }
+      ]
+    },
+    "nerf-dir-one-screamer-88705": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/ONE_SCREAMER?oldid=227948",
+          "kind": "source-snapshot",
+          "pageId": 88705
+        }
+      ]
+    },
+    "nerf-dir-operator-db-2-89483": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-optic-qs-4-86242": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-optimus-primal-91287": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-outbreaker-bow-50159": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-palarandusk-90269": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-particle-blaster-87557": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pathfinder-xxii-1200-88648": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-perceptor-4380": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-perses-mxix-5000-64699": {
+      "value": "1 块 9.6 V 可充电镍氢电池（随附）",
+      "basis": "snapshot-reviewed",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Perses_MXIX-5000",
+          "kind": "source-snapshot",
+          "supports": "随附件记载镍氢电池，官方描述转录记载 9.6 V",
+          "snapshot": "work/nerf-wiki-revisions",
+          "pageId": 64699
+        },
+        {
+          "url": "https://web.archive.org/web/20190921212615/https://nerf.hasbro.com/en-us/product/perses-mxix-5000-nerf-rival-motorized-blaster-red:6722865A-CBDB-4FB0-A365-CCE45D7483D9",
+          "kind": "official-archive-unavailable",
+          "supports": "原始官方出处，本次未能重新读取"
+        }
+      ]
+    },
+    "nerf-dir-persuader-34934": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pharaoh-85264": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-phoenix-cs-10-88433": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Phoenix_CS-10?oldid=228008",
+          "kind": "source-snapshot",
+          "pageId": 88433
+        }
+      ]
+    },
+    "nerf-dir-phoenix-cs-6-84858": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Phoenix_CS-6?oldid=232099",
+          "kind": "source-snapshot",
+          "pageId": 84858
+        }
+      ]
+    },
+    "nerf-dir-pillager-s-crossbow-88532": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pilot-xxiii-100-90186": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pink-crush-12986": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pinpoint-91668": {
+      "value": "发射无需电池",
+      "basis": "curated-manual-detail",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Pinpoint?oldid=234351",
+          "kind": "source-snapshot",
+          "supports": "既有详情的手动栓动发射资料，仅描述发射",
+          "snapshot": "outputs/nerf-catalog/wiki-evidence.json",
+          "pageId": 91668
+        }
+      ]
+    },
+    "nerf-dir-plasma-ray-87600": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pocketstrike-36031": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-poe-dameron-blaster-54414": {
+      "value": "1 节 AA（5号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "1 \"AA\" battery （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Poe_Dameron_Blaster?oldid=230273",
+          "kind": "source-snapshot",
+          "pageId": 54414
+        }
+      ]
+    },
+    "nerf-dir-power-webs-spider-strike-crossbow-23081": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-powerbelle-19355": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Powerbelle?oldid=228069",
+          "kind": "source-snapshot",
+          "pageId": 19355
+        }
+      ]
+    },
+    "nerf-dir-powerclip-3310": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-praxis-5305": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "prometheus": {
+      "value": "1 块 9.6 V 可充电镍氢电池（随附）",
+      "basis": "official",
+      "sources": [
+        {
+          "url": "https://instructions.hasbro.com/en-ca/instruction/nerf-rival-prometheus-mxviii-20k",
+          "kind": "official",
+          "supports": "随附一块 9.6 V NiMH 可充电电池",
+          "checkedAt": "2026-10-23"
+        }
+      ]
+    },
+    "nerf-dir-prospect-qs-4-88424": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-proton-5404": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pulsator-3302": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pulse-laser-87590": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Pulse_Laser?oldid=230275",
+          "kind": "source-snapshot",
+          "pageId": 87590
+        }
+      ]
+    },
+    "nerf-dir-pump-sg-blaster-86927": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-purestrike-92109": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-pyragon-8665": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-qi-ra-blaster-60677": {
+      "value": "1 节 AA（5号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "1 \"AA\" battery （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Qi%27Ra_Blaster?oldid=228151",
+          "kind": "source-snapshot",
+          "pageId": 60677
+        }
+      ]
+    },
+    "nerf-dir-quadfire-qs-4-88443": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-quadrant-54461": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-quadrot-62428": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-quick-16-3973": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-quickstrike-4637": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-racer-91521": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-raider-cs-35-4851": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "raider": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rakor-90226": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rambler-90108": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "rampage": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-ramrod-5336": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-range-launcher-9692": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-range-shot-4584": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ranger-pd-5-88859": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rapid-fire-20-1801": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rapid-fire-as-20-71086": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rapid-glow-28487": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rapid-red-24396": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Rapid_Red?oldid=228386",
+          "kind": "source-snapshot",
+          "pageId": 24396
+        }
+      ]
+    },
+    "nerf-dir-rapid-reload-blaster-67256": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "rapidstrike": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/RapidStrike_CS-18?oldid=235322",
+          "kind": "source-snapshot",
+          "pageId": 15112
+        }
+      ]
+    },
+    "nerf-dir-rapidstrike-cs-18-world-s-smallest-91430": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-raptor-slash-88460": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-raptorstrike-49951": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ratchet-blast-4368": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rattler-4167": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ravager-36042": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rayven-cs-18-7233": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Rayven_CS-18_(N-Strike)?oldid=234836",
+          "kind": "source-snapshot",
+          "pageId": 7233
+        }
+      ]
+    },
+    "nerf-dir-rayven-stinger-21749": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Rayven_Stinger?oldid=232518",
+          "kind": "source-snapshot",
+          "pageId": 21749
+        }
+      ]
+    },
+    "nerf-dir-rayvenfire-52811": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/RayvenFire?oldid=232820",
+          "kind": "source-snapshot",
+          "pageId": 52811
+        }
+      ]
+    },
+    "nerf-dir-razor-fin-4917": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-razorbeast-4003": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-reactor-78797": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-reaper-blaster-wight-edition-64638": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rebel-u-wing-fighter-86524": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-recon-cq-12-74447": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "recon": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-recon-mkii-33761": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-recon-mkiii-87885": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-reflex-ix-1-2472": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-regulator-49953": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Regulator?oldid=235012",
+          "kind": "source-snapshot",
+          "pageId": 49953
+        }
+      ]
+    },
+    "retaliator": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-revoltinator-65210": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Revoltinator?oldid=230284",
+          "kind": "source-snapshot",
+          "pageId": 65210
+        }
+      ]
+    },
+    "nerf-dir-revonix360-12934": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-revreaper-54868": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "rex-rampage": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Rex-Rampage?oldid=233525",
+          "kind": "source-snapshot",
+          "pageId": 86923
+        }
+      ]
+    },
+    "nerf-dir-rey-island-journey-blaster-54417": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rey-island-journey-blaster-micro-shots-65617": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rey-jakku-blaster-37741": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rhino-fire-27607": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Rhino-Fire?oldid=230288",
+          "kind": "source-snapshot",
+          "pageId": 27607
+        }
+      ]
+    },
+    "nerf-dir-ricochet-15923": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rip-rocket-bow-arrow-88981": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rip-rocket-launcher-88982": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ripchain-59280": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ripchord-4549": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ripsaw-1991": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ripshot-15924": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rl-70676": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rl-l-74484": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rl-rippley-81013": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-roadhog-blaster-67992": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rocket-power-blaster-54011": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rocketstorm-4639": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ronin-assembler-gear-69913": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rotofury-30064": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rototrack-3299": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "rough-cut": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-rough-cut-2x4-micro-shots-59506": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-roundhouse-xx-1500-74227": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rukkus-ics-8-62526": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-rush-40-87403": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sabrewing-motorized-bow-88877": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries&#91;1&#93;",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Sabrewing_Motorized_Bow?oldid=234624",
+          "kind": "source-snapshot",
+          "pageId": 88877
+        }
+      ]
+    },
+    "saturn": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-sawtooth-4222": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scout-ix-3-2096": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scout-mkii-59342": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scout-trooper-ec-17-88193": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scoutfire-90119": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scravenger-58681": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scravenger-shoulder-stock-blaster-59649": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-scream-machine-87180": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/SCREAM_MACHINE?oldid=228626",
+          "kind": "source-snapshot",
+          "pageId": 87180
+        }
+      ]
+    },
+    "nerf-dir-secret-shot-4509": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-secret-shot-ii-4499": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-secret-strike-as-1-1794": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-secret-strike-pocket-blaster-5557": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-select-87887": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sergeant-jyn-erso-deluxe-blaster-50455": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Sergeant_Jyn_Erso_Deluxe_Blaster?oldid=230724",
+          "kind": "source-snapshot",
+          "pageId": 50455
+        }
+      ]
+    },
+    "nerf-dir-shadow-ics-6-62422": {
+      "value": "3 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Shadow_ICS-6?oldid=235007",
+          "kind": "source-snapshot",
+          "pageId": 62422
+        }
+      ]
+    },
+    "nerf-dir-shadow-sensei-89622": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-shadow-storm-91837": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-shadowspeed-recon-92122": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-shark-seeker-87592": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharp-shot-4227": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharp92-89984": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharpfire-30072": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharpfire-delta-39148": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharpshooter-3325": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sharpshooter-ii-4512": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-shellstrike-ds-6-76912": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "shockwave": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-sidestrike-15925": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sideswipe-xxi-1200-87189": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-siege-50-87411": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-signature-bow-54785": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-silentstrike-36034": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sith-trooper-blaster-79685": {
+      "value": "3 节 AAA（7号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "3 \"AAA\" batteries （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Sith_Trooper_Blaster?oldid=233438",
+          "kind": "source-snapshot",
+          "pageId": 79685
+        }
+      ]
+    },
+    "nerf-dir-skyblaze-87975": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slash-90278": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "sledgefire": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-slide-blast-armor-59952": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slingback-30053": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slinger-sd-1-87393": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slingfire-23687": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slingfire-dx400-4606": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slingshot-nerf-4100": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slingstrike-30092": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-slyshot-90350": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-smashshot-72810": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-smg-e-77105": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/SMG-E?oldid=230319",
+          "kind": "source-snapshot",
+          "pageId": 77105
+        }
+      ]
+    },
+    "nerf-dir-smg-l-86658": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/SMG-L?oldid=234194",
+          "kind": "source-snapshot",
+          "pageId": 86658
+        }
+      ]
+    },
+    "nerf-dir-smg-zesty-87684": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-snapfire-30588": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-snapfire-8-8689": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sneak-attacker-14774": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sneak-shot-4508": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-snow-golem-89932": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-solar-recon-15848": {
+      "value": "4 节 AA（5号）电池 （夜光功能）",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries （glow-in-the-dark）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Solar_Recon?oldid=228859",
+          "kind": "source-snapshot",
+          "pageId": 15848
+        }
+      ]
+    },
+    "soldier-76": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Soldier:_76_Blaster?oldid=231921",
+          "kind": "source-snapshot",
+          "pageId": 71724
+        }
+      ]
+    },
+    "nerf-dir-sonic-stinger-bow-n-arrow-4768": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-soul-catalyst-90207": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sp-l-65573": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sp-r-74482": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sp-rippley-81014": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-space-agent-15850": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spacelock-ray-91284": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spectre-rev-5-2603": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-speed-88872": {
+      "value": "6 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"C\" batteries&#91;1&#93;",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/SPEED?oldid=230450",
+          "kind": "source-snapshot",
+          "pageId": 88872
+        }
+      ]
+    },
+    "nerf-dir-speedload-6-3975": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-speedswarm-7215": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Speedswarm?oldid=234888",
+          "kind": "source-snapshot",
+          "pageId": 7215
+        }
+      ]
+    },
+    "nerf-dir-spider-racer-82711": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spider-man-2099-blaster-89826": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spider-man-blaster-66572": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spider-man-vs-venom-blaster-5929": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spider-man-web-blast-83441": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spiderbolt-73750": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-splitfire-4759": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-splitstrike-31504": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-spnkr-86916": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "sprinter": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Sprinter?oldid=233907",
+          "kind": "source-snapshot",
+          "pageId": 91816
+        }
+      ]
+    },
+    "nerf-dir-spylight-24398": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sr-82365": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sr-ripe-88207": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stampede-ecs-2795": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Stampede_ECS?oldid=234783",
+          "kind": "source-snapshot",
+          "pageId": 2795
+        }
+      ]
+    },
+    "nerf-dir-star-shot-22461": {
+      "value": "2 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Star_Shot?oldid=228993",
+          "kind": "source-snapshot",
+          "pageId": 22461
+        }
+      ]
+    },
+    "nerf-dir-star-lord-assembler-gear-63933": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-star-lord-battle-gear-blaster-67725": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-star-lord-quad-blaster-29735": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stark-strike-59973": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stealthfire-shield-23065": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stego-smash-86922": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stinger-4503": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stinger-sd-1-71679": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stinging-scarab-4878": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stockade-9194": {
+      "value": "3 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "3 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Stockade?oldid=230824",
+          "kind": "source-snapshot",
+          "pageId": 9194
+        }
+      ]
+    },
+    "nerf-dir-stockshot-50737": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-storm-scout-91329": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stormcharge-90293": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Stormcharge?oldid=233472",
+          "kind": "source-snapshot",
+          "pageId": 90293
+        }
+      ]
+    },
+    "nerf-dir-stormfire-5058": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stormlander-88534": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stormtrooper-blaster-rival-60983": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stratobow-36052": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stratohawk-61904": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/StratoHawk?oldid=229068",
+          "kind": "source-snapshot",
+          "pageId": 61904
+        }
+      ]
+    },
+    "nerf-dir-strike-89020": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/STRIKE?oldid=230338",
+          "kind": "source-snapshot",
+          "pageId": 89020
+        }
+      ]
+    },
+    "nerf-dir-strikeback-92140": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-strikeout-91534": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-striker-morpher-blaster-72716": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-striker-slingshot-5865": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "strongarm": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-strongarm-10666": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-strongarm-micro-shots-55320": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-strongheart-bow-30598": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "stryfe": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Stryfe_(Elite_XD)?oldid=230342",
+          "kind": "source-snapshot",
+          "pageId": 31922
+        }
+      ]
+    },
+    "nerf-dir-stryfe-micro-shots-59415": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-stryfe-cq-10-62339": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Stryfe_CQ-10?oldid=234177",
+          "kind": "source-snapshot",
+          "pageId": 62339
+        }
+      ]
+    },
+    "nerf-dir-stryfe-x-91213": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-1500-5649": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-250-3328": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-3000-3658": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-350-3331": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-5000-3330": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-750-3332": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-supermaxx-disc-shooter-4701": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-surestrike-62512": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-surgefire-54390": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-swarmfire-3428": {
+      "value": "6 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Swarmfire?oldid=234789",
+          "kind": "source-snapshot",
+          "pageId": 3428
+        }
+      ]
+    },
+    "nerf-dir-sweet-destiny-53466": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sweet-mystery-55406": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-sweet-revenge-12973": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-switch-shot-ex-3-2564": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-switchfire-3306": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-swivel-launcher-9686": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-takedown-xx-800-75004": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-talon-nerf-74228": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-talonstrike-61866": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tech-target-eliminator-4561": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-technician-db-2-88441": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-teenage-mutant-ninja-turtles-blaster-91206": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tennis-ball-blaster-large-74615": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-terrodak-90105": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tetrad-qs-4-88804": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-the-judge-nerf-49955": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-the-mandalorian-blaster-86964": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-the-mint-choco-freezer-89954": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-themberchaud-90212": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-thor-hammer-strike-83373": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-three-81859": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-throttleshot-54911": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-thunderblast-30523": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-thunderhawk-58479": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-thwip-tech-blaster-91491": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tie-striker-86525": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tiger-db-2-71681": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-titan-as-v-1-65274": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-titan-cs-50-65190": {
+      "value": "4 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Titan_CS-50?oldid=233872",
+          "kind": "source-snapshot",
+          "pageId": 65190
+        }
+      ]
+    },
+    "nerf-dir-tntina-s-ka-boom-bow-87952": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tobias-beckett-blaster-61974": {
+      "value": "1 节 AA（5号）电池 （灯光 和 音效）",
+      "basis": "source-snapshot",
+      "raw": "1 \"AA\" battery （lights 和 sounds）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Tobias_Beckett_Blaster?oldid=229488",
+          "kind": "source-snapshot",
+          "pageId": 61974
+        }
+      ]
+    },
+    "nerf-dir-topbreaker-92110": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-torbjo-rn-blaster-67207": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tornado-x-2-55842": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-torrent-nerf-pro-91827": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "tracer": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-tracker-ecs-10-71622": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Tracker_ECS-10?oldid=231996",
+          "kind": "source-snapshot",
+          "pageId": 71622
+        }
+      ]
+    },
+    "nerf-dir-trailblazer-rd-8-88722": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tri-break-54829": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "tri-strike": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-triad-ex-3-12006": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tribute-bow-79132": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-tricera-blast-86926": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-trilogy-36122": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "trilogy": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-trio-td-3-84863": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-triple-strike-4718": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-triple-torch-5060": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-true-legacy-bow-49086": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-truepoint-49807": {
+      "value": "2 节 AAA（7号）电池 （灯光）",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries （light）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/TruePoint?oldid=229567",
+          "kind": "source-snapshot",
+          "pageId": 49807
+        }
+      ]
+    },
+    "fortnite-ts": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-ts-r-blaster-74401": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-turbine-cs-18-84569": {
+      "value": "4 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Turbine_CS-18?oldid=231589",
+          "kind": "source-snapshot",
+          "pageId": 84569
+        }
+      ]
+    },
+    "nerf-dir-twinshock-49952": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-two-79263": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/TWO?oldid=230371",
+          "kind": "source-snapshot",
+          "pageId": 79263
+        }
+      ]
+    },
+    "nerf-dir-uppercut-80960": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-vagabond-31484": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-vanguard-lr-1-86240": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-venom-shot-4728": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-vibranium-strike-gauntlet-58255": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-vigilon-5293": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-viper-strike-88879": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "vision": {
+      "value": "发射无需电池",
+      "basis": "manual-firing-model",
+      "sources": []
+    },
+    "nerf-dir-voidcaster-49960": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-volt-sd-1-84981": {
+      "value": "2 节 AAA（7号）电池",
+      "basis": "source-snapshot",
+      "raw": "2 \"AAA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Volt_SD-1?oldid=231253",
+          "kind": "source-snapshot",
+          "pageId": 84981
+        }
+      ]
+    },
+    "nerf-dir-voyager-90224": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "vulcan": {
+      "value": "6 节 D（1号）电池 （全自动）",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries （全自动）",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Vulcan_EBF-25?oldid=234851",
+          "kind": "source-snapshot",
+          "pageId": 2401
+        }
+      ]
+    },
+    "nerf-dir-war-machine-battle-gauntlet-59977": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-ward-92108": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-warden-db-8-85082": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-warrior-bow-80822": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-warthog-4238": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-web-bolt-88161": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-web-launcher-90002": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-web-slinger-23084": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-whipshot-5091": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-whiptail-scorpion-4722": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wielder-92111": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wild-glam-34265": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wildfire-3305": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wingspeed-43308": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wolf-lr-1-71535": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wrathbolt-58286": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-wrist-blitzer-3309": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-zapsnaps-4324": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "nerf-dir-zeus-mxv-1200-30413": {
+      "value": "6 节 C（2号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"C\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Zeus_MXV-1200?oldid=230385",
+          "kind": "source-snapshot",
+          "pageId": 30413
+        }
+      ]
+    },
+    "dart-zone-ptt-gatling-blaster": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Quickfire_Gatling_Blaster",
+          "kind": "source-snapshot",
+          "pageId": 67013
+        }
+      ]
+    },
+    "dart-zone-ptt-power-strike-48": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries {{cite web",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Power_Strike_48",
+          "kind": "source-snapshot",
+          "pageId": 58780
+        }
+      ]
+    },
+    "dart-zone-ptt-quickfire-10": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-belt-blaster-quickfire-auto-fed-belt-blaster": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Quickfire_Auto_Fed_Belt_Blaster",
+          "kind": "source-snapshot",
+          "pageId": 67771
+        }
+      ]
+    },
+    "dart-zone-ptt-crossbow": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quickfire-12": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quickfire-6": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quickfire-sniper": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quickfire-powerstrike-24": {
+      "value": "4 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "4 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Quickfire_Powerstrike_24",
+          "kind": "source-snapshot",
+          "pageId": 60618
+        }
+      ]
+    },
+    "dart-zone-ptt-ballshooter": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-eagle": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-raptor": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-renegade": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-scorpion-gatling-blaster": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Scorpion",
+          "kind": "source-snapshot",
+          "pageId": 72313
+        }
+      ]
+    },
+    "dart-zone-ptt-talon": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-power-strike-9-hawkeye": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-blitzfire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-enforcer-belt-blaster": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Enforcer_Belt_Blaster",
+          "kind": "source-snapshot",
+          "pageId": 81387
+        }
+      ]
+    },
+    "dart-zone-ptt-havoc": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-legendfire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-magnum": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-phantom": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-powerbolt-belt-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-renegade-double-barrel": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-tri-fire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-accelerator-velocity": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Velocity",
+          "kind": "source-snapshot",
+          "pageId": 81488
+        }
+      ]
+    },
+    "dart-zone-ptt-dartstorm": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Dartstorm",
+          "kind": "source-snapshot",
+          "pageId": 81079
+        }
+      ]
+    },
+    "dart-zone-ptt-light-command-titan": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Titan_(Dart_Zone)",
+          "kind": "source-snapshot",
+          "pageId": 87700
+        }
+      ]
+    },
+    "dart-zone-ptt-quatroblast": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quickfire-insurgent-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-titanium": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-commandfire": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Commandfire",
+          "kind": "source-snapshot",
+          "pageId": 72025
+        }
+      ]
+    },
+    "dart-zone-ptt-double-trouble": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Double_Trouble",
+          "kind": "source-snapshot",
+          "pageId": 81055
+        }
+      ]
+    },
+    "dart-zone-ptt-powerball": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-quantum": {
+      "value": "6 节 D（1号）电池 / 可充电电池组",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries / Rechargeable Battery Pack",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Quantum",
+          "kind": "source-snapshot",
+          "pageId": 81170
+        }
+      ]
+    },
+    "dart-zone-ptt-destructor": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Destructor",
+          "kind": "source-snapshot",
+          "pageId": 76671
+        }
+      ]
+    },
+    "dart-zone-ptt-liberator": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-1": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-savage-spin": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Savage_Spin",
+          "kind": "source-snapshot",
+          "pageId": 73956
+        }
+      ]
+    },
+    "dart-zone-ptt-sentry-x2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-v-twin": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/V-Twin",
+          "kind": "source-snapshot",
+          "pageId": 73890
+        }
+      ]
+    },
+    "dart-zone-ptt-x-70": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-aeon-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-apex": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-cornerfire": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/CornerFire",
+          "kind": "source-snapshot",
+          "pageId": 84967
+        }
+      ]
+    },
+    "dart-zone-ptt-magnum-x2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-1-1": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-nexus-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-rifle-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-spectrum": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Spectrum",
+          "kind": "source-snapshot",
+          "pageId": 85513
+        }
+      ]
+    },
+    "dart-zone-ptt-sportsman": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-storm-squad": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-villainator": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-conquest-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-matrixfire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-3": {
+      "value": "8 节 AA（5号）电池；或 LiPo 电池（XT-60 接口）",
+      "basis": "mixed-official-and-snapshot",
+      "sources": [
+        {
+          "url": "https://dartzoneblasters.com/blogs/blog/dart-zone-mk-3-pro-series",
+          "kind": "official",
+          "supports": "8 节 AA 电池，另售",
+          "checkedAt": "2026-10-23"
+        },
+        {
+          "url": "https://nerf.fandom.com/wiki/MK-3",
+          "kind": "source-snapshot",
+          "supports": "LiPo 替代电源和 XT-60 接口",
+          "snapshot": "work/dartzone-wiki-raw.json"
+        }
+      ]
+    },
+    "dart-zone-ptt-monolith": {
+      "value": "6 节 D（1号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"D\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Monolith",
+          "kind": "source-snapshot",
+          "pageId": 87767
+        }
+      ]
+    },
+    "dart-zone-ptt-stryker": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-tomahawk-60": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Tomahawk_60",
+          "kind": "source-snapshot",
+          "pageId": 87677
+        }
+      ]
+    },
+    "dart-zone-ptt-blue-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-deuce-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-dictator": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-jurassic-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-1-2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-2-1": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-pyroraptor": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-ranger": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-tomcat": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-vulcanator": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Vulcanator",
+          "kind": "source-snapshot",
+          "pageId": 89561
+        }
+      ]
+    },
+    "dart-zone-ptt-aeon-pro-x": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-mk-4": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-nexus-pro-x": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-omnia-pro": {
+      "value": "1 块 可充电锂离子电池（随附）",
+      "basis": "included-contents-snapshot",
+      "raw": "1 Omnia Pro、1 Omnia Pro 枪托、1 set of Omnia Pro iron sights、1 rechargeable lithium-ion battery、1 USB cable charger、1 pair of Max Eyewear Gear、2 fifteen 半长软弹 magazine、30 Max Accurate 半长软弹、说明书",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Omnia_Pro",
+          "kind": "source-snapshot",
+          "pageId": 91292
+        }
+      ]
+    },
+    "dart-zone-ptt-outlaw": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-solo-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-thunderbolt": {
+      "value": "6 节 AA（5号）电池",
+      "basis": "source-snapshot",
+      "raw": "6 \"AA\" batteries",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/Thunderbolt_(Dart_Zone)",
+          "kind": "source-snapshot",
+          "pageId": 91330
+        }
+      ]
+    },
+    "dart-zone-ptt-archery-blaster-dart-bow-target-play-set": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-buccaneer": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-primus": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-vector-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-venom-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-volcanic-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-axis-switch-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-boxer-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-brute-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-chopper": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-cricket-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-delta-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-desperado": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-gauntlet-wrist-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-lancer": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-maxim-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-nexus-pro-x2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-qb-20": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-qr-stryker": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-strike-force": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-stryker-pro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-cyclone-x5": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-destroyer-xl": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-scorpion-bow": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "dart-zone-ptt-tornado-x2": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-dual": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-micro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-stalker": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-sidewinder": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-stealth-2011": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-thundershot": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-turbo-fire-legacy": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-vigilante": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-xcess": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hurricane": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-bug-attack-rapid-fire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-bug-attack-eliminator": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-bug-attack-crossbow": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-bug-blaster-bow": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-bug-attack-predator-tk3": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-reflex-revolver-tk6": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-max-attack": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-regenerator": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-turbo-advance": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-mk3": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-fury-4": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-recoil-kickback": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-reflex-6": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hawk-eye": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-turbo-fire-2019": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-dark-angel-bow": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-max-havoc": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-crusher": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-omega": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-quick-slide": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-dino-striker": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-claw-hunter": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-extinct": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-fortress": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-menace": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-flux": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-dread": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-griefer": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-last-stand": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-lock-blaster": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-pro-longshot": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-pro-fury-x": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-pro-aeb": {
+      "value": "可充电电池",
+      "basis": "source-snapshot",
+      "raw": "Rechargeable battery",
+      "sources": [
+        {
+          "url": "https://nerf.fandom.com/wiki/AEB_(X-Shot)",
+          "kind": "source-snapshot",
+          "pageId": 92082
+        }
+      ]
+    },
+    "xshot-xshot-pro-motorized-thrasher": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-pro-break-barrel": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-caliber": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-ranger-x8": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-ejector-shell": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-blastercorn": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-blastercorn-big-rizz": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-rage-fire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-micro": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-mad-mega-barrel": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-berzerko": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-manic": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-smoking-barrel": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-clip-mania": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-dartstorm": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-insanity-blitz-hammer": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-horrorfire-dread-hammer": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-horrorfire-doomsday": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-horrorfire-reaper-x": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-chaos-meteor": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-chaos-orbit": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-havoc": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-hpg-700": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-trace-fire": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-clutch": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-stinger": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-nightmare": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-nightstrike": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    },
+    "xshot-xshot-hyper-gel-gatling": {
+      "value": "",
+      "basis": "unknown",
+      "sources": []
+    }
+  }
+}

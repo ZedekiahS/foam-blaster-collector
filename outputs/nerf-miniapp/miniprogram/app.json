@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/brands/brands",
+    "pages/catalog/catalog",
+    "pages/collection/collection",
+    "pages/collection-set/collection-set",
+    "pages/more/more",
+    "pages/wanted/wanted",
+    "pages/detail/detail",
+    "pages/filters/filters",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTitleText": "软弹收藏家",
+    "navigationBarBackgroundColor": "#12365f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f2f5fa"
+  },
+  "tabBar": {
+    "color": "#52657b",
+    "selectedColor": "#164fbe",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/brands/brands",
+        "text": "图鉴",
+        "iconPath": "assets/tabbar/catalog.png",
+        "selectedIconPath": "assets/tabbar/catalog-active.png"
+      },
+      {
+        "pagePath": "pages/collection/collection",
+        "text": "我的收藏",
+        "iconPath": "assets/tabbar/collection.png",
+        "selectedIconPath": "assets/tabbar/collection-active.png"
+      },
+      {
+        "pagePath": "pages/more/more",
+        "text": "其他",
+        "iconPath": "assets/tabbar/more.png",
+        "selectedIconPath": "assets/tabbar/more-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,4299 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-09-17T06:05:57.461Z",
+  "scope": "Prime Time Toys foam-projectile launchers sold as Dart Zone, Adventure Force, Q-Factor, Air Zone, or Stats Blast; related makers under those retailer brands are excluded.",
+  "completeness": "best-effort, non-exhaustive historical catalog",
+  "normalizationRule": "Same underlying design across brand, colorway, region, or bundle is one model family; material feed or mechanism changes remain separate families.",
+  "sourceSummary": {
+    "officialCurrentProductPages": 47,
+    "communityMakerCandidates": 100,
+    "scopedCommunityCandidates": 96,
+    "normalizedModelFamilies": 102,
+    "normalizedVersions": 179,
+    "highConfidenceFamilies": 35,
+    "mediumConfidenceFamilies": 52,
+    "lowConfidenceFamilies": 15
+  },
+  "sources": [
+    {
+      "type": "official-current",
+      "url": "https://dartzoneblasters.com/collections/blasters"
+    },
+    {
+      "type": "official-history",
+      "url": "https://dartzoneblasters.com/pages/about"
+    },
+    {
+      "type": "community-maker-index",
+      "url": "https://nerf.fandom.com/wiki/Category:Prime_Time_Toys_blasters"
+    }
+  ],
+  "models": [
+    {
+      "id": "ptt-gatling-blaster",
+      "name": "Gatling Blaster",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2009,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_Gatling_Blaster",
+        "https://nerf.fandom.com/wiki/Gatling_Blaster",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/#/gatling-blaster/",
+        "http://web.archive.org/web/20130911221229/http://dartzoneblasters.com/#/gatling-blaster/",
+        "https://nerf.fandom.com/wiki/Punisher_Gatling_Blaster",
+        "https://web.archive.org/web/20101117052045/http://nerfornothing.blogspot.com:80/2009/09/air-zone-punisher-gatling-gun.html",
+        "https://web.archive.org/web/20120122155957/http://www.toysrus.com/product/index.jsp?productId=3709792",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-gatling-blaster-air-zone-punisher-gatling-blaster-1",
+          "name": "Air Zone Punisher Gatling Blaster",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Punisher_Gatling_Blaster",
+            "https://web.archive.org/web/20101117052045/http://nerfornothing.blogspot.com:80/2009/09/air-zone-punisher-gatling-gun.html",
+            "https://web.archive.org/web/20120122155957/http://www.toysrus.com/product/index.jsp?productId=3709792"
+          ]
+        },
+        {
+          "id": "ptt-gatling-blaster-air-zone-quickfire-gatling-blaster-1",
+          "name": "Air Zone Quickfire Gatling Blaster",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Gatling_Blaster"
+          ]
+        },
+        {
+          "id": "ptt-gatling-blaster-dart-zone-gatling-blaster-1",
+          "name": "Gatling Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Gatling_Blaster",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/#/gatling-blaster/",
+            "http://web.archive.org/web/20130911221229/http://dartzoneblasters.com/#/gatling-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-gatling-blaster-stats-blast-quickfire-gatling-blaster-2",
+          "name": "Stats Blast Quickfire Gatling Blaster",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Gatling_Blaster"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-power-strike-48",
+      "name": "Power Strike 48",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2010,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Power_Strike_48",
+        "https://web.archive.org/web/20191112093622/http://forums.humansvszombies.org/index.php/topic,1988.0/",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-power-strike-48-air-zone-power-strike-48-1",
+          "name": "Power Strike 48",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Power_Strike_48",
+            "https://web.archive.org/web/20191112093622/http://forums.humansvszombies.org/index.php/topic,1988.0/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quickfire-10",
+      "name": "Quickfire 10",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2010,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_10",
+        "https://nerf.fandom.com/wiki/Quickfire_10_(Air_Zone)"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-10-dart-zone-quickfire-10-1",
+          "name": "Quickfire 10",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_10"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-10-air-zone-quickfire-10-air-zone-1",
+          "name": "Air Zone Quickfire 10 (Air Zone)",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_10_(Air_Zone)"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-belt-blaster-quickfire-auto-fed-belt-blaster",
+      "name": "Belt Blaster / Quickfire Auto Fed Belt Blaster",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2011,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_Auto_Fed_Belt_Blaster",
+        "https://web.archive.org/web/20121127201723/http://www.toysrus.com/product/index.jsp?productId=12133952"
+      ],
+      "versions": [
+        {
+          "id": "ptt-belt-blaster-quickfire-auto-fed-belt-blaster-air-zone-quickfire-auto-fed-belt-blaster-1",
+          "name": "Air Zone Quickfire Auto Fed Belt Blaster",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Auto_Fed_Belt_Blaster",
+            "https://web.archive.org/web/20121127201723/http://www.toysrus.com/product/index.jsp?productId=12133952"
+          ]
+        },
+        {
+          "id": "ptt-belt-blaster-quickfire-auto-fed-belt-blaster-stats-blast-quickfire-auto-fed-belt-blaster-2",
+          "name": "Stats Blast Quickfire Auto Fed Belt Blaster",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Auto_Fed_Belt_Blaster",
+            "https://web.archive.org/web/20121127201723/http://www.toysrus.com/product/index.jsp?productId=12133952"
+          ]
+        },
+        {
+          "id": "ptt-belt-blaster-quickfire-auto-fed-belt-blaster-dart-zone-belt-blaster",
+          "name": "Dart Zone Belt Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Auto_Fed_Belt_Blaster"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-crossbow",
+      "name": "Crossbow",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "foam arrows",
+      "firstYear": 2011,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Crossbow_(Dart_Zone)",
+        "https://web.archive.org/web/20140925004947/http://dartzoneblasters.com/crossbow/",
+        "https://nerf.fandom.com/wiki/Cross_Bow"
+      ],
+      "versions": [
+        {
+          "id": "ptt-crossbow-dart-zone-crossbow-dart-zone-1",
+          "name": "Dart Zone Crossbow",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Crossbow_(Dart_Zone)",
+            "https://web.archive.org/web/20140925004947/http://dartzoneblasters.com/crossbow/"
+          ]
+        },
+        {
+          "id": "ptt-crossbow-air-zone-cross-bow-1",
+          "name": "Air Zone Cross Bow",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Cross_Bow"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quickfire-12",
+      "name": "Quickfire 12",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2011,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_12",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/quickfire-12/",
+        "https://web.archive.org/web/20131111072136/http://dartzoneblasters.com/quickfire-12/",
+        "https://nerf.fandom.com/wiki/Double_Barrel_Shooter",
+        "https://web.archive.org/web/20121209075100/http://www.toysrus.com/product/index.jsp?productId=12196304"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-12-air-zone-double-barrel-shooter-1",
+          "name": "Air Zone Double Barrel Shooter",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Double_Barrel_Shooter",
+            "https://web.archive.org/web/20121209075100/http://www.toysrus.com/product/index.jsp?productId=12196304"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-12-dart-zone-quickfire-12-1",
+          "name": "Quickfire 12",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_12",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/quickfire-12/",
+            "https://web.archive.org/web/20131111072136/http://dartzoneblasters.com/quickfire-12/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quickfire-6",
+      "name": "Quickfire 6",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2011,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_6"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-6-air-zone-quickfire-6-1",
+          "name": "Quickfire 6",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_6"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-6-dart-zone-quickfire-6",
+          "name": "Dart Zone Quickfire 6",
+          "brand": "Dart Zone",
+          "type": "retail-brand-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_6"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-quickfire-sniper",
+      "name": "Quickfire Sniper",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2011,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_Sniper"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-sniper-air-zone-quickfire-sniper-1",
+          "name": "Quickfire Sniper",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Sniper"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-quickfire-powerstrike-24",
+      "name": "Quickfire Powerstrike 24",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2012,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_Powerstrike_24",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/quickfire-powerstrike24/",
+        "https://web.archive.org/web/20131111072146/http://dartzoneblasters.com/quickfire-powerstrike24/",
+        "https://nerf.fandom.com/wiki/Quick_Fire_24"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-powerstrike-24-air-zone-quick-fire-24-1",
+          "name": "Air Zone Quick Fire 24",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quick_Fire_24"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-powerstrike-24-dart-zone-quickfire-powerstrike-24-1",
+          "name": "Quickfire Powerstrike 24",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Powerstrike_24",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/quickfire-powerstrike24/",
+            "https://web.archive.org/web/20131111072146/http://dartzoneblasters.com/quickfire-powerstrike24/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-ballshooter",
+      "name": "Ballshooter",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "foam rounds",
+      "firstYear": 2013,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Ball_Shooter",
+        "https://nerf.fandom.com/wiki/Ballshooter",
+        "https://web.archive.org/web/20131111072115/http://dartzoneblasters.com/power-ball-shooter/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-ballshooter-air-zone-ball-shooter-1",
+          "name": "Air Zone Ball Shooter",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Ball_Shooter"
+          ]
+        },
+        {
+          "id": "ptt-ballshooter-dart-zone-ballshooter-1",
+          "name": "Ballshooter",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Ballshooter",
+            "https://web.archive.org/web/20131111072115/http://dartzoneblasters.com/power-ball-shooter/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-eagle",
+      "name": "Eagle",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2014,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Eagle",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/eagle-dart-bow/",
+        "https://web.archive.org/web/20140925004952/http://dartzoneblasters.com/eagle-dart-bow/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-eagle-dart-zone-eagle-1",
+          "name": "Eagle",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Eagle",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/eagle-dart-bow/",
+            "https://web.archive.org/web/20140925004952/http://dartzoneblasters.com/eagle-dart-bow/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-raptor",
+      "name": "Raptor",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2014,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Raptor",
+        "http://dartzoneblasters.com/",
+        "http://dartzoneblasters.com/mini-dart-bow/",
+        "https://web.archive.org/web/20140904130119/http://dartzoneblasters.com/mini-dart-bow/",
+        "https://nerf.fandom.com/wiki/Xtreme_Dart_Bow"
+      ],
+      "versions": [
+        {
+          "id": "ptt-raptor-air-zone-xtreme-dart-bow-1",
+          "name": "Air Zone Xtreme Dart Bow",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Xtreme_Dart_Bow"
+          ]
+        },
+        {
+          "id": "ptt-raptor-dart-zone-raptor-1",
+          "name": "Dart Zone Raptor",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Raptor",
+            "http://dartzoneblasters.com/",
+            "http://dartzoneblasters.com/mini-dart-bow/",
+            "https://web.archive.org/web/20140904130119/http://dartzoneblasters.com/mini-dart-bow/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-renegade",
+      "name": "Renegade",
+      "brand": "Air Zone",
+      "series": "Retro-Shot",
+      "ammo": "full-length darts",
+      "firstYear": 2014,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Renegade_(Air_Zone)",
+        "https://dartzoneblasters.com/products/renegade-value-pack",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-renegade-air-zone-renegade-air-zone-1",
+          "name": "Air Zone Renegade (Air Zone)",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Renegade_(Air_Zone)"
+          ]
+        },
+        {
+          "id": "ptt-renegade-dart-zone-renegade-air-zone-3",
+          "name": "Dart Zone Renegade (Air Zone)",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Renegade_(Air_Zone)"
+          ]
+        },
+        {
+          "id": "ptt-renegade-stats-blast-renegade-air-zone-2",
+          "name": "Stats Blast Renegade (Air Zone)",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Renegade_(Air_Zone)"
+          ]
+        },
+        {
+          "id": "ptt-renegade-renegade-value-pack",
+          "name": "Retro-Shot™ Renegade Target Set",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6547",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/renegade-value-pack",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-scorpion-gatling-blaster",
+      "name": "Scorpion Gatling Blaster",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2014,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Scorpion",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/scorpion-rotating-barrel-auto-gatling-dart-blaster/",
+        "https://web.archive.org/web/20230109055640/https://dartzoneblasters.com/product/scorpion-rotating-barrel-auto-gatling-dart-blaster/",
+        "https://nerf.fandom.com/wiki/Scorpion_Motorized_Automatic_Gatling_Blaster",
+        "http://dartzoneblasters.com/scorpion-gatling-blaster/",
+        "https://dartzoneblasters.com",
+        "https://web.archive.org/web/20150206013245/http://dartzoneblasters.com/scorpion-gatling-blaster/",
+        "https://web.archive.org/web/20190209233252/http://www.blasterhub.com/2014/07/dart-zone-covert-ops-scorpion-gatling-blaster-review/",
+        "https://nerf.fandom.com/wiki/Scorpion_Commander",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/DZ_ScorpionCommanderInstructionSheet.pdf",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-scorpion-gatling-blaster-dart-zone-scorpion-motorized-automatic-gatling-blaster-1",
+          "name": "Dart Zone Scorpion Motorized Automatic Gatling Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Motorized_Automatic_Gatling_Blaster",
+            "http://dartzoneblasters.com/scorpion-gatling-blaster/",
+            "https://dartzoneblasters.com",
+            "https://web.archive.org/web/20150206013245/http://dartzoneblasters.com/scorpion-gatling-blaster/",
+            "https://web.archive.org/web/20190209233252/http://www.blasterhub.com/2014/07/dart-zone-covert-ops-scorpion-gatling-blaster-review/"
+          ]
+        },
+        {
+          "id": "ptt-scorpion-gatling-blaster-adventure-force-scorpion-1",
+          "name": "Adventure Force Scorpion",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/scorpion-rotating-barrel-auto-gatling-dart-blaster/",
+            "https://web.archive.org/web/20230109055640/https://dartzoneblasters.com/product/scorpion-rotating-barrel-auto-gatling-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-scorpion-gatling-blaster-dart-zone-scorpion-commander-1",
+          "name": "Dart Zone Scorpion Commander",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6300T1",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Commander",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/DZ_ScorpionCommanderInstructionSheet.pdf"
+          ]
+        },
+        {
+          "id": "ptt-scorpion-gatling-blaster-kmart-scorpion-white",
+          "name": "Kmart Scorpion white",
+          "brand": "Kmart",
+          "type": "regional-colorway",
+          "region": "Australia",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Commander"
+          ]
+        },
+        {
+          "id": "ptt-scorpion-gatling-blaster-dart-zone-scorpion-motorized-belt-blaster",
+          "name": "Dart Zone Scorpion Motorized Belt Blaster",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Commander"
+          ]
+        },
+        {
+          "id": "ptt-scorpion-gatling-blaster-dart-zone-super-commando-gatling-blaster",
+          "name": "Dart Zone Super Commando Gatling Blaster",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Commander"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-talon",
+      "name": "Talon",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2014,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Talon_(Dart_Zone)",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/talon-dart-blaster/",
+        "https://web.archive.org/web/20140925005059/http://dartzoneblasters.com/talon-dart-blaster/",
+        "https://web.archive.org/web/20170627115325/http://www.buffdaddynerf.com/2014/11/prime-time-toys-talon-review.html"
+      ],
+      "versions": [
+        {
+          "id": "ptt-talon-dart-zone-talon-dart-zone-1",
+          "name": "Talon",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6330",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Talon_(Dart_Zone)",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/talon-dart-blaster/",
+            "https://web.archive.org/web/20140925005059/http://dartzoneblasters.com/talon-dart-blaster/",
+            "https://web.archive.org/web/20170627115325/http://www.buffdaddynerf.com/2014/11/prime-time-toys-talon-review.html"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-power-strike-9-hawkeye",
+      "name": "Power Strike 9 / Hawkeye",
+      "brand": "Stats Blast",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2015,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Power_Strike_9",
+        "https://nerf.fandom.com/wiki/Hawkeye"
+      ],
+      "versions": [
+        {
+          "id": "ptt-power-strike-9-hawkeye-stats-blast-power-strike-9-1",
+          "name": "Stats Blast Power Strike 9",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Power_Strike_9"
+          ]
+        },
+        {
+          "id": "ptt-power-strike-9-hawkeye-dart-zone-hawkeye-1",
+          "name": "Dart Zone Hawkeye",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Hawkeye"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-blitzfire",
+      "name": "Blitzfire",
+      "brand": "Dart Zone",
+      "series": "Nitroshot",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Blitzfire_X2",
+        "https://nerf.fandom.com/wiki/Blitzfire",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-blitzfire-quickshot-auto-advance-rotating-cylinder-dart-blaster/",
+        "https://web.archive.org/web/20201025214025/https://dartzoneblasters.com/product/dart-zone-blitzfire-quickshot-auto-advance-rotating-cylinder-dart-blaster/",
+        "https://nerf.fandom.com/wiki/Dinoblitz",
+        "https://dartzoneblasters.com/product/adventure-force-dinoblitz-auto-advance-quickshot-blaster/",
+        "https://web.archive.org/web/20211223220452/https://dartzoneblasters.com/product/adventure-force-dinoblitz-auto-advance-quickshot-blaster/",
+        "https://dartzoneblasters.com/products/blitzfire-x2-2-pack-dart-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-blitzfire-dart-zone-blitzfire-1",
+          "name": "Blitzfire",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6359S",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Blitzfire",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-blitzfire-quickshot-auto-advance-rotating-cylinder-dart-blaster/",
+            "https://web.archive.org/web/20201025214025/https://dartzoneblasters.com/product/dart-zone-blitzfire-quickshot-auto-advance-rotating-cylinder-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-blitzfire-dart-zone-blitzfire-x2-1",
+          "name": "Dart Zone Blitzfire X2",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Blitzfire_X2"
+          ]
+        },
+        {
+          "id": "ptt-blitzfire-adventure-force-dinoblitz-1",
+          "name": "Adventure Force Dinoblitz",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6359D",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dinoblitz",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-dinoblitz-auto-advance-quickshot-blaster/",
+            "https://web.archive.org/web/20211223220452/https://dartzoneblasters.com/product/adventure-force-dinoblitz-auto-advance-quickshot-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-blitzfire-blitzfire-x2-2-pack-dart-blaster",
+          "name": "Nitroshot Blitzfire X2 2-Pack",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6359-1",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/blitzfire-x2-2-pack-dart-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-enforcer-belt-blaster",
+      "name": "Enforcer Belt Blaster",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Enforcer_Belt_Blaster",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/enforcer-blaster/",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/DZ_EnforcerInstructionSheet.pdf",
+        "https://web.archive.org/web/20180212111845/http://dartzoneblasters.com/shop/dart-zone-covert-ops/enforcer-blaster/",
+        "https://web.archive.org/web/20190920050307/https://blasterhub.com/2016/06/full-auto-dart-zone-enforcer-revealed/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-enforcer-belt-blaster-adventure-force-enforcer-belt-blaster",
+          "name": "Adventure Force Enforcer Belt Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Enforcer_Belt_Blaster"
+          ]
+        },
+        {
+          "id": "ptt-enforcer-belt-blaster-dart-zone-enforcer-belt-blaster-1",
+          "name": "Enforcer Belt Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6370",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Enforcer_Belt_Blaster",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/enforcer-blaster/",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/DZ_EnforcerInstructionSheet.pdf",
+            "https://web.archive.org/web/20180212111845/http://dartzoneblasters.com/shop/dart-zone-covert-ops/enforcer-blaster/",
+            "https://web.archive.org/web/20190920050307/https://blasterhub.com/2016/06/full-auto-dart-zone-enforcer-revealed/"
+          ]
+        },
+        {
+          "id": "ptt-enforcer-belt-blaster-dart-zone-enforcer-super-commando",
+          "name": "Dart Zone Enforcer Super Commando",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Enforcer_Belt_Blaster"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-havoc",
+      "name": "Havoc",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Havoc_(Dart_Zone)",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/",
+        "https://web.archive.org/web/20180217230636/http://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-havoc-adventure-force-havoc-dart-zone-2",
+          "name": "Adventure Force Havoc",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6358",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Havoc_(Dart_Zone)",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/",
+            "https://web.archive.org/web/20180217230636/http://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/"
+          ]
+        },
+        {
+          "id": "ptt-havoc-dart-zone-havoc-dart-zone-1",
+          "name": "Dart Zone Havoc",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6358",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Havoc_(Dart_Zone)",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/",
+            "https://web.archive.org/web/20180217230636/http://dartzoneblasters.com/shop/dart-zone-covert-ops/havoc/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-legendfire",
+      "name": "Legendfire",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Legendfire",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/",
+        "https://dartzoneblasters.com/product/legendfire-pump-action-powershot-blaster/",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/legendfire-powershot-blaster/",
+        "https://web.archive.org/web/20201025221102/https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-legendfire-adventure-force-legendfire-2",
+          "name": "Adventure Force Legendfire",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6369",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Legendfire",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/",
+            "https://dartzoneblasters.com/product/legendfire-pump-action-powershot-blaster/",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/legendfire-powershot-blaster/",
+            "https://web.archive.org/web/20201025221102/https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-legendfire-dart-zone-legendfire-1",
+          "name": "Dart Zone Legendfire",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6369",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Legendfire",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/",
+            "https://dartzoneblasters.com/product/legendfire-pump-action-powershot-blaster/",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/legendfire-powershot-blaster/",
+            "https://web.archive.org/web/20201025221102/https://dartzoneblasters.com/product/dart-zone-legendfire-powershot-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-magnum",
+      "name": "Magnum",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Magnum",
+        "http://dartzoneblasters.com",
+        "http://dartzoneblasters.com/magnum-drum-install/",
+        "http://dartzoneblasters.com/shop/dart-zone-covert-ops/magnum-blaster/",
+        "https://web.archive.org/web/20180213174729/http://dartzoneblasters.com/shop/dart-zone-covert-ops/magnum-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-magnum-dart-zone-magnum-1",
+          "name": "Magnum",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6388",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Magnum",
+            "http://dartzoneblasters.com",
+            "http://dartzoneblasters.com/magnum-drum-install/",
+            "http://dartzoneblasters.com/shop/dart-zone-covert-ops/magnum-blaster/",
+            "https://web.archive.org/web/20180213174729/http://dartzoneblasters.com/shop/dart-zone-covert-ops/magnum-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-magnum-stats-blast-drumroll",
+          "name": "Stats Blast Drumroll",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Magnum"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-phantom",
+      "name": "Phantom",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Phantom"
+      ],
+      "versions": [
+        {
+          "id": "ptt-phantom-dart-zone-phantom-1",
+          "name": "Phantom",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Phantom"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-powerbolt-belt-blaster",
+      "name": "Powerbolt Belt Blaster",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Powerbolt_Belt_Blaster",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/powerbolt-belt-blaster/",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/6355T_PowerBolt_IM_5_19_15OL.pdf",
+        "https://web.archive.org/web/20191114073941/https://dartzoneblasters.com/shop/dart-zone-covert-ops/powerbolt-belt-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-powerbolt-belt-blaster-adventure-force-powerbolt-belt-blaster",
+          "name": "Adventure Force Powerbolt Belt Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Powerbolt_Belt_Blaster"
+          ]
+        },
+        {
+          "id": "ptt-powerbolt-belt-blaster-dart-zone-powerbolt-belt-blaster-1",
+          "name": "Powerbolt Belt Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6355T",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Powerbolt_Belt_Blaster",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/powerbolt-belt-blaster/",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/6355T_PowerBolt_IM_5_19_15OL.pdf",
+            "https://web.archive.org/web/20191114073941/https://dartzoneblasters.com/shop/dart-zone-covert-ops/powerbolt-belt-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-powerbolt-belt-blaster-air-zone-powerbolt-belt-blaster",
+          "name": "Air Zone Powerbolt Belt Blaster",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Powerbolt_Belt_Blaster"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-renegade-double-barrel",
+      "name": "Renegade Double Barrel",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Renegade_Double_Barrel"
+      ],
+      "versions": [
+        {
+          "id": "ptt-renegade-double-barrel-dart-zone-renegade-double-barrel-1",
+          "name": "Renegade Double Barrel",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Renegade_Double_Barrel"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-tri-fire",
+      "name": "Tri-Fire",
+      "brand": "Adventure Force",
+      "series": "Retro-Shot",
+      "ammo": "full-length darts",
+      "firstYear": 2016,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Tri-Fire",
+        "https://dartzoneblasters.com/products/byo-retroshot-tri-fire",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-tri-fire-adventure-force-tri-max",
+          "name": "Adventure Force Tri-Max",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tri-Fire"
+          ]
+        },
+        {
+          "id": "ptt-tri-fire-dart-zone-tri-fire-1",
+          "name": "Tri-Fire",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tri-Fire"
+          ]
+        },
+        {
+          "id": "ptt-tri-fire-byo-retroshot-tri-fire",
+          "name": "Build it Yourself Retro-Shot™ Tri-Fire Blaster Kit",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6544",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/byo-retroshot-tri-fire",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-tri-fire-stats-blast-tri-fire",
+          "name": "Stats Blast Tri-Fire",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tri-Fire"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-accelerator-velocity",
+      "name": "Accelerator / Velocity",
+      "brand": "Adventure Force",
+      "series": "BallistixOps",
+      "ammo": "foam rounds",
+      "firstYear": 2017,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Velocity",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/ballistixops-velocity-motorized-ball-blaster/",
+        "https://web.archive.org/web/20200411202823/https://dartzoneblasters.com/shop/dart-zone-covert-ops/ballistixops-velocity-motorized-ball-blaster/",
+        "https://nerf.fandom.com/wiki/Accelerator",
+        "https://web.archive.org/web/20190923023128/https://www.primetimetoys.com/toys/tactical-strike-accelerator-motorized-ball-blaster/",
+        "https://www.primetimetoys.com",
+        "https://www.primetimetoys.com/toys/tactical-strike-accelerator-motorized-ball-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-accelerator-velocity-adventure-force-accelerator-1",
+          "name": "Adventure Force Accelerator",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Accelerator",
+            "https://web.archive.org/web/20190923023128/https://www.primetimetoys.com/toys/tactical-strike-accelerator-motorized-ball-blaster/",
+            "https://www.primetimetoys.com",
+            "https://www.primetimetoys.com/toys/tactical-strike-accelerator-motorized-ball-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-accelerator-velocity-adventure-force-accelerator-gen-2",
+          "name": "Adventure Force Accelerator Gen 2",
+          "brand": "Adventure Force",
+          "type": "revision",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Accelerator"
+          ]
+        },
+        {
+          "id": "ptt-accelerator-velocity-dart-zone-velocity-1",
+          "name": "Dart Zone Velocity",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Velocity",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/ballistixops-velocity-motorized-ball-blaster/",
+            "https://web.archive.org/web/20200411202823/https://dartzoneblasters.com/shop/dart-zone-covert-ops/ballistixops-velocity-motorized-ball-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-dartstorm",
+      "name": "Dartstorm",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2017,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Dartstorm",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/product/dartstorm-motorized-belt-blaster/",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dartstorm-belt-blaster/",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/Dartstorm_DZ-MANUAL_2017.pdf",
+        "https://web.archive.org/web/20200323192900/https://dartzoneblasters.com/shop/dart-zone-covert-ops/dartstorm-belt-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-dartstorm-dart-zone-dartstorm-1",
+          "name": "Dartstorm",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dartstorm",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/dartstorm-motorized-belt-blaster/",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dartstorm-belt-blaster/",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/Dartstorm_DZ-MANUAL_2017.pdf",
+            "https://web.archive.org/web/20200323192900/https://dartzoneblasters.com/shop/dart-zone-covert-ops/dartstorm-belt-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-light-command-titan",
+      "name": "Light Command / Titan",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2017,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Titan_(Dart_Zone)",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-titan-belt-blaster/",
+        "https://web.archive.org/web/20210515194739/https://dartzoneblasters.com/product/dart-zone-titan-belt-blaster/",
+        "https://nerf.fandom.com/wiki/Light_Command",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/light-command/",
+        "https://web.archive.org/web/20180212111553/http://dartzoneblasters.com/shop/dart-zone-covert-ops/light-command/",
+        "https://web.archive.org/web/20181224142058/http://www.blasterhub.com/2017/08/adventure-force-light-command-review/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-light-command-titan-adventure-force-light-command-1",
+          "name": "Adventure Force Light Command",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6868",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Light_Command",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/light-command/",
+            "https://web.archive.org/web/20180212111553/http://dartzoneblasters.com/shop/dart-zone-covert-ops/light-command/",
+            "https://web.archive.org/web/20181224142058/http://www.blasterhub.com/2017/08/adventure-force-light-command-review/"
+          ]
+        },
+        {
+          "id": "ptt-light-command-titan-dart-zone-titan-dart-zone-1",
+          "name": "Dart Zone Titan",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6262T",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Titan_(Dart_Zone)",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-titan-belt-blaster/",
+            "https://web.archive.org/web/20210515194739/https://dartzoneblasters.com/product/dart-zone-titan-belt-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quatroblast",
+      "name": "Quatroblast",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2017,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quatroblast_(Adventure_Force)",
+        "https://nerf.fandom.com/wiki/Quatroblast",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/quatroblast/",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/Quatroblast-DZ-manual.pdf",
+        "https://web.archive.org/web/20200322073317/https://dartzoneblasters.com/shop/dart-zone-covert-ops/quatroblast/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quatroblast-adventure-force-quatroblast-adventure-force-1",
+          "name": "Adventure Force Quatroblast (Adventure Force)",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6247",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quatroblast_(Adventure_Force)"
+          ]
+        },
+        {
+          "id": "ptt-quatroblast-dart-zone-quatroblast-1",
+          "name": "Quatroblast",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6347",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quatroblast",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/quatroblast/",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/Quatroblast-DZ-manual.pdf",
+            "https://web.archive.org/web/20200322073317/https://dartzoneblasters.com/shop/dart-zone-covert-ops/quatroblast/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quickfire-insurgent-blaster",
+      "name": "Quickfire Insurgent Blaster",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2017,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quickfire_Insurgent_Blaster"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quickfire-insurgent-blaster-dart-zone-quickfire-insurgent-blaster-1",
+          "name": "Quickfire Insurgent Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Insurgent_Blaster"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-insurgent-blaster-stats-blast-divergent-dual-twin-pack",
+          "name": "Stats Blast Divergent Dual Twin Pack",
+          "brand": "Stats Blast",
+          "type": "bundle",
+          "region": "unknown",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Insurgent_Blaster"
+          ]
+        },
+        {
+          "id": "ptt-quickfire-insurgent-blaster-dart-zone-auto-advance-twin-blaster",
+          "name": "Dart Zone Auto-Advance Twin Blaster",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quickfire_Insurgent_Blaster"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-titanium",
+      "name": "Titanium",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2017,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Titanium",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/tactical-strike-titanium-powerball-blaster/",
+        "https://web.archive.org/web/20191230095700/https://dartzoneblasters.com/shop/dart-zone-covert-ops/tactical-strike-titanium-powerball-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-titanium-adventure-force-titanium-1",
+          "name": "Titanium",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Titanium",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/tactical-strike-titanium-powerball-blaster/",
+            "https://web.archive.org/web/20191230095700/https://dartzoneblasters.com/shop/dart-zone-covert-ops/tactical-strike-titanium-powerball-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-commandfire",
+      "name": "Commandfire",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2018,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Commandfire",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-commandfire-motorized-full-auto-dart-blaster-hopper/",
+        "https://web.archive.org/web/20190930002445/https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-commandfire-motorized-full-auto-dart-blaster-hopper/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-commandfire-adventure-force-commandfire-1",
+          "name": "Commandfire",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Commandfire",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-commandfire-motorized-full-auto-dart-blaster-hopper/",
+            "https://web.archive.org/web/20190930002445/https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-commandfire-motorized-full-auto-dart-blaster-hopper/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-double-trouble",
+      "name": "Double Trouble",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2018,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Double_Trouble",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-double-trouble-drum-motorized-blaster/",
+        "https://web.archive.org/web/20200321164034/https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-double-trouble-drum-motorized-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-double-trouble-adventure-force-double-trouble-1",
+          "name": "Double Trouble",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Double_Trouble",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-double-trouble-drum-motorized-blaster/",
+            "https://web.archive.org/web/20200321164034/https://dartzoneblasters.com/shop/adventure-force-blasters/adventure-force-double-trouble-drum-motorized-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-powerball",
+      "name": "Powerball",
+      "brand": "Dart Zone",
+      "series": "BallistixOps",
+      "ammo": "foam rounds",
+      "firstYear": 2018,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Powerball",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-ballistixops-powerball-blaster/",
+        "https://dartzoneblasters.com/wp2/wp-content/uploads/Ballistix_DZ-Manual-2017.pdf",
+        "https://web.archive.org/web/20171219200415/http://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-ballistixops-powerball-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-powerball-dart-zone-powerball-1",
+          "name": "Powerball",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6530",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Powerball",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-ballistixops-powerball-blaster/",
+            "https://dartzoneblasters.com/wp2/wp-content/uploads/Ballistix_DZ-Manual-2017.pdf",
+            "https://web.archive.org/web/20171219200415/http://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-ballistixops-powerball-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-quantum",
+      "name": "Quantum",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2018,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Quantum",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-quantum-motorized-ball-blaster/",
+        "https://web.archive.org/web/20200326195348/https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-quantum-motorized-ball-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-quantum-adventure-force-quantum-1",
+          "name": "Quantum",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Quantum",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-quantum-motorized-ball-blaster/",
+            "https://web.archive.org/web/20200326195348/https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-quantum-motorized-ball-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-destructor",
+      "name": "Destructor",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2019,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Destructor",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/product/dart-zone-destructor-motorized-rapid-load-dart-blaster/",
+        "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-destructor-rapid-load-dart-blaster/",
+        "https://web.archive.org/web/20201025215551/https://dartzoneblasters.com/product/dart-zone-destructor-motorized-rapid-load-dart-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-destructor-dart-zone-destructor-1",
+          "name": "Destructor",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Destructor",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/dart-zone-destructor-motorized-rapid-load-dart-blaster/",
+            "https://dartzoneblasters.com/shop/dart-zone-covert-ops/dart-zone-destructor-rapid-load-dart-blaster/",
+            "https://web.archive.org/web/20201025215551/https://dartzoneblasters.com/product/dart-zone-destructor-motorized-rapid-load-dart-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-liberator",
+      "name": "Liberator",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2019,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Liberator",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-tactical-strike-liberator-spring-powered-pump-action-ball-blaster/",
+        "https://web.archive.org/web/20210613121442/https://dartzoneblasters.com/product/adventure-force-tactical-strike-liberator-spring-powered-pump-action-ball-blaster/",
+        "https://dartzoneblasters.com/products/liberator",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-liberator-adventure-force-liberator-1",
+          "name": "Liberator",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "5520",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Liberator",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-tactical-strike-liberator-spring-powered-pump-action-ball-blaster/",
+            "https://web.archive.org/web/20210613121442/https://dartzoneblasters.com/product/adventure-force-tactical-strike-liberator-spring-powered-pump-action-ball-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-liberator-liberator",
+          "name": "Liberator",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "5520-HD",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/liberator",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-mk-1",
+      "name": "MK-1",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2019,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-1"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-1-dart-zone-mk-1-1",
+          "name": "MK-1",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-1"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-savage-spin",
+      "name": "Savage Spin",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2019,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Savage_Spin",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/",
+        "https://dartzoneblasters.com/product/savage-spin-triple-drum-motorized-blaster/",
+        "https://web.archive.org/web/20201025225637/https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/",
+        "https://dartzoneblasters.com/products/savage-spin-triple-drum-motorized-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-savage-spin-adventure-force-savage-spin-1",
+          "name": "Adventure Force Savage Spin",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6445",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Savage_Spin",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/",
+            "https://dartzoneblasters.com/product/savage-spin-triple-drum-motorized-blaster/",
+            "https://web.archive.org/web/20201025225637/https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-savage-spin-dart-zone-savage-spin-2",
+          "name": "Dart Zone Savage Spin",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6445",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Savage_Spin",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/",
+            "https://dartzoneblasters.com/product/savage-spin-triple-drum-motorized-blaster/",
+            "https://web.archive.org/web/20201025225637/https://dartzoneblasters.com/product/adventure-force-savage-spin-motorized-triple-drum-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-savage-spin-savage-spin-triple-drum-motorized-blaster",
+          "name": "Savage Spin Triple-Drum Motorized Blaster",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6445-M",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/savage-spin-triple-drum-motorized-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-sentry-x2",
+      "name": "Sentry X2",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2019,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Sentry_X2",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-sentry-x2-spring-action-ball-blaster/",
+        "https://web.archive.org/web/20201010190806/https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-sentry-x2-spring-action-ball-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-sentry-x2-adventure-force-sentry-x2-1",
+          "name": "Sentry X2",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "5528",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Sentry_X2",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-sentry-x2-spring-action-ball-blaster/",
+            "https://web.archive.org/web/20201010190806/https://dartzoneblasters.com/shop/tactical-strike/adventure-force-tactical-strike-sentry-x2-spring-action-ball-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-v-twin",
+      "name": "V-Twin",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2019,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/V-Twin",
+        "https://dartzoneblasters.com",
+        "https://dartzoneblasters.com/product/adventure-force-v%e2%80%90twin-motorized-gatling-belt-dart-blaster/",
+        "https://web.archive.org/web/20201025215207/https://dartzoneblasters.com/product/adventure-force-v%E2%80%90twin-motorized-gatling-belt-dart-blaster/",
+        "https://dartzoneblasters.com/products/adventure-force-v-twin-motorized-gatling-belt-dart-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-v-twin-adventure-force-v-twin-1",
+          "name": "Adventure Force V-Twin",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/V-Twin",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/adventure-force-v%e2%80%90twin-motorized-gatling-belt-dart-blaster/",
+            "https://web.archive.org/web/20201025215207/https://dartzoneblasters.com/product/adventure-force-v%E2%80%90twin-motorized-gatling-belt-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-v-twin-dart-zone-v-twin-2",
+          "name": "Dart Zone V-Twin",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/V-Twin",
+            "https://dartzoneblasters.com",
+            "https://dartzoneblasters.com/product/adventure-force-v%e2%80%90twin-motorized-gatling-belt-dart-blaster/",
+            "https://web.archive.org/web/20201025215207/https://dartzoneblasters.com/product/adventure-force-v%E2%80%90twin-motorized-gatling-belt-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-v-twin-adventure-force-v-twin-motorized-gatling-belt-dart-blaster",
+          "name": "V-Twin Motorized Gatling Belt Dart Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6400",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-v-twin-motorized-gatling-belt-dart-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-x-70",
+      "name": "X-70",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2019,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/X-70"
+      ],
+      "versions": [
+        {
+          "id": "ptt-x-70-dart-zone-compact-power-blaster",
+          "name": "Dart Zone Compact Power Blaster",
+          "brand": "Dart Zone",
+          "type": "retail-brand-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-70"
+          ]
+        },
+        {
+          "id": "ptt-x-70-stats-blast-x-70-1",
+          "name": "X-70",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/X-70"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-aeon-pro",
+      "name": "Aeon Pro",
+      "brand": "Adventure Force",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Aeon_Pro",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/",
+        "https://web.archive.org/web/20201022142853/https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-aeon-pro-adventure-force-aeon-pro-1",
+          "name": "Adventure Force Aeon Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6105",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Aeon_Pro",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20201022142853/https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-aeon-pro-dart-zone-aeon-pro-2",
+          "name": "Dart Zone Aeon Pro",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6105",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Aeon_Pro",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20201022142853/https://dartzoneblasters.com/product/adventure-force-aeon-pro-ultimate-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-aeon-pro-dart-zone-max-aeon-pro",
+          "name": "Dart Zone Max Aeon Pro",
+          "brand": "Dart Zone",
+          "type": "regional-release",
+          "region": "international",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Aeon_Pro"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-apex",
+      "name": "Apex",
+      "brand": "Dart Zone",
+      "series": "BallistixOps",
+      "ammo": "foam rounds",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Apex"
+      ],
+      "versions": [
+        {
+          "id": "ptt-apex-dart-zone-apex-1",
+          "name": "Apex",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Apex"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-cornerfire",
+      "name": "CornerFire",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/CornerFire",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-cornerfire-motorized-cornershot-dart-blaster/",
+        "https://web.archive.org/web/20200726191052/https://blasterhub.com/2020/06/dart-zone-announces-cornershot/",
+        "https://web.archive.org/web/20201022151548/https://dartzoneblasters.com/product/dart-zone-cornerfire-motorized-cornershot-dart-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-cornerfire-adventure-force-cornerfire-1",
+          "name": "CornerFire",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/CornerFire",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-cornerfire-motorized-cornershot-dart-blaster/",
+            "https://web.archive.org/web/20200726191052/https://blasterhub.com/2020/06/dart-zone-announces-cornershot/",
+            "https://web.archive.org/web/20201022151548/https://dartzoneblasters.com/product/dart-zone-cornerfire-motorized-cornershot-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-cornerfire-adventure-force-cornerfire",
+          "name": "Adventure Force CornerFire",
+          "brand": "Adventure Force",
+          "type": "regional-release",
+          "region": "Canada",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/CornerFire"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-magnum-x2",
+      "name": "Magnum X2",
+      "brand": "Dart Zone",
+      "series": "Nitroshot",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Magnum_X2",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/magnum-x2-superdrum-blaster/",
+        "https://web.archive.org/web/20201022150551/https://dartzoneblasters.com/product/magnum-x2-superdrum-blaster/",
+        "https://dartzoneblasters.com/products/magnum-x2-superdrum-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-magnum-x2-dart-zone-magnum-x2-1",
+          "name": "Magnum X2",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Magnum_X2",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/magnum-x2-superdrum-blaster/",
+            "https://web.archive.org/web/20201022150551/https://dartzoneblasters.com/product/magnum-x2-superdrum-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-magnum-x2-magnum-x2-superdrum-blaster",
+          "name": "Nitroshot Magnum X2",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6388",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/magnum-x2-superdrum-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-mk-1-1",
+      "name": "MK-1.1",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2020,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-1.1",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-pro-mk-1-1-pro-series-blaster-copy/",
+        "https://web.archive.org/web/20201022150133/https://dartzoneblasters.com/product/dart-zone-pro-mk-1-1-pro-series-blaster-copy/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-1-1-dart-zone-mk-1-1-1",
+          "name": "MK-1.1",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6235R-1",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-1.1",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-pro-mk-1-1-pro-series-blaster-copy/",
+            "https://web.archive.org/web/20201022150133/https://dartzoneblasters.com/product/dart-zone-pro-mk-1-1-pro-series-blaster-copy/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-mk-2",
+      "name": "MK-2",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "half-length darts",
+      "firstYear": 2020,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-2",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/pro-mk-2/",
+        "https://web.archive.org/web/20201221221733/https://dartzoneblasters.com/product/pro-mk-2/",
+        "https://dartzoneblasters.com/products/mk-2-nitroshot-green",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/nitroshot-mk-2-blue"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-2-dart-zone-mk-2-1",
+          "name": "MK-2",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6108",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-2",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/pro-mk-2/",
+            "https://web.archive.org/web/20201221221733/https://dartzoneblasters.com/product/pro-mk-2/"
+          ]
+        },
+        {
+          "id": "ptt-mk-2-mk-2-nitroshot-green",
+          "name": "MK-2 Nitroshot - Green",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6108-G",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/mk-2-nitroshot-green",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-mk-2-nitroshot-mk-2-blue",
+          "name": "Nitroshot+ MK-2 Blue",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6108-B",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-mk-2-blue",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-nexus-pro",
+      "name": "Nexus Pro",
+      "brand": "Adventure Force",
+      "series": "Dart Zone Max",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Nexus_Pro",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/",
+        "https://web.archive.org/web/20201216232240/https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-nexus-pro-adventure-force-nexus-pro-1",
+          "name": "Adventure Force Nexus Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6100",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Nexus_Pro",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20201216232240/https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-nexus-pro-dart-zone-nexus-pro-2",
+          "name": "Dart Zone Nexus Pro",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6100",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Nexus_Pro",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20201216232240/https://dartzoneblasters.com/product/adventure-force-nexus-pro-ultimate-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-nexus-pro-dart-zone-max-nexus-pro",
+          "name": "Dart Zone Max Nexus Pro",
+          "brand": "Dart Zone",
+          "type": "regional-release",
+          "region": "international",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Nexus_Pro"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-rifle-blaster",
+      "name": "Rifle Blaster",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Rifle_Blaster"
+      ],
+      "versions": [
+        {
+          "id": "ptt-rifle-blaster-dart-zone-rifle-blaster-1",
+          "name": "Rifle Blaster",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Rifle_Blaster"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-spectrum",
+      "name": "Spectrum",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Spectrum",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/",
+        "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+        "https://dartzoneblasters.com/product/dart-zone-spectrum-motorized-clip-fed-blaster/",
+        "https://web.archive.org/web/20201022145903/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+        "https://web.archive.org/web/20210411213959/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+        "https://web.archive.org/web/20210515192745/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-spectrum-adventure-force-spectrum-1",
+          "name": "Adventure Force Spectrum",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6374",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Spectrum",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/",
+            "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://dartzoneblasters.com/product/dart-zone-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20201022145903/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20210411213959/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20210515192745/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/"
+          ]
+        },
+        {
+          "id": "ptt-spectrum-dart-zone-spectrum-2",
+          "name": "Dart Zone Spectrum",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6374",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Spectrum",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/",
+            "https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://dartzoneblasters.com/product/dart-zone-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20201022145903/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20210411213959/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster/",
+            "https://web.archive.org/web/20210515192745/https://dartzoneblasters.com/product/adventure-force-spectrum-motorized-clip-fed-blaster-red/"
+          ]
+        },
+        {
+          "id": "ptt-spectrum-kmart-spectrum-white",
+          "name": "Kmart Spectrum white",
+          "brand": "Kmart",
+          "type": "regional-colorway",
+          "region": "Australia",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Spectrum"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-sportsman",
+      "name": "Sportsman",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Sportsman",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product-category/dart-blasters/",
+        "https://dartzoneblasters.com/product/adventure-force-sportsman-dart-hopper-tactical-blaster/",
+        "https://web.archive.org/web/20201022154658/https://dartzoneblasters.com/product/adventure-force-sportsman-dart-hopper-tactical-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-sportsman-adventure-force-sportsman-1",
+          "name": "Sportsman",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Sportsman",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product-category/dart-blasters/",
+            "https://dartzoneblasters.com/product/adventure-force-sportsman-dart-hopper-tactical-blaster/",
+            "https://web.archive.org/web/20201022154658/https://dartzoneblasters.com/product/adventure-force-sportsman-dart-hopper-tactical-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-storm-squad",
+      "name": "Storm Squad",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Storm_Squad",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/storm-squadquick-shot-blaster/",
+        "https://web.archive.org/web/20201025223548/https://dartzoneblasters.com/product/storm-squadquick-shot-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-storm-squad-dart-zone-storm-squad-1",
+          "name": "Storm Squad",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Storm_Squad",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/storm-squadquick-shot-blaster/",
+            "https://web.archive.org/web/20201025223548/https://dartzoneblasters.com/product/storm-squadquick-shot-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-villainator",
+      "name": "Villainator",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2020,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Villainator",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster/",
+        "https://web.archive.org/web/20201025224147/https://dartzoneblasters.com/product/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster/",
+        "https://dartzoneblasters.com/products/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-villainator-adventure-force-villainator-1",
+          "name": "Villainator",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Villainator",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster/",
+            "https://web.archive.org/web/20201025224147/https://dartzoneblasters.com/product/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster/"
+          ]
+        },
+        {
+          "id": "ptt-villainator-adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster",
+          "name": "Villainator Submachine Pump Action Superdrum Dart Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6387",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-villainator-submachine-pump-action-superdrum-dart-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-villainator-dart-zone-villainator",
+          "name": "Dart Zone Villainator",
+          "brand": "Dart Zone",
+          "type": "regional-release",
+          "region": "Europe",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Villainator"
+          ]
+        },
+        {
+          "id": "ptt-villainator-dart-zone-villainator-blue",
+          "name": "Dart Zone Villainator blue",
+          "brand": "Dart Zone",
+          "type": "regional-colorway",
+          "region": "Australia",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Villainator"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-conquest-pro",
+      "name": "Conquest Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Conquest_Pro",
+        "https://www.walmart.com/ip/Adventure-Force-Tactical-Strike-Conquest-Pro-Half-Length-Dart-Blaster-Shoots-Over-125-Feet/185917597"
+      ],
+      "versions": [
+        {
+          "id": "ptt-conquest-pro-adventure-force-conquest-pro-1",
+          "name": "Conquest Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Conquest_Pro",
+            "https://www.walmart.com/ip/Adventure-Force-Tactical-Strike-Conquest-Pro-Half-Length-Dart-Blaster-Shoots-Over-125-Feet/185917597"
+          ]
+        },
+        {
+          "id": "ptt-conquest-pro-dart-zone-max-conquest-pro",
+          "name": "Dart Zone Max Conquest Pro",
+          "brand": "Dart Zone",
+          "type": "regional-release",
+          "region": "international",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Conquest_Pro"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-matrixfire",
+      "name": "Matrixfire",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Matrixfire",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-matrixfire-motorized-foam-dart-hopper-blaster/",
+        "https://web.archive.org/web/20210806014848/https://dartzoneblasters.com/product/https-dartzoneblasters-com-product-adventure-force-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-matrixfire-adventure-force-matrixfire-1",
+          "name": "Matrixfire",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6308",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Matrixfire",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-matrixfire-motorized-foam-dart-hopper-blaster/",
+            "https://web.archive.org/web/20210806014848/https://dartzoneblasters.com/product/https-dartzoneblasters-com-product-adventure-force-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-mk-3",
+      "name": "MK-3",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-3",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/post/dart-zone-blasters/dart-zone-mk-3-2/",
+        "https://dartzoneblasters.com/product/dart-zone-mk-3/",
+        "https://web.archive.org/web/20210912185437/https://dartzoneblasters.com/post/dart-zone-blasters/dart-zone-mk-3-2/",
+        "https://web.archive.org/web/20211006154237/https://dartzoneblasters.com/product/dart-zone-mk-3/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-3-dart-zone-mk-3-1",
+          "name": "MK-3",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-3",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/post/dart-zone-blasters/dart-zone-mk-3-2/",
+            "https://dartzoneblasters.com/product/dart-zone-mk-3/",
+            "https://web.archive.org/web/20210912185437/https://dartzoneblasters.com/post/dart-zone-blasters/dart-zone-mk-3-2/",
+            "https://web.archive.org/web/20211006154237/https://dartzoneblasters.com/product/dart-zone-mk-3/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-monolith",
+      "name": "Monolith",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Monolith",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-tactical-strike-monolith-automatic-ball-blaster-with-40-rounds/",
+        "https://web.archive.org/web/20210803215633/https://dartzoneblasters.com/product/adventure-force-tactical-strike-monolith-automatic-ball-blaster-with-40-rounds/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-monolith-adventure-force-monolith-1",
+          "name": "Monolith",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Monolith",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-tactical-strike-monolith-automatic-ball-blaster-with-40-rounds/",
+            "https://web.archive.org/web/20210803215633/https://dartzoneblasters.com/product/adventure-force-tactical-strike-monolith-automatic-ball-blaster-with-40-rounds/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-stryker",
+      "name": "Stryker",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Stryker",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/post/dart-zone-max-stryker-ultimate-dart-blaster/",
+        "https://dartzoneblasters.com/product/dart-zone-max-stryker-ultimate-dart-blaster/",
+        "https://web.archive.org/web/20210517183412/https://dartzoneblasters.com/post/dart-zone-max-stryker-ultimate-dart-blaster/",
+        "https://web.archive.org/web/20210803234509/https://dartzoneblasters.com/product/dart-zone-max-stryker-ultimate-dart-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-stryker-dart-zone-stryker-1",
+          "name": "Stryker",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": "6601",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Stryker",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/post/dart-zone-max-stryker-ultimate-dart-blaster/",
+            "https://dartzoneblasters.com/product/dart-zone-max-stryker-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20210517183412/https://dartzoneblasters.com/post/dart-zone-max-stryker-ultimate-dart-blaster/",
+            "https://web.archive.org/web/20210803234509/https://dartzoneblasters.com/product/dart-zone-max-stryker-ultimate-dart-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-tomahawk-60",
+      "name": "Tomahawk 60",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2021,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Tomahawk_60",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/tomahawk-60-motorized-superdrum-blaster/",
+        "https://web.archive.org/web/20210515200959/https://dartzoneblasters.com/product/tomahawk-60-motorized-superdrum-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-tomahawk-60-dart-zone-tomahawk-60-1",
+          "name": "Tomahawk 60",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tomahawk_60",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/tomahawk-60-motorized-superdrum-blaster/",
+            "https://web.archive.org/web/20210515200959/https://dartzoneblasters.com/product/tomahawk-60-motorized-superdrum-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-blue-blaster",
+      "name": "Blue Blaster",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Blue_Blaster",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-blue-blaster/",
+        "https://web.archive.org/web/20220813224949/https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-blue-blaster/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-blue-blaster-adventure-force-blue-blaster-1",
+          "name": "Blue Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Blue_Blaster",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-blue-blaster/",
+            "https://web.archive.org/web/20220813224949/https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-blue-blaster/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-deuce-pro",
+      "name": "Deuce Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Deuce_Pro",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-deuce-pro/",
+        "https://web.archive.org/web/20220813224603/https://dartzoneblasters.com/product/adventure-force-deuce-pro/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-deuce-pro-adventure-force-deuce-pro-1",
+          "name": "Deuce Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Deuce_Pro",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-deuce-pro/",
+            "https://web.archive.org/web/20220813224603/https://dartzoneblasters.com/product/adventure-force-deuce-pro/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-dictator",
+      "name": "Dictator",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Dictator",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-max-dictator/",
+        "https://web.archive.org/web/20220813223622/https://dartzoneblasters.com/product/dart-zone-max-dictator/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-dictator-dart-zone-dictator-1",
+          "name": "Dictator",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Dictator",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-max-dictator/",
+            "https://web.archive.org/web/20220813223622/https://dartzoneblasters.com/product/dart-zone-max-dictator/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-jurassic-pro",
+      "name": "Jurassic Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Jurassic_Pro",
+        "https://dartzoneblasters.com/product/jurassic-pro-ultimate-tranquilizer-blaster/",
+        "https://web.archive.org/web/20220325180545/https://www.reddit.com/r/Nerf/comments/tnq7xz/happy_birthday_to_me_have_yall_seen_this_yet_i/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-jurassic-pro-adventure-force-jurassic-pro-1",
+          "name": "Jurassic Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6350LP",
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Jurassic_Pro",
+            "https://dartzoneblasters.com/product/jurassic-pro-ultimate-tranquilizer-blaster/",
+            "https://web.archive.org/web/20220325180545/https://www.reddit.com/r/Nerf/comments/tnq7xz/happy_birthday_to_me_have_yall_seen_this_yet_i/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-mk-1-2",
+      "name": "MK-1.2",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-1.2",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/",
+        "https://web.archive.org/web/20220624182851/https://www.instagram.com/accounts/login/?next=/p/CfKF7ZzDCLA/",
+        "https://web.archive.org/web/20220721012432/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-1-2-dart-zone-mk-1-2-1",
+          "name": "MK-1.2",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-1.2",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/",
+            "https://web.archive.org/web/20220624182851/https://www.instagram.com/accounts/login/?next=/p/CfKF7ZzDCLA/",
+            "https://web.archive.org/web/20220721012432/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-mk-2-1",
+      "name": "MK-2.1",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-2.1",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-2-1/",
+        "https://web.archive.org/web/20220624004513/https://www.instagram.com/accounts/login/?next=/p/CfKFsDDj3cn/",
+        "https://web.archive.org/web/20220721013827/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-2-1/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-2-1-dart-zone-mk-2-1-1",
+          "name": "MK-2.1",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-2.1",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-2-1/",
+            "https://web.archive.org/web/20220624004513/https://www.instagram.com/accounts/login/?next=/p/CfKFsDDj3cn/",
+            "https://web.archive.org/web/20220721013827/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-2-1/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-pyroraptor",
+      "name": "Pyroraptor",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Pyroraptor",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-pyroraptor/",
+        "https://web.archive.org/web/20230109054550/https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-pyroraptor/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-pyroraptor-adventure-force-pyroraptor-1",
+          "name": "Pyroraptor",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Pyroraptor",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-pyroraptor/",
+            "https://web.archive.org/web/20230109054550/https://dartzoneblasters.com/product/adventure-force-jurassic-world-dominion-pyroraptor/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-ranger",
+      "name": "Ranger",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "foam rounds",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Ranger",
+        "https://www.walmart.com/ip/Adventure-Force-Tactical-Strike-Ranger-Power-Pump-Ball-Blaster-High-FPS-Compatible-with-NERF-RIVAL/414638172"
+      ],
+      "versions": [
+        {
+          "id": "ptt-ranger-adventure-force-ranger-1",
+          "name": "Ranger",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Ranger",
+            "https://www.walmart.com/ip/Adventure-Force-Tactical-Strike-Ranger-Power-Pump-Ball-Blaster-High-FPS-Compatible-with-NERF-RIVAL/414638172"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-tomcat",
+      "name": "Tomcat",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Tomcat",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-max-tomcat/",
+        "https://web.archive.org/web/20230108044237/https://dartzoneblasters.com/product/dart-zone-max-tomcat/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-tomcat-dart-zone-tomcat-1",
+          "name": "Tomcat",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tomcat",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-max-tomcat/",
+            "https://web.archive.org/web/20230108044237/https://dartzoneblasters.com/product/dart-zone-max-tomcat/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-vulcanator",
+      "name": "Vulcanator",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2022,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Vulcanator",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-vulcanator/",
+        "https://web.archive.org/web/20220816012629/https://dartzoneblasters.com/product/dart-zone-vulcanator/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-vulcanator-dart-zone-vulcanator-1",
+          "name": "Vulcanator",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Vulcanator",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-vulcanator/",
+            "https://web.archive.org/web/20220816012629/https://dartzoneblasters.com/product/dart-zone-vulcanator/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-aeon-pro-x",
+      "name": "Aeon Pro X",
+      "brand": "Dart Zone",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2023,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/dz-aeon-pro",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/aeon-pro-x",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-aeon-pro-x-dz-aeon-pro",
+          "name": "Aeon Pro X",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6205-EU",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/dz-aeon-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-aeon-pro-x-aeon-pro-x",
+          "name": "Aeon Pro X",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6205",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/aeon-pro-x",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-mk-4",
+      "name": "MK-4",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Pro",
+      "ammo": "half-length darts",
+      "firstYear": 2023,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/MK-4",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/",
+        "https://dartzoneblasters.com/product/mk-4-spring-powered-dart-blaster/",
+        "https://web.archive.org/web/20220721012432/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-mk-4-dart-zone-mk-4-1",
+          "name": "MK-4",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/MK-4",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/",
+            "https://dartzoneblasters.com/product/mk-4-spring-powered-dart-blaster/",
+            "https://web.archive.org/web/20220721012432/https://dartzoneblasters.com/product/dart-zone-pro-series-mk-1-2/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-nexus-pro-x",
+      "name": "Nexus Pro X",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2023,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Nexus_Pro_X",
+        "https://dartzoneblasters.com/products/nexus-pro-x",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-nexus-pro-x-adventure-force-nexus-pro-x-1",
+          "name": "Nexus Pro X",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Nexus_Pro_X"
+          ]
+        },
+        {
+          "id": "ptt-nexus-pro-x-nexus-pro-x",
+          "name": "Nexus Pro X",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6203",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nexus-pro-x",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-omnia-pro",
+      "name": "Omnia Pro",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2023,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Omnia_Pro",
+        "http://web.archive.org/web/20230810193456/https://dartzoneblasters.com/product/max-omnia-pro/",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/max-omnia-pro/",
+        "https://dartzoneblasters.com/products/nitroshot-omnia-pro-gen-3-blue",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-omnia-pro-dart-zone-omnia-pro-1",
+          "name": "Omnia Pro",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Omnia_Pro",
+            "http://web.archive.org/web/20230810193456/https://dartzoneblasters.com/product/max-omnia-pro/",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/max-omnia-pro/"
+          ]
+        },
+        {
+          "id": "ptt-omnia-pro-nitroshot-omnia-pro-gen-3-blue",
+          "name": "Nitroshot+ Omnia Pro Blue",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6106N-B",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-omnia-pro-gen-3-blue",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-omnia-pro-dart-zone-max-omnia-pro-gen-2",
+          "name": "Dart Zone Max Omnia Pro Gen 2",
+          "brand": "Dart Zone",
+          "type": "revision",
+          "region": "US",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Omnia_Pro"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-outlaw",
+      "name": "Outlaw",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2023,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Outlaw",
+        "http://web.archive.org/web/20231019135944/https://dartzoneblasters.com/product/max-outlaw/",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/max-outlaw/",
+        "https://dartzoneblasters.com/products/nitroshot-outlaw-blue",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/nitroshot-outlaw-green",
+        "https://dartzoneblasters.com/products/nitroshot-outlaw-purple"
+      ],
+      "versions": [
+        {
+          "id": "ptt-outlaw-dart-zone-outlaw-1",
+          "name": "Outlaw",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Outlaw",
+            "http://web.archive.org/web/20231019135944/https://dartzoneblasters.com/product/max-outlaw/",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/max-outlaw/"
+          ]
+        },
+        {
+          "id": "ptt-outlaw-nitroshot-outlaw-blue",
+          "name": "Nitroshot+ Outlaw - Blue",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6621-B",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-outlaw-blue",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-outlaw-nitroshot-outlaw-green",
+          "name": "Nitroshot+ Outlaw - Green",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6621-G",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-outlaw-green",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-outlaw-nitroshot-outlaw-purple",
+          "name": "Nitroshot+ Outlaw - Purple",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6621-P",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-outlaw-purple",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-solo-pro",
+      "name": "Solo Pro",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2023,
+      "status": "available",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Solo",
+        "https://dartzoneblasters.com/",
+        "https://dartzoneblasters.com/product/solo-pro/",
+        "https://web.archive.org/web/20240117064936/https://dartzoneblasters.com/product/solo-pro/",
+        "https://dartzoneblasters.com/products/nitroshot-solo-pro-purple",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/build-it-yourself-solo-pro-blaster-kit",
+        "https://dartzoneblasters.com/products/nitroshot-solo-pro-pink",
+        "https://dartzoneblasters.com/products/nitroshot-solo-green"
+      ],
+      "versions": [
+        {
+          "id": "ptt-solo-pro-dart-zone-solo-1",
+          "name": "Dart Zone Solo",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Solo",
+            "https://dartzoneblasters.com/",
+            "https://dartzoneblasters.com/product/solo-pro/",
+            "https://web.archive.org/web/20240117064936/https://dartzoneblasters.com/product/solo-pro/"
+          ]
+        },
+        {
+          "id": "ptt-solo-pro-build-it-yourself-solo-pro-blaster-kit",
+          "name": "Build It Yourself Solo Pro Blaster Kit",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6204-DIY-T",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/build-it-yourself-solo-pro-blaster-kit",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-solo-pro-nitroshot-solo-green",
+          "name": "Nitroshot+ Solo Green",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6204T",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-solo-green",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-solo-pro-nitroshot-solo-pro-purple",
+          "name": "Nitroshot+ Solo Pro - Purple",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6204-P",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-solo-pro-purple",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-solo-pro-nitroshot-solo-pro-pink",
+          "name": "Nitroshot+ Solo Pro - Pink",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6204-PK",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-solo-pro-pink",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-thunderbolt",
+      "name": "Thunderbolt",
+      "brand": "Dart Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2023,
+      "status": "historical-status-unknown",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Thunderbolt_(Dart_Zone)",
+        "https://dartzoneblasters.com/product/thunderbolt/"
+      ],
+      "versions": [
+        {
+          "id": "ptt-thunderbolt-dart-zone-thunderbolt-dart-zone-1",
+          "name": "Thunderbolt",
+          "brand": "Dart Zone",
+          "type": "base-release",
+          "region": "unknown",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Thunderbolt_(Dart_Zone)",
+            "https://dartzoneblasters.com/product/thunderbolt/"
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ptt-archery-blaster-dart-bow-target-play-set",
+      "name": "Archery Blaster Dart Bow & Target Play Set",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/archery-blaster-set",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-archery-blaster-dart-bow-target-play-set-archery-blaster-set",
+          "name": "Archery Blaster Dart Bow & Target Play Set",
+          "brand": "Adventure Force",
+          "type": "bundle",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6339",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/archery-blaster-set",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-buccaneer",
+      "name": "Buccaneer",
+      "brand": "Adventure Force",
+      "series": "Nitroshot",
+      "ammo": "full-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/nitroshot-buccaneer-x2",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/buccaneer-dart-blaster-pirate-role-play-set"
+      ],
+      "versions": [
+        {
+          "id": "ptt-buccaneer-buccaneer-dart-blaster-pirate-role-play-set",
+          "name": "Buccaneer Dart Blaster & Pirate Role Play Set",
+          "brand": "Adventure Force",
+          "type": "bundle",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6326-RP",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/buccaneer-dart-blaster-pirate-role-play-set",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-buccaneer-nitroshot-buccaneer-x2",
+          "name": "Nitroshot Buccaneer X2",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6252-2",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-buccaneer-x2",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-primus",
+      "name": "Primus",
+      "brand": "Dart Zone",
+      "series": "Nitroshot",
+      "ammo": "full-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/primus",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/qr-15-primus"
+      ],
+      "versions": [
+        {
+          "id": "ptt-primus-primus",
+          "name": "Nitroshot Primus",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6515",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/primus",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-primus-qr-15-primus",
+          "name": "QR-15 Motorized Magazine Blaster",
+          "brand": "Q-Factor",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "BPS-6515",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/qr-15-primus",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-vector-pro",
+      "name": "Vector Pro",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/nitroshot-vector-pro",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/pages/about"
+      ],
+      "versions": [
+        {
+          "id": "ptt-vector-pro-nitroshot-vector-pro",
+          "name": "Nitroshot+ Vector Pro",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6616",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-vector-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-venom-pro",
+      "name": "Venom Pro",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/venom-pro-uv",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/nitroshot-venom-pro-purple",
+        "https://dartzoneblasters.com/products/venom"
+      ],
+      "versions": [
+        {
+          "id": "ptt-venom-pro-venom-pro-uv",
+          "name": "Nitroshot+ Venom Pro UV",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6607-UV",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/venom-pro-uv",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-venom-pro-venom",
+          "name": "Nitroshot+ Venom Pro - Green",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6607",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/venom",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-venom-pro-nitroshot-venom-pro-purple",
+          "name": "Nitroshot+ Venom Pro Purple",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6607-P",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-venom-pro-purple",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-volcanic-pro",
+      "name": "Volcanic Pro",
+      "brand": "Dart Zone",
+      "series": "Dart Zone Max",
+      "ammo": "half-length darts",
+      "firstYear": 2025,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/volcanic-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-volcanic-pro-volcanic-pro",
+          "name": "Nitroshot+ Volcanic Pro",
+          "brand": "Dart Zone",
+          "type": "current-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6612",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/volcanic-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-axis-switch-pro",
+      "name": "Axis Switch Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/axis-switch-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-axis-switch-pro-axis-switch-pro",
+          "name": "Axis Switch Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6211",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/axis-switch-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-boxer-pro",
+      "name": "Boxer Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/boxer-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-boxer-pro-boxer-pro",
+          "name": "Boxer Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6620",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/boxer-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-brute-pro",
+      "name": "Brute Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/adventure-force-brute-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-brute-pro-adventure-force-brute-pro",
+          "name": "Brute Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6327",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-brute-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-chopper",
+      "name": "Chopper",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/adventure-force-chopper",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-chopper-adventure-force-chopper",
+          "name": "Adventure Force Chopper",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6342",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-chopper",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-cricket-pro",
+      "name": "Cricket Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/adventure-force-cricket-pro-dart-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-cricket-pro-adventure-force-cricket-pro-dart-blaster",
+          "name": "Cricket Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6613",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-cricket-pro-dart-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-delta-pro",
+      "name": "Delta Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/delta-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-delta-pro-delta-pro",
+          "name": "Delta Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6213",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/delta-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-desperado",
+      "name": "Desperado",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/desperado",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-desperado-desperado",
+          "name": "Desperado",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6310",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/desperado",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-gauntlet-wrist-blaster",
+      "name": "Gauntlet Wrist Blaster",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/adventure-force-gauntlet-wrist-blaster",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-gauntlet-wrist-blaster-adventure-force-gauntlet-wrist-blaster",
+          "name": "Adventure Force Gauntlet Wrist Blaster",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6335",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-gauntlet-wrist-blaster",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-lancer",
+      "name": "Lancer",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/lancer",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-lancer-lancer",
+          "name": "Lancer",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6319",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/lancer",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-maxim-pro",
+      "name": "Maxim Pro",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/maxim-pro",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-maxim-pro-maxim-pro",
+          "name": "Maxim Pro",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6609",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/maxim-pro",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-nexus-pro-x2",
+      "name": "Nexus Pro X2",
+      "brand": "Adventure Force",
+      "series": "Tactical Strike",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/nexus-pro-x2",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-nexus-pro-x2-nexus-pro-x2",
+          "name": "Nexus Pro X2",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6215",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nexus-pro-x2",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-qb-20",
+      "name": "QB-20",
+      "brand": "Q-Factor",
+      "series": "Q-Factor",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/qb-20",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-qb-20-qb-20",
+          "name": "QB-20 Motorized Gatling Blaster",
+          "brand": "Q-Factor",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "BPS-6200S",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/qb-20",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-qr-stryker",
+      "name": "QR-Stryker",
+      "brand": "Q-Factor",
+      "series": "Q-Factor",
+      "ammo": "full-length and half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/qr-stryker",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-qr-stryker-qr-stryker",
+          "name": "QR-Stryker Magazine-Fed Pro Blaster",
+          "brand": "Q-Factor",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": null,
+          "productCode": "BPS-6533",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/qr-stryker",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-strike-force",
+      "name": "Strike Force",
+      "brand": "Adventure Force",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/adventure-force-strike-force",
+        "https://dartzoneblasters.com/collections/blasters"
+      ],
+      "versions": [
+        {
+          "id": "ptt-strike-force-adventure-force-strike-force",
+          "name": "Adventure Force Strike Force",
+          "brand": "Adventure Force",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Walmart",
+          "productCode": "6402",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/adventure-force-strike-force",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-stryker-pro",
+      "name": "Stryker-Pro",
+      "brand": "Dart Zone",
+      "series": "Nitroshot",
+      "ammo": "half-length darts",
+      "firstYear": 2026,
+      "status": "available",
+      "sourceUrls": [
+        "https://dartzoneblasters.com/products/stryker-bundle",
+        "https://dartzoneblasters.com/collections/blasters",
+        "https://dartzoneblasters.com/products/nitroshot-stryker-pro-blue"
+      ],
+      "versions": [
+        {
+          "id": "ptt-stryker-pro-stryker-bundle",
+          "name": "Nitroshot+ Stryker Pro Bundle",
+          "brand": "Dart Zone",
+          "type": "bundle",
+          "region": "US",
+          "retailer": null,
+          "productCode": null,
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/stryker-bundle",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        },
+        {
+          "id": "ptt-stryker-pro-nitroshot-stryker-pro-blue",
+          "name": "Nitroshot+ Stryker-Pro Blue",
+          "brand": "Dart Zone",
+          "type": "colorway",
+          "region": "US",
+          "retailer": null,
+          "productCode": "6606-B",
+          "sourceUrls": [
+            "https://dartzoneblasters.com/products/nitroshot-stryker-pro-blue",
+            "https://dartzoneblasters.com/collections/blasters"
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ptt-cyclone-x5",
+      "name": "Cyclone X5",
+      "brand": "Stats Blast",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": null,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Cyclone_X5"
+      ],
+      "versions": [
+        {
+          "id": "ptt-cyclone-x5-stats-blast-cyclone-x5-1",
+          "name": "Cyclone X5",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Cyclone_X5"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-destroyer-xl",
+      "name": "Destroyer XL",
+      "brand": "Stats Blast",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": null,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Destroyer_XL"
+      ],
+      "versions": [
+        {
+          "id": "ptt-destroyer-xl-stats-blast-destroyer-xl-1",
+          "name": "Destroyer XL",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Destroyer_XL"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-scorpion-bow",
+      "name": "Scorpion Bow",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "foam arrows",
+      "firstYear": null,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Scorpion_Bow"
+      ],
+      "versions": [
+        {
+          "id": "ptt-scorpion-bow-air-zone-scorpion-bow-1",
+          "name": "Scorpion Bow",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Scorpion_Bow"
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "ptt-tornado-x2",
+      "name": "Tornado X2",
+      "brand": "Air Zone",
+      "series": "unclassified",
+      "ammo": "full-length darts",
+      "firstYear": null,
+      "status": "discontinued",
+      "sourceUrls": [
+        "https://nerf.fandom.com/wiki/Tornado_X2"
+      ],
+      "versions": [
+        {
+          "id": "ptt-tornado-x2-air-zone-tornado-x2-1",
+          "name": "Air Zone Tornado X2",
+          "brand": "Air Zone",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tornado_X2"
+          ]
+        },
+        {
+          "id": "ptt-tornado-x2-stats-blast-tornado-x2-2",
+          "name": "Stats Blast Tornado X2",
+          "brand": "Stats Blast",
+          "type": "retail-brand-release",
+          "region": "US",
+          "retailer": "Toys R Us",
+          "productCode": null,
+          "sourceUrls": [
+            "https://nerf.fandom.com/wiki/Tornado_X2"
+          ]
+        }
+      ],
+      "confidence": "low"
+    }
+  ]
+}

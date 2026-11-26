@@ -1,0 +1,87 @@
+'use strict';
+
+const { models } = require('../../data/unified-catalog');
+const ui = require('../../utils/ui');
+
+const mainModels = models.filter(model => model.projectileKind !== 'gel');
+const byId = new Map(mainModels.map(model => [model.id, model]));
+
+function postView(post) {
+  const model = post.modelId ? byId.get(post.modelId) : null;
+  return Object.assign({}, post, {
+    categoryLabel: post.category === 'wanted' ? '求购' : '交流',
+    modelName: model ? model.name : '',
+    seriesName: model ? model.series : '',
+    dateLabel: post.date ? ui.dateText(post.date) : ''
+  });
+}
+
+Page({
+  data: {
+    active: 'all', loading: true, error: '', allPosts: [], posts: [],
+    composerOpen: false, category: 'discussion', title: '', text: '',
+    query: '', matches: [], selectedModel: null, publishing: false, available: true
+  },
+  onShow() { this.load(); },
+  load() {
+    const service = getApp().community;
+    this.setData({ loading: true, error: '' });
+    const request = service ? service.list() : Promise.resolve({ available: false, posts: [] });
+    return request.then(result => {
+      const allPosts = (result.posts || []).map(postView);
+      this.setData({ loading: false, available: result.available !== false, allPosts, posts: this.filtered(allPosts, this.data.active) });
+    }).catch(error => this.setData({ loading: false, error: error.message || '论坛内容加载失败，请稍后重试。' }));
+  },
+  filtered(posts, active) {
+    if (active === 'all') return posts;
+    if (active === 'mine') return posts.filter(post => post.mine);
+    return posts;
+  },
+  selectSection(e) {
+    const active = e.currentTarget.dataset.section;
+    if (!['all', 'mine'].includes(active)) return;
+    this.setData({ active, posts: this.filtered(this.data.allPosts, active), error: '' });
+  },
+  chooseCategory(e) {
+    const category = e.currentTarget.dataset.category;
+    if (category === 'discussion' || category === 'wanted') this.setData({ category, error: '' });
+  },
+  input(e) {
+    const field = e.currentTarget.dataset.field;
+    const value = e.detail.value;
+    if (field === 'query') {
+      const query = String(value || '').trim().toLowerCase();
+      const matches = query ? mainModels.filter(model => [model.name, model.englishName, model.series].concat(model.aliases || []).join(' ').toLowerCase().includes(query)).slice(0, 6).map(model => ({ id: model.id, name: model.name, series: model.series })) : [];
+      this.setData({ query: value, matches });
+      return;
+    }
+    if (field === 'title' || field === 'text') this.setData({ [field]: value });
+  },
+  selectModel(e) {
+    const model = byId.get(e.currentTarget.dataset.id);
+    if (model) this.setData({ selectedModel: { id: model.id, name: model.name, series: model.series }, query: model.name, matches: [] });
+  },
+  clearModel() { this.setData({ selectedModel: null, query: '', matches: [] }); },
+  toggleComposer() { this.setData({ composerOpen: !this.data.composerOpen, error: '' }); },
+  publish() {
+    const category = this.data.category;
+    const title = String(this.data.title || '').trim();
+    const text = String(this.data.text || '').trim();
+    const model = this.data.selectedModel;
+    if (title.length < 2) { this.setData({ error: '请写一个清楚的标题。' }); return; }
+    if (!text) { this.setData({ error: '请写下主题内容。' }); return; }
+    if (category === 'wanted' && !model) { this.setData({ error: '求购帖请关联具体型号。' }); return; }
+    const service = getApp().community;
+    if (!service) { this.setData({ error: '论坛服务暂时不可用，请稍后重试。' }); return; }
+    this.setData({ publishing: true, error: '' });
+    return service.publish({ category, title, text, modelId: model ? model.id : '' }).then(result => {
+      const allPosts = (result.posts || []).map(postView);
+      this.setData({
+        publishing: false, composerOpen: false, title: '', text: '', query: '', matches: [], selectedModel: null,
+        allPosts, posts: this.filtered(allPosts, this.data.active)
+      });
+      wx.showToast({ title: '主题已发布', icon: 'success' });
+    }).catch(error => this.setData({ publishing: false, error: error.message || '发布失败，请稍后重试。' }));
+  },
+  openThread(e) { wx.navigateTo({ url: '/pages/forum-thread/forum-thread?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); }
+});

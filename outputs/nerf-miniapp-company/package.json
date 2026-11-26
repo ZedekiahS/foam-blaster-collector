@@ -1,0 +1,6 @@
+{
+  "name": "foam-blaster-atlas-local",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "test": "node tests/run.js", "check": "node scripts/check.js" }
+}

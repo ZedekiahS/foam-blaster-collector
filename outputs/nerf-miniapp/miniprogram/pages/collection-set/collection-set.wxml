@@ -1,0 +1,36 @@
+<view class="page collection-set-page">
+  <view class="set-heading"><view class="title">{{setId ? name || '收藏集' : '新建收藏集'}}</view><view class="small muted">挑选真正想收的型号，完成度会按“我的收藏”自动更新。</view></view>
+  <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:if="{{ready}}">
+    <view class="card set-form">
+      <label class="label" for="set-name">收藏集名称</label>
+      <input id="set-name" class="input" value="{{name}}" maxlength="40" placeholder="例如：明年前想集齐的 8 把" bindinput="nameInput"/>
+      <view class="label">目标日期（可选）</view>
+      <view class="date-row"><picker class="date-picker" mode="date" value="{{targetDate}}" start="{{today}}" end="2036-12-31" bindchange="dateChange"><view class="date-control">{{targetDate || '选择日期'}}<text>⌄</text></view></picker><button wx:if="{{targetDate}}" class="link clear-date" bindtap="clearDate">清除</button></view>
+    </view>
+
+    <view class="card set-progress-card">
+      <view class="row between"><view class="heading">当前进度</view><view class="set-progress-count">{{ownedCount}} / {{selected.length}}</view></view>
+      <view class="progress"><view class="progress-fill" style="width: {{progress}}%;"></view></view>
+      <view class="small muted progress-note">在型号详情中保存为“我的收藏”后，这里会自动标记为已收集。</view>
+    </view>
+
+    <view class="section"><view class="heading">添加目标型号</view><view class="small muted search-hint">输入型号、系列、英文名或产品编号。</view><input class="input set-search" value="{{query}}" placeholder="例如 Stryfe、雷霆、Adventure Force" bindinput="search" confirm-type="search"/></view>
+    <view wx:if="{{query && !results.length}}" class="card empty small">没有找到匹配型号，请换一个关键词。</view>
+    <view wx:if="{{results.length}}" class="search-results">
+      <view wx:for="{{results}}" wx:key="id" class="search-result"><view class="grow"><view class="result-name">{{item.name}}</view><view class="small muted">{{item.brandLabel}} · {{item.series}}{{item.englishName ? ' · ' + item.englishName : ''}}</view></view><button class="result-action {{item.selected ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="toggleModel">{{item.selected ? '已添加' : '添加'}}</button></view>
+    </view>
+
+    <view class="section"><view class="row between"><view class="heading">收藏目标</view><text class="small muted">{{selected.length}} 把</text></view></view>
+    <view wx:if="{{!selected.length}}" class="card empty"><view class="heading">还没有选择目标</view><view>先搜索并添加几把真正想收的发射器。</view></view>
+    <button wx:if="{{hasImageErrors}}" class="link" bindtap="retryImages">重新加载图片</button>
+    <view wx:for="{{selected}}" wx:key="id" class="card target-card {{item.brandClass}}">
+      <view class="target-main"><view class="target-cover"><image wx:if="{{item.cover}}" src="{{item.cover.src}}" mode="aspectFit" lazy-load fade-in="{{false}}" data-id="{{item.id}}" binderror="imageError"/><view wx:else class="target-placeholder">{{item.brandLabel}}</view></view><view class="target-copy"><view class="brand-record-label">{{item.brandLabel}}</view><view class="target-name">{{item.name}}</view><view wx:if="{{item.englishName}}" class="small muted">{{item.englishName}}</view><view class="small muted">{{item.series}}{{item.releaseYear ? ' · ' + item.releaseYear + ' 年' : ''}}</view><text class="owned" wx:if="{{item.owned}}">已收集</text><text class="pending-tag" wx:else>待收集</text></view></view>
+      <view class="target-actions"><button class="outline grow" data-id="{{item.id}}" bindtap="openModel">{{item.owned ? '查看收藏详情' : '进入详情并标记'}}</button><button class="link remove-target" data-id="{{item.id}}" bindtap="removeModel">移除</button></view>
+    </view>
+
+    <button class="primary save-set" loading="{{saving}}" disabled="{{saving}}" bindtap="save">保存收藏集</button>
+    <button wx:if="{{setId}}" class="link delete-set" bindtap="removeSet">删除这个收藏集</button>
+  </block>
+</view>

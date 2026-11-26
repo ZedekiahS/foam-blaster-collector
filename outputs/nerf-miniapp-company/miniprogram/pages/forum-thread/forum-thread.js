@@ -1,0 +1,64 @@
+'use strict';
+
+const { models } = require('../../data/unified-catalog');
+const ui = require('../../utils/ui');
+
+const byId = new Map(models.map(model => [model.id, model]));
+function viewPost(post) {
+  if (!post) return null;
+  const model = post.modelId ? byId.get(post.modelId) : null;
+  return Object.assign({}, post, {
+    categoryLabel: post.category === 'wanted' ? '求购' : '交流',
+    modelName: model ? model.name : '', modelSeries: model ? model.series : '',
+    dateLabel: post.date ? ui.dateText(post.date) : ''
+  });
+}
+function viewReply(reply) { return Object.assign({}, reply, { dateLabel: reply.date ? ui.dateText(reply.date) : '' }); }
+
+Page({
+  data: { id: '', loading: true, error: '', post: null, replies: [], replyText: '', publishing: false },
+  onLoad(options) { this.setData({ id: options && options.id ? options.id : '' }); },
+  onShow() { this.load(); },
+  load() {
+    if (!this.data.id) { this.setData({ loading: false, error: '主题地址无效。' }); return Promise.resolve(); }
+    const service = getApp().community;
+    this.setData({ loading: true, error: '' });
+    return service.thread({ id: this.data.id }).then(result => {
+      if (!result.post) throw new Error('主题不存在或已被移除。');
+      this.setData({ loading: false, post: viewPost(result.post), replies: (result.replies || []).map(viewReply) });
+    }).catch(error => this.setData({ loading: false, error: error.message || '主题加载失败。' }));
+  },
+  input(e) { this.setData({ replyText: e.detail.value }); },
+  openModel() {
+    if (this.data.post && this.data.post.modelId) wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(this.data.post.modelId) });
+  },
+  reply() {
+    const text = String(this.data.replyText || '').trim();
+    if (!text) { this.setData({ error: '请先写下回复。' }); return; }
+    this.setData({ publishing: true, error: '' });
+    return getApp().community.reply({ postId: this.data.id, text }).then(result => {
+      this.setData({ publishing: false, replyText: '', post: viewPost(result.post), replies: (result.replies || []).map(viewReply) });
+      wx.showToast({ title: '回复已发布', icon: 'success' });
+    }).catch(error => this.setData({ publishing: false, error: error.message || '回复失败，请稍后重试。' }));
+  },
+  report(e) {
+    const id = e.currentTarget.dataset.id;
+    const targetType = e.currentTarget.dataset.type || 'post';
+    wx.showModal({ title: '举报这条内容？', content: '举报后会进入人工审核。', success: result => {
+      if (!result.confirm) return;
+      getApp().community.report({ id, targetType, reason: '内容不当' }).then(() => wx.showToast({ title: '已提交举报', icon: 'none' })).catch(error => this.setData({ error: error.message || '举报提交失败。' }));
+    } });
+  },
+  remove(e) {
+    const id = e.currentTarget.dataset.id;
+    const targetType = e.currentTarget.dataset.type || 'post';
+    wx.showModal({ title: targetType === 'post' ? '删除这个主题？' : '删除这条回复？', content: '删除后不会再公开显示。', success: result => {
+      if (!result.confirm) return;
+      getApp().community.remove({ id, targetType }).then(() => {
+        wx.showToast({ title: '已删除', icon: 'none' });
+        if (targetType === 'post') wx.navigateBack();
+        else this.setData({ replies: this.data.replies.filter(reply => reply.id !== id), 'post.replyCount': Math.max(0, (this.data.post.replyCount || 0) - 1) });
+      }).catch(error => this.setData({ error: error.message || '删除失败。' }));
+    } });
+  }
+});

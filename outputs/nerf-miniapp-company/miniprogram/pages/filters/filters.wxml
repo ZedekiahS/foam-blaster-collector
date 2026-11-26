@@ -1,0 +1,10 @@
+<view class="page filter-page {{brand.className}}">
+  <view class="eyebrow">{{brand.shortLabel}}</view><view class="title">按玩法找到它</view>
+  <view class="notice">系列、首次发行年份、弹种和玩法结构可以组合。只有资料明确的型号会匹配具体结构条件。</view>
+  <view class="section"><view class="heading">系列</view><picker mode="selector" range="{{seriesOptions}}" value="{{seriesIndex}}" bindchange="series"><view class="year-picker"><text>{{seriesOptions[seriesIndex]}}</text><text>⌄</text></view></picker></view>
+  <view class="section"><view class="heading">型号首次发行年份</view><view class="small muted group-hint">精确选择某一年，例如 2026 或 2024。</view><picker mode="selector" range="{{yearOptions}}" value="{{yearIndex}}" bindchange="releaseYear"><view class="year-picker"><text>{{yearOptions[yearIndex]}}</text><text>⌄</text></view></picker></view>
+  <view class="section"><view class="heading">弹种</view><view class="chips field"><button class="chip {{!draftProjectile ? 'active' : ''}}" data-value="" bindtap="projectile">不限</button><button wx:for="{{projectileOptions}}" wx:key="value" class="chip {{filters.projectileKind === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="projectile">{{item.label}}</button></view></view>
+  <view wx:for="{{groups}}" wx:key="key" wx:for-item="group" class="section"><view class="heading">{{group.label}}</view><view class="chips field"><button wx:for="{{group.options}}" wx:key="value" class="chip {{item.active ? 'active' : ''}}" data-key="{{group.key}}" data-value="{{item.value}}" bindtap="choose">{{item.label}}</button></view></view>
+  <view class="notice">地区、配色、扳机、货号和实际配置应按具体版本确认；未知参数不会被猜成某个选项。</view>
+</view>
+<view class="filter-footer row"><button class="outline" bindtap="reset">重置</button><button class="primary grow" bindtap="apply">查看 {{count}} 款</button></view>

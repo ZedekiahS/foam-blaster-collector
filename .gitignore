@@ -27,3 +27,7 @@ work/catalog-wxss-compiled.css
 !/work/BATTERY_DATA.md
 !/work/model-facts.json
 !/work/gallery-urls.json
+!/work/build-unified-catalog.js
+!/work/build-open-image-data.js
+!/work/benchmark-catalog-performance.js
+!/work/compile-native-layout.ps1

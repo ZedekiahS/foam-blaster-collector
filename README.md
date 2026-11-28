@@ -19,6 +19,15 @@ npm run check
 
 数据重建使用仓库内的型号参数、来源链接和图库地址索引，可以离线运行。测试覆盖两个版本的功能与版本隔离，静态检查覆盖页面引用、语法和小程序主包大小。
 
+### 图鉴维护工具
+
+| 任务 | 输入与命令 |
+| --- | --- |
+| 更新三品牌型号目录 | NERF 基础目录位于各版的 `miniprogram/data/`，Dart Zone 与 XSHOT 的型号和版本来自各版 `research/*-catalog-normalized.json`。同步修改两版对应资料后，运行 `npm run build:data`。 |
+| 更新开放许可图片 | 在各版 `open-image-sources.json` 登记型号、来源、作者和许可，将图片放入 `miniprogram/assets/open/`，再运行 `npm run build:data` 更新索引及封面。 |
+| 测量目录性能 | 运行 `node work/benchmark-catalog-performance.js`。输出包括本机 Node.js 中的加载、筛选、分组和查询耗时。公司版可追加 `--app outputs/nerf-miniapp-company`。 |
+| 微信原生布局编译 | 安装 Windows 版微信开发者工具后，在 PowerShell 中运行 `.\work\compile-native-layout.ps1`。公司版追加 `-Edition nerf-miniapp-company`。自定义安装可用 `-CompilerDirectory` 指向含 `wcc.exe`、`wcsc.exe` 的目录。 |
+
 ## 图鉴与图片来源
 
 默认图鉴收录 NERF、Dart Zone 和 XSHOT 共 897 个软弹玩具型号。电池数量、规格和备选电源按型号记录，资料中保留对应来源和核实程度。详见[电池资料说明](work/BATTERY_DATA.md)。

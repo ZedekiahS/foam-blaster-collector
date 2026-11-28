@@ -5,16 +5,8 @@ const path = require('node:path');
 const { resolveBattery } = require('./lib/batteries');
 const batteryReview = require('./battery-overrides.json');
 
-const root = path.resolve(__dirname, '..');
-const args = process.argv.slice(2);
-if (args.length && (args.length !== 2 || args[0] !== '--app')) {
-  throw new Error('Usage: node work/build-product-details.js [--app outputs/nerf-miniapp[-company]]');
-}
-const app = args[1] || 'outputs/nerf-miniapp';
-if (!['outputs/nerf-miniapp', 'outputs/nerf-miniapp-company'].includes(app)) {
-  throw new Error('Unknown app target: ' + app);
-}
-const appRoot = path.join(root, app, 'miniprogram');
+const editionRoot = require('./lib/app-target')(process.argv.slice(2));
+const appRoot = path.join(editionRoot, 'miniprogram');
 const { models } = require(path.join(appRoot, 'data/unified-catalog.js'));
 const inputs = require('./model-facts.json');
 const rows = Object.fromEntries(models.map(model => [model.id, { ...inputs[model.id].specs }]));
@@ -50,7 +42,7 @@ const output = `'use strict';\n\n` +
 
 const target = path.join(appRoot, 'data/product-details.js');
 fs.writeFileSync(target, output);
-const auditTarget = path.join(root, app, 'research/battery-data-audit.json');
+const auditTarget = path.join(editionRoot, 'research/battery-data-audit.json');
 fs.mkdirSync(path.dirname(auditTarget), { recursive: true });
 fs.writeFileSync(auditTarget, JSON.stringify({ reviewedAt: batteryReview.reviewedAt, entries: batteryAudit }, null, 2) + '\n');
 

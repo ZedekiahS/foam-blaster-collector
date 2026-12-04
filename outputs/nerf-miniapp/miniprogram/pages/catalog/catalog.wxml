@@ -18,7 +18,7 @@
       <view wx:if="{{group.subgroups.length > 1}}" class="row between subseries-heading"><view>{{subgroup.label}}</view><view class="small muted">{{subgroup.count}} 款</view></view>
       <view class="grid {{subgroup.visibleCount === 1 ? 'single-card-grid' : ''}}"><button wx:for="{{subgroup.items}}" wx:key="id" class="model-card {{item.brandClass}}" data-id="{{item.id}}" bindtap="open"><view class="brand-edge"></view><view class="model-cover {{item.cover ? 'with-image' : ''}}"><block wx:if="{{item.cover}}"><image class="product-image" src="{{item.cover.src}}" mode="aspectFit" lazy-load fade-in="{{false}}" data-id="{{item.id}}" binderror="imageError" aria-label="{{item.name}} 产品图片"/></block><block wx:else><view class="mark">{{item.mark}}</view></block></view><view class="model-body"><view class="model-name">{{item.name}}</view><view wx:if="{{item.englishName}}" class="model-english-name">{{item.englishName}}</view><view class="model-meta">{{item.series}} · {{item.yearLabel}}</view><view class="owned" wx:if="{{item.owned}}">已拥有</view></view></button></view>
     </view>
-    <button wx:if="{{!focused && group.count > group.items.length}}" class="series-more" data-series="{{group.key}}" bindtap="series">查看 {{group.label}} 全部 {{group.count}} 款 ›</button>
+    <button wx:if="{{!focused && group.count > group.visibleCount}}" class="series-more" data-series="{{group.key}}" bindtap="series">查看 {{group.label}} 全部 {{group.count}} 款 ›</button>
   </view>
   <button wx:if="{{hasMore}}" class="catalog-more" bindtap="more">继续加载</button>
   <view wx:if="{{!visibleCount}}" class="empty"><view class="heading">当前条件下没有产品条目</view><view>可以调整搜索词或筛选条件。</view><button class="outline section" bindtap="clear">清空搜索与筛选</button></view>

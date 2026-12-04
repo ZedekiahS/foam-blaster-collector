@@ -4,7 +4,7 @@ const cloud = require('wx-server-sdk');
 const crypto = require('crypto');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
-const db = cloud.database();
+const db = cloud.database({ throwOnNotFound: false });
 const reviews = db.collection('reviews');
 const ownerships = db.collection('ownerships');
 const reports = db.collection('review_reports');
@@ -58,7 +58,9 @@ async function report(targetId, reason, openid) {
   const text = String(reason || '').trim();
   if (!text || text.length > 80) fail('请选择举报原因。');
   const id = crypto.createHash('sha256').update('review-report:' + openid + ':' + targetId).digest('hex');
-  await reports.doc(id).set({ data: { targetId, reason: text, status: 'pending', createdAt: db.serverDate() } });
+  const { data: target } = await reviews.doc(targetId).get();
+  if (!target || target.status !== 'published') fail('评价不存在或已移除。');
+  await reports.doc(id).set({ data: { targetId, reportedText: target.text, reason: text, status: 'pending', createdAt: db.serverDate() } });
   return { ok: true };
 }
 
@@ -84,13 +86,13 @@ exports.main = async function (event) {
   await checkText(text, context.OPENID);
   const ownershipId = recordId('ownership', context.OPENID, modelId);
   await db.runTransaction(async transaction => {
-    const prior = await transaction.collection('reviews').doc(reviewId).get().catch(() => null);
+    const prior = await transaction.collection('reviews').doc(reviewId).get();
+    const owned = await transaction.collection('ownerships').doc(ownershipId).get();
     await transaction.collection('reviews').doc(reviewId).set({ data: {
       modelId, versionId: 'base', score, text, displayName: '匿名玩家', status: 'published',
       createdAt: prior && prior.data && prior.data.createdAt ? prior.data.createdAt : db.serverDate(),
       updatedAt: db.serverDate()
     } });
-    const owned = await transaction.collection('ownerships').doc(ownershipId).get().catch(() => null);
     if (!owned || !owned.data) await transaction.collection('ownerships').doc(ownershipId).set({ data: { modelId, versionId: 'base', source: 'rating', createdAt: db.serverDate() } });
   });
   return list(modelId, reviewId);

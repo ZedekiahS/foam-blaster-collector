@@ -9,12 +9,12 @@ const editionRoot = require('./lib/app-target')(process.argv.slice(2));
 const appRoot = path.join(editionRoot, 'miniprogram');
 const { models } = require(path.join(appRoot, 'data/unified-catalog.js'));
 const inputs = require('./model-facts.json');
-const rows = Object.fromEntries(models.map(model => [model.id, { ...inputs[model.id].specs }]));
+const rows = Object.fromEntries(models.map(model => [model.id, { ...inputs[model.id]?.specs }]));
 const batteryAudit = {};
 for (const model of models) {
   const row = rows[model.id];
   const result = resolveBattery(model, row, batteryReview.models);
-  const record = inputs[model.id].source;
+  const record = inputs[model.id]?.source;
   if (result.value) row.b = result.value;
   else delete row.b;
   batteryAudit[model.id] = {
@@ -38,7 +38,8 @@ const output = `'use strict';\n\n` +
   `const batterySources=${JSON.stringify(batterySources)};\n` +
   `function ammoLabel(value){return String(value||'').replace(/full[- ]length darts?/gi,'全长软弹').replace(/half[- ]length darts?/gi,'半长软弹').replace(/foam darts?/gi,'泡棉软弹').replace(/darts?/gi,'软弹').replace(/rounds?/gi,'球形弹').replace(/discs?/gi,'碟形弹').replace(/\\band\\b/gi,'和');}\n` +
   `function getProductDetails(model){if(manual[model.id])return Object.assign({},manual[model.id],{batterySources:batterySources[model.id]||[]});const row=rows[model.id]||{};const facts=[];if(model.releaseYear)facts.push({title:'首次发行',value:model.releaseYear+' 年'});if(model.ammo&& !/待核/.test(model.ammo))facts.push({title:'适用弹种',value:ammoLabel(model.ammo)});order.slice(0,4).forEach(key=>{if(row[key])facts.push({title:labels[key],value:row[key]});});const battery=row.b;if(battery)facts.push({title:'电池',value:battery});order.slice(4).forEach(key=>{if(row[key])facts.push({title:labels[key],value:row[key]});});const technical=['c','p','f','i','b','z','w','r','s','g','k'].some(key=>row[key]);return{overview:'',facts,batterySources:batterySources[model.id]||[],editions:null,missingDetailCopy:technical?'':'当前公开资料中未找到可核实的结构参数。'};}\n` +
-  `module.exports={getProductDetails,detailCount:Object.keys(rows).length};\n`;
+  `function getFilterSpecs(id){if(!manual[id])return rows[id];const fact=manual[id].facts.find(item=>item.title==='动力');return {...rows[id],power:fact&&({手动:'manual',电动:'electric'})[fact.value]};}\n` +
+  `module.exports={getProductDetails,getFilterSpecs,detailCount:Object.keys(rows).length};\n`;
 
 const target = path.join(appRoot, 'data/product-details.js');
 fs.writeFileSync(target, output);

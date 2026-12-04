@@ -4,11 +4,12 @@ const cloud = require('wx-server-sdk');
 const crypto = require('crypto');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
-const db = cloud.database();
+const db = cloud.database({ throwOnNotFound: false });
 const command = db.command;
 const posts = db.collection('community_posts');
 const replies = db.collection('community_replies');
 const reports = db.collection('community_reports');
+const reviewReports = db.collection('review_reports');
 const users = db.collection('community_users');
 
 function fail(message) { throw new Error(message); }
@@ -32,7 +33,7 @@ function postView(row, openid) {
 function replyView(row, openid) { return { id: row._id, postId: row.postId, text: row.text, date: dateText(row.createdAt), mine: row.openid === openid, authorName: row.authorName || '玩家', avatarUrl: row.avatarUrl || '' }; }
 
 async function profile(openid) {
-  const result = await users.doc(recordId('profile', openid, 'self')).get().catch(() => null);
+  const result = await users.doc(recordId('profile', openid, 'self')).get();
   const row = result && result.data ? result.data : {};
   return { nickname: row.nickname || '玩家', avatarUrl: row.avatarUrl || '', isAdmin: isAdmin(openid) };
 }
@@ -52,18 +53,39 @@ async function checkText(content, openid) {
   if (!response || !response.result || response.result.suggest !== 'pass') fail('内容未通过安全检查，请修改后重试。');
 }
 
-async function list(openid) {
-  const response = await posts.where({ status: 'published' }).orderBy('updatedAt', 'desc').limit(50).get();
-  return { available: true, posts: (response.data || []).map(row => postView(row, openid)) };
+// Page by the displayed timestamp, then document ID to break ties.
+async function readPage(collection, criteria, dateField, cursor) {
+  const size = 40;
+  let filter = criteria;
+  if (cursor) {
+    if (!validTargetId(cursor.id) || !Number.isSafeInteger(cursor.time)) fail('分页位置无效。');
+    const date = new Date(cursor.time);
+    filter = command.and([criteria, command.or([
+      { [dateField]: command.lt(date) },
+      { [dateField]: date, _id: command.lt(cursor.id) }
+    ])]);
+  }
+  const { data } = await collection.where(filter).orderBy(dateField, 'desc').orderBy('_id', 'desc').limit(size + 1).get();
+  const rows = data.slice(0, size);
+  const last = rows[rows.length - 1];
+  const nextCursor = data.length > size ? { time: new Date(last[dateField]).getTime(), id: last._id } : null;
+  return { rows, nextCursor };
+}
+
+async function list(openid, event = {}) {
+  const criteria = { status: 'published' };
+  if (event.scope === 'mine') criteria.openid = openid;
+  const { rows, nextCursor } = await readPage(posts, criteria, 'updatedAt', event.cursor);
+  return { available: true, posts: rows.map(row => postView(row, openid)), nextCursor };
 }
 
 async function thread(event, openid) {
   const id = String(event.id || '');
   if (!validTargetId(id)) fail('主题地址无效。');
-  const postResult = await posts.doc(id).get().catch(() => null);
-  if (!postResult || !postResult.data || postResult.data.status !== 'published') fail('主题不存在或已被移除。');
-  const replyResult = await replies.where({ postId: id, status: 'published' }).orderBy('createdAt', 'asc').limit(100).get();
-  return { available: true, post: postView(postResult.data, openid), replies: (replyResult.data || []).map(row => replyView(row, openid)) };
+  const { data: post } = await posts.doc(id).get();
+  if (!post || post.status !== 'published') fail('主题不存在或已被移除。');
+  const { rows, nextCursor } = await readPage(replies, { postId: id, status: 'published' }, 'createdAt', event.cursor);
+  return { available: true, post: postView(post, openid), replies: rows.reverse().map(row => replyView(row, openid)), nextCursor };
 }
 
 async function publish(event, openid) {
@@ -81,7 +103,7 @@ async function publish(event, openid) {
     openid, category, title, text, modelId, authorName: author.nickname, avatarUrl: author.avatarUrl,
     status: 'published', replyCount: 0, createdAt: db.serverDate(), updatedAt: db.serverDate()
   } });
-  return list(openid);
+  return list(openid, event);
 }
 
 async function reply(event, openid) {
@@ -89,12 +111,24 @@ async function reply(event, openid) {
   const text = String(event.text || '').trim();
   if (!validTargetId(postId)) fail('主题地址无效。');
   if (!text || text.length > 500) fail('回复需为 1 至 500 个字。');
-  const postResult = await posts.doc(postId).get().catch(() => null);
-  if (!postResult || !postResult.data || postResult.data.status !== 'published') fail('主题不存在或已被移除。');
+  const requestId = event.requestId === undefined ? crypto.randomBytes(16).toString('hex') : event.requestId;
+  if (!validTargetId(requestId)) fail('回复标识无效。');
+  const id = recordId('reply', openid, postId + ':' + requestId);
   await checkText(text, openid);
   const author = await profile(openid);
-  await replies.add({ data: { openid, postId, text, authorName: author.nickname, avatarUrl: author.avatarUrl, status: 'published', createdAt: db.serverDate() } });
-  await posts.doc(postId).update({ data: { replyCount: command.inc(1), updatedAt: db.serverDate() } });
+  await db.runTransaction(async transaction => {
+    const postRef = transaction.collection('community_posts').doc(postId);
+    const { data: post } = await postRef.get();
+    if (!post || post.status !== 'published') fail('主题不存在或已被移除。');
+    const replyRef = transaction.collection('community_replies').doc(id);
+    const { data: previous } = await replyRef.get();
+    if (previous) {
+      if (previous.text !== text) fail('回复内容已更改，请重新提交。');
+      return;
+    }
+    await replyRef.set({ data: { openid, postId, text, authorName: author.nickname, avatarUrl: author.avatarUrl, status: 'published', createdAt: db.serverDate() } });
+    await postRef.update({ data: { replyCount: command.inc(1), updatedAt: db.serverDate() } });
+  });
   return thread({ id: postId }, openid);
 }
 
@@ -102,12 +136,14 @@ async function remove(event, openid) {
   const targetId = String(event.targetId || '');
   const targetType = event.targetType === 'reply' ? 'reply' : 'post';
   if (!validTargetId(targetId)) fail('删除对象无效。');
-  const collection = targetType === 'reply' ? replies : posts;
-  const result = await collection.doc(targetId).get().catch(() => null);
-  if (!result || !result.data || result.data.openid !== openid) fail('只能删除自己发布的内容。');
-  if (result.data.status !== 'published') return { ok: true };
-  await collection.doc(targetId).update({ data: { status: 'deleted', deletedAt: db.serverDate() } });
-  if (targetType === 'reply' && result.data.postId) await posts.doc(result.data.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } }).catch(() => null);
+  await db.runTransaction(async transaction => {
+    const ref = transaction.collection(targetType === 'reply' ? 'community_replies' : 'community_posts').doc(targetId);
+    const { data: target } = await ref.get();
+    if (!target || target.openid !== openid) fail('只能删除自己发布的内容。');
+    if (target.status !== 'published') return;
+    await ref.update({ data: { status: 'deleted', deletedAt: db.serverDate() } });
+    if (targetType === 'reply') await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } });
+  });
   return { ok: true };
 }
 
@@ -123,12 +159,13 @@ async function report(event, openid) {
 
 async function moderationList(openid) {
   if (!isAdmin(openid)) fail('无权访问内容管理。');
-  const result = await reports.where({ status: 'pending' }).orderBy('createdAt', 'asc').limit(100).get();
-  const rows = await Promise.all((result.data || []).map(async row => {
-    const collection = row.targetType === 'reply' ? replies : posts;
-    const targetResult = await collection.doc(row.targetId).get().catch(() => null);
-    const target = targetResult && targetResult.data ? targetResult.data : {};
-    return { id: row._id, targetId: row.targetId, targetType: row.targetType, reason: row.reason, status: row.status, date: dateText(row.createdAt), targetTitle: target.title || '', targetText: target.text || '内容已不存在' };
+  const pending = collection => collection.where({ status: 'pending' }).orderBy('createdAt', 'asc').limit(100).get();
+  const [forum, reviews] = await Promise.all([pending(reports), pending(reviewReports)]);
+  const all = forum.data.concat(reviews.data.map(row => ({ ...row, targetType: 'review' })));
+  const rows = await Promise.all(all.map(async row => {
+    const collection = row.targetType === 'review' ? db.collection('reviews') : row.targetType === 'reply' ? replies : posts;
+    const { data: target } = await collection.doc(row.targetId).get();
+    return { id: row._id, targetId: row.targetId, targetType: row.targetType, reason: row.reason, status: row.status, date: dateText(row.createdAt), targetTitle: target && target.title || '', targetText: row.reportedText || (target && target.text) || '内容已不存在' };
   }));
   return { available: true, reports: rows };
 }
@@ -138,18 +175,24 @@ async function moderate(event, openid) {
   const reportId = String(event.reportId || '');
   const decision = event.decision === 'remove' ? 'remove' : 'dismiss';
   if (!validTargetId(reportId)) fail('举报记录无效。');
-  const result = await reports.doc(reportId).get().catch(() => null);
-  if (!result || !result.data || result.data.status !== 'pending') fail('举报记录不存在或已处理。');
-  if (decision === 'remove') {
-    const collection = result.data.targetType === 'reply' ? replies : posts;
-    const targetResult = await collection.doc(result.data.targetId).get().catch(() => null);
-    const target = targetResult && targetResult.data ? targetResult.data : null;
-    if (target && target.status === 'published') {
-      await collection.doc(result.data.targetId).update({ data: { status: 'removed', removedAt: db.serverDate(), removedBy: openid } }).catch(() => null);
-      if (result.data.targetType === 'reply' && target.postId) await posts.doc(target.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } }).catch(() => null);
+  await db.runTransaction(async transaction => {
+    const isReview = event.targetType === 'review';
+    const reportRef = transaction.collection(isReview ? 'review_reports' : 'community_reports').doc(reportId);
+    const { data: report } = await reportRef.get();
+    if (!report || report.status !== 'pending') fail('举报记录不存在或已处理。');
+    if (decision === 'remove') {
+      const isReply = report.targetType === 'reply';
+      const targetRef = transaction.collection(isReview ? 'reviews' : isReply ? 'community_replies' : 'community_posts').doc(report.targetId);
+      const { data: target } = await targetRef.get();
+      if (!target) fail('未能确认被举报内容的状态。');
+      if (isReview && report.reportedText !== undefined && report.reportedText !== target.text) fail('评价已更新，请保留当前内容并处理旧举报。');
+      if (target.status === 'published') {
+        await targetRef.update({ data: { status: 'removed', removedAt: db.serverDate(), removedBy: openid } });
+        if (isReply) await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } });
+      }
     }
-  }
-  await reports.doc(reportId).update({ data: { status: decision === 'remove' ? 'removed' : 'dismissed', handledAt: db.serverDate(), handledBy: openid } });
+    await reportRef.update({ data: { status: decision === 'remove' ? 'removed' : 'dismissed', handledAt: db.serverDate(), handledBy: openid } });
+  });
   return moderationList(openid);
 }
 
@@ -158,7 +201,7 @@ exports.main = async function (event) {
   if (!context.OPENID) fail('无法识别当前用户。');
   if (event.action === 'profile') return profile(context.OPENID);
   if (event.action === 'saveProfile') return saveProfile(event, context.OPENID);
-  if (event.action === 'list') return list(context.OPENID);
+  if (event.action === 'list') return list(context.OPENID, event);
   if (event.action === 'thread') return thread(event, context.OPENID);
   if (event.action === 'publish') return publish(event, context.OPENID);
   if (event.action === 'reply') return reply(event, context.OPENID);

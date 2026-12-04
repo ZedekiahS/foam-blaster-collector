@@ -253,12 +253,15 @@ function createStore(storageAdapter, catalogModels) {
     });
   }
 
-  function saveReview(input) {
+  function saveReview(input, ensureOwned = false) {
     requireValue(isObject(input), '体验内容无效。');
     checkReference(input.modelId, input.variantId, false);
     requireValue(scoreIsValid(input.score), '评分必须是 1 至 10 的整数。');
     if (input.text !== undefined) requireValue(typeof input.text === 'string', '体验内容必须是文字。');
     return change(function (next) {
+      if (ensureOwned && !next.items.some(item => item.modelId === input.modelId)) {
+        next.items.push({ id: nextId(next, 'item'), modelId: input.modelId, variantId: input.variantId, quantity: 1, note: '', photos: [] });
+      }
       let review = next.reviews.find(function (entry) { return entry.variantId === input.variantId; });
       const at = new Date().toISOString();
       const text = input.text === undefined ? (review ? review.text : '') : input.text;

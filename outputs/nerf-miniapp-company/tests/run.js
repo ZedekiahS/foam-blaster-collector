@@ -11,3 +11,4 @@ require('./share-privacy.test');
 require('./backup.test');
 require('./battery.test');
 require('./image-performance.test');
+require('./cloud.test');

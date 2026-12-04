@@ -20,7 +20,7 @@ Page({
     this.draft = JSON.parse(JSON.stringify(app.filtersByBrand[this.brandId] || {}));
     const yearIndex = this.draft.releaseYear ? Math.max(0, yearOptions.indexOf(String(this.draft.releaseYear))) : 0;
     const seriesIndex = this.draft.series ? Math.max(0, seriesOptions.indexOf(this.draft.series)) : 0;
-    const projectileOptions = catalog.distinct(brandModels, 'projectileKind').filter(value => value !== 'gel').map(value => ({ value, label: KIND_LABELS[value] || value }));
+    const projectileOptions = Array.from(new Set(brandModels.flatMap(model => model.projectileKinds || [model.projectileKind]))).filter(value => value !== 'gel').map(value => ({ value, label: KIND_LABELS[value] || value }));
     this.setData({ brand: getBrand(this.brandId), yearOptions, yearIndex, seriesOptions, seriesIndex, projectileOptions });
     wx.setNavigationBarTitle({ title: getBrand(this.brandId).shortLabel + ' 筛选' });
     this.refresh();

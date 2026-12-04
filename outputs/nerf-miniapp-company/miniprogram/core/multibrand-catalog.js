@@ -57,7 +57,7 @@ function filterBrandModels(models, brandId, filters, query, snapshot) {
   const base = Object.assign({}, filters, { q: query || '' });
   delete base.projectileKind;
   let result = filterModels(scoped, base, collectionItems(snapshot || { items: [], wanted: [] }, models));
-  if (filters.projectileKind) result = result.filter(model => model.projectileKind === filters.projectileKind);
+  if (filters.projectileKind) result = result.filter(model => (model.projectileKinds || [model.projectileKind]).includes(filters.projectileKind));
   return result;
 }
 

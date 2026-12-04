@@ -1,6 +1,9 @@
 const { facets } = require('../data/facets');
 
 const modeKeys = ['ammo', 'power', 'priming', 'feed', 'loading', 'firing', 'projectiles'];
+// Exact, single-mode source values. Compound descriptions need a curated unit.
+const snapshotPriming = { '泵动上膛':'pump', '栓动上膛':'bolt', '滑套上膛':'slide', '击锤上膛':'hammer', '杠杆上膛':'lever', '拉杆上膛':'pull_handle', '直拉上膛':'pull_handle', 'Bow-action':'bow_draw', '折管装填':'break', '加速扳机':'motor' };
+const snapshotFiring = { '半自动':'semi_auto', '全自动':'full_auto' };
 const labels = {};
 facets.forEach(function (facet) {
   labels[facet.key] = {};
@@ -13,6 +16,7 @@ function text(value) {
 
 function matchesValue(actual, selected) {
   if (selected == null || selected === '') return true;
+  if (Array.isArray(actual)) return actual.includes(selected);
   if (selected === 'unknown') return actual == null || actual === '' || actual === 'unknown';
   return actual === selected;
 }
@@ -33,6 +37,17 @@ function matchesYear(actual, selected) {
 function facetText(key, value) {
   const known = labels[key] || {};
   return text(value) + ' ' + text(known[value == null ? 'unknown' : value]);
+}
+
+function sourceMode(model) {
+  const specs = require('../data/product-details').getFilterSpecs(model.id);
+  if (!specs) return null;
+  const priming = snapshotPriming[specs.p];
+  const firing = snapshotFiring[specs.f];
+  let power = specs.power;
+  if (!power && (priming === 'motor' || specs.i === 'Motorized 直压气筒')) power = 'electric';
+  if (!priming && !firing && !power) return null;
+  return { priming, firing, power };
 }
 
 function matchesQuery(model, variant, unit, mode, tokens) {
@@ -97,8 +112,13 @@ function filterModels(models, filters, collectionItems) {
     });
     if (hasVariantFilters && !variants.length) return false;
 
+    let units = model.units || [];
+    if (hasModeFilters && !units.length) {
+      const mode = sourceMode(model);
+      if (mode) units = [{ modes: [mode] }];
+    }
     const candidates = [];
-    (model.units || []).forEach(function (unit) {
+    units.forEach(function (unit) {
       (unit.modes || []).forEach(function (mode) {
         if (!modeKeys.every(function (key) { return matchesValue(mode[key], filters[key]); })) return;
         if (!features.every(function (feature) { return (mode.features || []).includes(feature); })) return;

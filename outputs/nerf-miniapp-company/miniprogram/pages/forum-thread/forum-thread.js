@@ -16,28 +16,41 @@ function viewPost(post) {
 function viewReply(reply) { return Object.assign({}, reply, { dateLabel: reply.date ? ui.dateText(reply.date) : '' }); }
 
 Page({
-  data: { id: '', loading: true, error: '', post: null, replies: [], replyText: '', publishing: false },
+  data: { id: '', nextCursor: null, loading: true, error: '', post: null, replies: [], replyText: '', publishing: false },
   onLoad(options) { this.setData({ id: options && options.id ? options.id : '' }); },
   onShow() { this.load(); },
-  load() {
+  load(older = false) {
+    if (older && (this.data.loading || !this.data.nextCursor)) return;
     if (!this.data.id) { this.setData({ loading: false, error: '主题地址无效。' }); return Promise.resolve(); }
-    const service = getApp().community;
+    const request = {};
+    this.threadRequest = request;
     this.setData({ loading: true, error: '' });
-    return service.thread({ id: this.data.id }).then(result => {
+    return getApp().community.thread({ id: this.data.id, cursor: older ? this.data.nextCursor : null }).then(result => {
+      if (this.threadRequest !== request) return;
       if (!result.post) throw new Error('主题不存在或已被移除。');
-      this.setData({ loading: false, post: viewPost(result.post), replies: (result.replies || []).map(viewReply) });
-    }).catch(error => this.setData({ loading: false, error: error.message || '主题加载失败。' }));
+      const incoming = (result.replies || []).map(viewReply);
+      this.setData({ loading: false, post: viewPost(result.post), replies: older ? incoming.concat(this.data.replies) : incoming, nextCursor: result.nextCursor || null });
+    }).catch(error => {
+      if (this.threadRequest === request) this.setData({ loading: false, error: error.message || '主题加载失败。' });
+    });
   },
+  olderReplies() { return this.load(true); },
   input(e) { this.setData({ replyText: e.detail.value }); },
   openModel() {
     if (this.data.post && this.data.post.modelId) wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(this.data.post.modelId) });
   },
   reply() {
+    if (this.data.publishing) return;
     const text = String(this.data.replyText || '').trim();
     if (!text) { this.setData({ error: '请先写下回复。' }); return; }
     this.setData({ publishing: true, error: '' });
-    return getApp().community.reply({ postId: this.data.id, text }).then(result => {
-      this.setData({ publishing: false, replyText: '', post: viewPost(result.post), replies: (result.replies || []).map(viewReply) });
+    if (!this.pendingReply || this.pendingReply.text !== text) {
+      this.pendingReply = { text, requestId: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) };
+    }
+    return getApp().community.reply({ postId: this.data.id, text, requestId: this.pendingReply.requestId }).then(result => {
+      this.pendingReply = null;
+      this.threadRequest = null;
+      this.setData({ publishing: false, loading: false, nextCursor: result.nextCursor || null, replyText: '', post: viewPost(result.post), replies: (result.replies || []).map(viewReply) });
       wx.showToast({ title: '回复已发布', icon: 'success' });
     }).catch(error => this.setData({ publishing: false, error: error.message || '回复失败，请稍后重试。' }));
   },

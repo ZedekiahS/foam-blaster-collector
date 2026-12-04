@@ -712,3 +712,137 @@ test('其他页工具卡在真机窄屏使用稳定的横向弹性布局', () =>
   assert.match(styles, /\.tool-copy\s*\{[\s\S]*?flex:\s*1 1 auto;[\s\S]*?min-width:\s*0;/);
   assert.match(styles, /\.tool-side\s*\{[\s\S]*?flex:\s*0 0 auto;/);
 });
+
+test('评分后保存第二条实物不会覆盖同型号的第一条收藏或清理其照片', async () => {
+  const h = harness();
+  const first = saveItem(h, { note: '第一条', photos: ['saved://first'] });
+  const second = saveItem(h, { note: '第二条', photos: ['saved://second'] });
+  const view = detail({ item: second.id });
+  view.input(event('reviewText', '使用体验'));
+  await view.saveReview();
+  view.input(event('note', '第二条已更新'));
+  view.saveItem();
+  const [a, b] = h.app.store.snapshot().items;
+  assert.deepEqual(a, first);
+  assert.equal(b.id, second.id);
+  assert.equal(b.note, '第二条已更新');
+  assert.deepEqual(h.unlinked, []);
+});
+
+test('系列展开按钮绑定实际传给模板的可见数量', () => {
+  harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.onShow();
+  const group = view.data.groups.find(row => row.count > row.visibleCount);
+  assert.ok(group);
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(markup, /!focused && group\.count > group\.visibleCount/);
+  view.series(dataset({ series: group.key }));
+  assert.equal(view.data.resultCount, group.count);
+});
+
+test('从想收的版本进入详情不会改动同型号的其他版本', () => {
+  const h = harness();
+  const multi = models.find(model => model.variants.length > 1);
+  const [owned, wanted] = multi.variants;
+  h.app.store.saveItem({ modelId: multi.id, variantId: owned.id, quantity: 1 });
+  h.app.store.toggleWanted(wanted.id);
+  const view = page('detail', { id: multi.id, variant: wanted.id });
+  assert.equal(view.data.selectedVariant.id, wanted.id);
+  assert.equal(view.data.itemId, null);
+  view.toggleWanted();
+  assert.deepEqual(h.app.store.snapshot().wanted, []);
+  view.saveItem();
+  assert.deepEqual(h.app.store.snapshot().items.map(item => item.variantId), [owned.id, wanted.id]);
+});
+
+test('编辑旧收藏的备注保留未知版本', () => {
+  const h = harness();
+  const old = saveItem(h, { variantId: null });
+  const view = detail({ item: old.id, variant: undefined });
+  view.input(event('note', '更新备注'));
+  view.saveItem();
+  assert.equal(h.app.store.snapshot().items[0].variantId, null);
+  assert.equal(h.app.store.stats().variantCount, 0);
+});
+
+test('公开发布失败保留草稿，云端成功而本机失败时只重试本机保存', async () => {
+  const h = harness();
+  const view = detail();
+  let attempts = 0;
+  h.app.publicReviews.save = async () => {
+    if (++attempts === 1) throw new Error('网络错误');
+    return { available: true, count: 1, average: 5, comments: [] };
+  };
+  view.score({ detail: { value: 5 } });
+  view.input(event('reviewText', '保留草稿'));
+  await view.saveReview();
+  assert.equal(view.data.reviewText, '保留草稿');
+  assert.deepEqual(h.app.store.snapshot().items, []);
+  assert.deepEqual(h.app.store.snapshot().reviews, []);
+  h.failWrites = true;
+  await view.saveReview();
+  assert.match(view.data.error, /已公开.*本机/);
+  assert.equal(view.data.reviewText, '保留草稿');
+  h.failWrites = false;
+  await view.saveReview();
+  assert.equal(attempts, 2);
+  assert.equal(view.data.reviewText, '');
+  assert.equal(h.app.store.snapshot().reviews[0].history.length, 1);
+});
+
+test('回复超时重试沿用请求标识，新回复使用新标识', async () => {
+  const h = harness();
+  const thread = page('forum-thread', { id: 'topic' });
+  const ids = [];
+  h.app.community.reply = async data => {
+    ids.push(data.requestId);
+    if (ids.length === 1) throw new Error('网络错误');
+    return { post: {id:'topic'}, replies: [] };
+  };
+  thread.input({ detail: {value:'你好'} });
+  await thread.reply();
+  assert.equal(thread.data.replyText, '你好');
+  await thread.reply();
+  thread.input({ detail: {value:'你好'} });
+  await thread.reply();
+  assert.ok(ids[0]);
+  assert.equal(ids[1], ids[0]);
+  assert.notEqual(ids[2], ids[0]);
+});
+
+test('图鉴明确标注本人版本评分，详情举报传递评价 ID', async () => {
+  const h = harness();
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(markup, /我的均分.*个版本/);
+  const view = detail();
+  let target;
+  h.app.publicReviews.report = async input => { target = input.id; };
+  view.reportReview(dataset({id:'public-comment'}));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(target, 'public-comment');
+  assert.equal(h.toasts.at(-1).title, '已提交举报');
+});
+
+test('论坛页面将范围和游标传给服务，并在当前页拼接较早的主题与回复', async () => {
+  const h = harness();
+  const forum = page('forum');
+  const calls = [];
+  h.app.community.list = async ({scope, cursor}) => {
+    calls.push([scope, cursor]);
+    return { posts: [{id: cursor ? 'old' : 'new', mine: scope === 'mine'}], nextCursor: cursor ? null : {id:'new',time:42} };
+  };
+  await forum.load();
+  await forum.loadMore();
+  assert.deepEqual(forum.data.posts.map(row=>row.id), ['new','old']);
+  await forum.selectSection(dataset({section:'mine'}));
+  assert.deepEqual(calls, [['all',null],['all',{id:'new',time:42}],['mine',null]]);
+  const thread = page('forum-thread', {id:'topic'});
+  h.app.community.thread = async ({cursor}) => ({
+    post:{id:'topic'}, replies:[{id:cursor?'older':'latest'}], nextCursor:cursor?null:{id:'latest',time:42}
+  });
+  await thread.load();
+  await thread.olderReplies();
+  assert.deepEqual(thread.data.replies.map(row=>row.id), ['older','latest']);
+  assert.equal(thread.data.nextCursor,null);
+});

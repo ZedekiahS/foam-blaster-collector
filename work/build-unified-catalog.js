@@ -36,7 +36,13 @@ function regionCode(label) {
   if (/中国大陆|mainland china|\bchina\b/.test(value)) return 'CN';
   if (/美国|united states|\busa?\b/.test(value)) return 'US';
   if (/澳大利亚|australia/.test(value)) return 'AU';
-  return value && !/待核|unknown/.test(value) ? null : 'unknown';
+  if (/英国|加拿大|日本|新加坡|欧洲|墨西哥|奥地利|菲律宾|新西兰|巴西|泰国|中国香港|india|austria|canada|europe|germany|france|\buk\b/i.test(value)) return 'other';
+  return 'unknown';
+}
+
+function releaseRegions(labels) {
+  const codes = unique(labels.flatMap(label => clean(label).split(/\s*\/\s*|,|\s+and\s+/i)).map(regionCode)).filter(code => code !== 'unknown');
+  return codes.length > 1 ? codes : codes[0] || 'unknown';
 }
 
 function projectileKind(ammo) {
@@ -44,6 +50,7 @@ function projectileKind(ammo) {
   if (/gel/.test(value)) return 'gel';
   if (/rival|round|ball|球/.test(value)) return 'round';
   if (/disc|碟/.test(value)) return 'disc';
+  if (/arrow|泡棉箭/.test(value)) return 'arrow';
   if (/missile|rocket|导弹|火箭/.test(value)) return 'missile';
   return 'dart';
 }
@@ -74,7 +81,7 @@ function genericNerfVariant(entity, release, index) {
     modelId: '',
     name: release.versionLabel && release.versionLabel !== '来源版本' ? release.versionLabel : entry.name || ('版本 ' + (index + 1)),
     type: release.versionType || 'standard',
-    region: regionLabels.length === 1 ? regionCode(regionLabels[0]) : regionLabels.length ? null : 'unknown',
+    region: releaseRegions(regionLabels),
     regionLabel: regionLabels.join(' / ') || '地区待核',
     trigger: null,
     year: exactYear(entry.year),
@@ -106,6 +113,7 @@ function buildNerfModel(entity) {
       return Object.assign({}, variant, {
         modelId: rich.id,
         type: variant.type || (match && match.type) || 'documented_variant',
+        region: variant.region || (match && match.region) || 'unknown',
         regionLabel: variant.region ? ({ CN: '中国大陆', US: '美国', AU: '澳大利亚' }[variant.region] || variant.region) : (match && match.regionLabel) || '地区待核',
         sourceEntryId: match ? match.sourceEntryId : '',
         regionalReleases: match ? match.regionalReleases : [],
@@ -114,6 +122,8 @@ function buildNerfModel(entity) {
     });
     variants = richVariants.concat(genericVariants.filter(candidate => !claimedEntries.has(candidate.sourceEntryId)));
   }
+  const ammo = rich ? rich.ammo : primary.ammo;
+  const projectileKinds = unique(clean(ammo).split('/').map(projectileKind));
   const id = rich ? rich.id : 'nerf-' + entity.id;
   variants = variants.map(variant => Object.assign({}, variant, { modelId: id }));
   const sources = unique(entity.releases.map(release => (nerfEntriesById[String(release.entryId)] || {}).source))
@@ -129,7 +139,8 @@ function buildNerfModel(entity) {
     series: rich ? rich.series : clean(primary.series) || '系列待整理',
     summary: rich ? rich.summary : '',
     ammo: rich ? rich.ammo : clean(primary.ammo) || '弹种待核',
-    projectileKind: projectileKind(rich ? rich.ammo : primary.ammo),
+    projectileKind: projectileKind(ammo),
+    ...(projectileKinds.length > 1 ? { projectileKinds } : {}),
     releaseYear: rich && rich.releaseYear ? rich.releaseYear : entity.firstYear || exactYear(primary.year),
     lastReleaseYear: entity.lastYear || entity.firstYear || null,
     variants,
@@ -151,7 +162,7 @@ function externalVariant(brandId, modelId, version, index, model) {
     name: clean(version.name) || (index ? '版本 ' + (index + 1) : '标准／首发版本'),
     type: version.type || 'standard',
     releaseBrand: clean(version.brand || model.brand),
-    region: broadRegion ? null : regionCode(rawRegion),
+    region: broadRegion ? null : releaseRegions([rawRegion]),
     regionLabel: broadRegion ? '多地区资料，具体市场待核' : clean(rawRegion) || '发行市场待核',
     regionNote: clean(version.regionNote),
     retailer: clean(version.retailer),

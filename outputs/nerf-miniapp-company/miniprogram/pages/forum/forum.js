@@ -18,20 +18,28 @@ function postView(post) {
 
 Page({
   data: {
-    active: 'all', loading: true, error: '', allPosts: [], posts: [],
+    active: 'all', nextCursor: null, loading: true, error: '', allPosts: [], posts: [],
     composerOpen: false, category: 'discussion', title: '', text: '',
     query: '', matches: [], selectedModel: null, publishing: false, available: true
   },
   onShow() { this.load(); },
-  load() {
-    const service = getApp().community;
+  load(append = false) {
+    if (append && (this.data.loading || !this.data.nextCursor)) return;
+    const scope = this.data.active;
+    const cursor = append ? this.data.nextCursor : null;
+    const request = {};
+    this.listRequest = request;
     this.setData({ loading: true, error: '' });
-    const request = service ? service.list() : Promise.resolve({ available: false, posts: [] });
-    return request.then(result => {
-      const allPosts = (result.posts || []).map(postView);
-      this.setData({ loading: false, available: result.available !== false, allPosts, posts: this.filtered(allPosts, this.data.active) });
-    }).catch(error => this.setData({ loading: false, error: error.message || '论坛内容加载失败，请稍后重试。' }));
+    return getApp().community.list({ scope, cursor }).then(result => {
+      if (request !== this.listRequest) return;
+      const incoming = (result.posts || []).map(postView);
+      const allPosts = append ? this.data.allPosts.concat(incoming) : incoming;
+      this.setData({ loading: false, available: result.available !== false, allPosts, posts: this.filtered(allPosts, scope), nextCursor: result.nextCursor || null });
+    }).catch(error => {
+      if (request === this.listRequest) this.setData({ loading: false, error: error.message || '论坛内容加载失败，请稍后重试。' });
+    });
   },
+  loadMore() { return this.load(true); },
   filtered(posts, active) {
     if (active === 'all') return posts;
     if (active === 'mine') return posts.filter(post => post.mine);
@@ -40,7 +48,8 @@ Page({
   selectSection(e) {
     const active = e.currentTarget.dataset.section;
     if (!['all', 'mine'].includes(active)) return;
-    this.setData({ active, posts: this.filtered(this.data.allPosts, active), error: '' });
+    this.setData({ active, posts: this.filtered(this.data.allPosts, active), nextCursor: null, error: '' });
+    return this.load();
   },
   chooseCategory(e) {
     const category = e.currentTarget.dataset.category;
@@ -74,13 +83,17 @@ Page({
     const service = getApp().community;
     if (!service) { this.setData({ error: '论坛服务暂时不可用，请稍后重试。' }); return; }
     this.setData({ publishing: true, error: '' });
-    return service.publish({ category, title, text, modelId: model ? model.id : '' }).then(result => {
+    const scope = this.data.active;
+    return service.publish({ category, title, text, modelId: model ? model.id : '', scope }).then(result => {
+      this.listRequest = null;
       const allPosts = (result.posts || []).map(postView);
       this.setData({
+        loading: false, nextCursor: result.nextCursor || null,
         publishing: false, composerOpen: false, title: '', text: '', query: '', matches: [], selectedModel: null,
         allPosts, posts: this.filtered(allPosts, this.data.active)
       });
       wx.showToast({ title: '主题已发布', icon: 'success' });
+      if (scope !== this.data.active) return this.load();
     }).catch(error => this.setData({ publishing: false, error: error.message || '发布失败，请稍后重试。' }));
   },
   openThread(e) { wx.navigateTo({ url: '/pages/forum-thread/forum-thread?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); }

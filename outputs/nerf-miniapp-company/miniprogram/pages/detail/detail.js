@@ -34,10 +34,12 @@ Page({
     if(!model){this.setData({error:'这条型号资料不存在，请返回图鉴。'});return;}
     this.model=model;
     const snapshot=ui.state();
-    const item=snapshot.items.find(i=>i.id===options.item&&i.modelId===model.id)||snapshot.items.find(i=>i.modelId===model.id)||null;
     const variants=model.variants||[];
-    const preferredId=(item&&item.variantId)||options.variant;
-    const selectedVariant=variantView(variants.find(v=>v.id===preferredId)||variants[0]||null);
+    const requestedVariant=variants.find(variant=>variant.id===options.variant);
+    const items=snapshot.items.filter(item=>item.modelId===model.id);
+    const item=items.find(item=>item.id===options.item) ||
+      (requestedVariant ? items.find(item=>item.variantId===requestedVariant.id) : items[0]);
+    const selectedVariant=variantView(variants.find(variant=>item&&variant.id===item.variantId)||requestedVariant||variants[0]);
     const modelUnits=model.units||[];
     const units=modelUnits.map(unit=>({id:unit.id,name:unit.name,modes:(unit.modes||[]).map(mode=>({id:mode.id,name:mode.name,rows:['power','priming','feed','loading','firing','projectiles','ammo'].filter(key=>mode[key]!=null&&mode[key]!=='').map(key=>({key,title:({power:'动力',priming:'上膛动作',feed:'供弹结构',loading:'装填方式',firing:'发射方式',projectiles:'每次射出',ammo:'适用弹种'})[key],value:ui.label(key,mode[key])})),features:(mode.features||[]).map(f=>ui.label('features',f))}))}));
     const modes=modelUnits.reduce((all,unit)=>all.concat(unit.modes||[]),[]);
@@ -87,6 +89,14 @@ Page({
     this.setData({publicState:'loading'});
     return service.list(this.model.id).then(result=>this.applyPublic(result)).catch(()=>{if(!this.unloaded)this.setData({publicState:'error'});});
   },
+  reportReview(e){
+    const id=e.currentTarget.dataset.id;
+    wx.showModal({title:'举报这条评价？',content:'举报后会进入人工审核。',success:result=>{
+      if(!result.confirm)return;
+      getApp().publicReviews.report({id,reason:'内容不当'}).then(()=>wx.showToast({title:'已提交举报',icon:'none'}))
+        .catch(error=>this.setData({error:error.message||'举报提交失败。'}));
+    }});
+  },
   selectTab(e){const tab=e.currentTarget.dataset.tab;if(['info','collection','experience'].includes(tab))this.setData({activeTab:tab,formFocused:false});},
   toggleSection(){this.setData({specsExpanded:!this.data.specsExpanded});},
   collectionAction(){
@@ -102,7 +112,7 @@ Page({
       if(!getApp().store)throw new Error('收藏暂时无法保存，请稍后重试。');
       const previous=getApp().store.snapshot().items.find(i=>i.id===this.data.itemId);
       const cleanup=(previous?previous.photos:[]).concat(this.pendingPhotos);
-      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:this.data.selectedVariant?this.data.selectedVariant.id:null,quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos});
+      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:previous?previous.variantId:(this.data.selectedVariant?this.data.selectedVariant.id:null),quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos});
       photos.removeUnreferenced(cleanup,getApp().store.snapshot());
       this.pendingPhotos=[];
       this.setData({itemId:item.id});
@@ -124,13 +134,24 @@ Page({
       if(!this.data.selectedVariant)throw new Error('这款缺少基础资料，暂时无法评分。');
       const text=this.data.reviewText.trim();
       if(!text)throw new Error('请写一句使用体验。');
-      let owned=getApp().store.snapshot().items.find(item=>item.modelId===this.model.id);
-      if(!owned)owned=getApp().store.saveItem({modelId:this.model.id,variantId:this.data.selectedVariant.id,quantity:1,note:'',photos:[]});
-      getApp().store.saveReview({modelId:this.model.id,variantId:this.data.selectedVariant.id,score:this.data.score,text});
-      this.setData({itemId:owned.id,quantity:String(owned.quantity),reviewText:''});
+      const store=getApp().store;
+      const variantId=this.data.selectedVariant.id;
+      const score=this.data.score;
+      if(!this.publishedDraft || this.publishedDraft.score!==score || this.publishedDraft.text!==text){
+        const result=await getApp().publicReviews.save({modelId:this.model.id,score,text});
+        this.publishedDraft={score,text};
+        this.applyPublic(result);
+      }
+      try {
+        store.saveReview({modelId:this.model.id,variantId,score,text}, true);
+      } catch (error) {
+        throw new Error('评分已公开，本机记录保存失败。请重试保存。');
+      }
+      this.publishedDraft=null;
+      if(this.unloaded)return;
+      const owned=store.snapshot().items.find(item=>item.modelId===this.model.id&&item.variantId===variantId);
+      this.setData({itemId:this.data.itemId||(owned&&owned.id)||null,reviewText:''});
       this.refreshLocalReview(false);
-      const result=await getApp().publicReviews.save({modelId:this.model.id,score:this.data.score,text});
-      this.applyPublic(result);
       wx.showToast({title:'评分与体验已发布',icon:'success'});
     }catch(error){if(!this.unloaded)this.setData({error:error.message||'发布失败，请稍后重试。'});}
     finally{if(!this.unloaded)this.setData({publishing:false});}

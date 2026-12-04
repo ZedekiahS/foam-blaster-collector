@@ -22,4 +22,5 @@
     <view class="topic-title">{{item.title}}</view><view class="topic-excerpt">{{item.text}}</view>
     <view class="topic-foot"><text>{{item.authorName || '玩家'}}</text><text>{{item.replyCount || 0}} 条回复 ›</text></view>
   </button>
+  <button wx:if="{{nextCursor}}" disabled="{{loading}}" bindtap="loadMore">更多主题</button>
 </view>

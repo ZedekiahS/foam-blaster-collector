@@ -68,3 +68,19 @@ test('中文名、英文名和国内货号都可搜索', () => {
   assert.deepEqual(filterModels(models, { q: 'Arctic Zerostriker' }, []).map(model => model.id), ['nerf-dir-arctic-zerostriker-91998']);
   assert.deepEqual(filterModels(models, { q: 'F8622' }, []).map(model => model.id), ['nerf-dir-pinpoint-91668']);
 });
+
+test('图鉴按已核实结构、兼容弹种和多市场发行数据筛选', () => {
+  const { filterBrandModels } = require('../miniprogram/core/multibrand-catalog');
+  const by = (brand, filters) => filterBrandModels(models, brand, filters, '');
+  assert.ok(by('nerf', { power:'manual', priming:'bolt' }).some(m => m.id === 'nerf-dir-pinpoint-91668'));
+  for (const [brand, name] of [['dart-zone','Power Strike 48'], ['xshot','Sidewinder']]) {
+    assert.ok(by(brand, { priming:'pump' }).some(m => m.name === name));
+  }
+  assert.ok(by('nerf', { projectileKind:'arrow' }).some(m => m.name === 'Agent Bow'));
+  assert.ok(!by('nerf', { projectileKind:'dart' }).some(m => m.name === 'Agent Bow'));
+  const mixed = models.find(m => /Mega Darts.*arrows/i.test(m.ammo));
+  for (const kind of ['arrow','dart']) assert.ok(by('nerf', {projectileKind:kind}).includes(mixed));
+  const aero = models.find(m => m.name === 'AeroFury');
+  assert.ok(by('nerf', {region:'US'}).includes(aero));
+  assert.ok(!by('nerf', {region:'unknown'}).includes(aero));
+});

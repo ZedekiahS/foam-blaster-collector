@@ -22,3 +22,30 @@ test('company retains independent forum and model reviews and cannot upload with
   const c=JSON.parse(fs.readFileSync(path.join(company,'project.config.json'),'utf8'));
   assert.notEqual(p.appid,c.appid);
 });
+
+test('新增目录型号缺少参数快照时仍能生成详情和审计结果', () => {
+  const vm = require('node:vm');
+  const script = path.join(root, 'work/build-product-details.js');
+  const localRequire = require('node:module').createRequire(script);
+  const extra = { id:'new-model-without-snapshot', brandId:'xshot' };
+  const output = new Map();
+  function requireForBuild(name) {
+    if (name === 'node:fs') return {
+      mkdirSync() {},
+      writeFileSync(file, text) { output.set(path.basename(file), text); }
+    };
+    if (path.basename(name) === 'unified-catalog.js') {
+      return { models: localRequire(name).models.concat(extra) };
+    }
+    return localRequire(name);
+  }
+  vm.runInNewContext(fs.readFileSync(script,'utf8'), {
+    require:requireForBuild, process:{argv:[]}, Buffer, console:{log(){}}
+  }, {filename:script});
+  const generated = {exports:{}};
+  vm.runInNewContext(output.get('product-details.js'), {module:generated});
+  const details = generated.exports.getProductDetails(extra);
+  assert.equal(details.facts.length, 0);
+  const audit = JSON.parse(output.get('battery-data-audit.json'));
+  assert.equal(audit.entries[extra.id].basis, 'unknown');
+});

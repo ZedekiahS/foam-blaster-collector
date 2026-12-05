@@ -72,19 +72,28 @@ async function saveProfile(event, openid) {
   if (nickname.length < 2 || nickname.length > 16) fail('昵称需为 2 至 16 个字。');
   if (!validAvatar(avatarUrl)) fail('头像地址无效，请重新选择头像。');
   await checkText(nickname, openid);
-  const row = await profileRow(openid);
-  const next = {
-    openid, nickname, avatarUrl: row.avatarUrl || '',
-    pendingAvatarUrl: row.pendingAvatarUrl || '', avatarTraceId: row.avatarTraceId || '', avatarStatus: row.avatarStatus || '',
-    updatedAt: db.serverDate()
-  };
-  if (!avatarUrl) Object.assign(next, { avatarUrl: '', pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
-  else if (avatarUrl === next.avatarUrl) Object.assign(next, { pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
-  else if (!(avatarUrl === next.pendingAvatarUrl && next.avatarStatus === 'pending')) {
-    Object.assign(next, { pendingAvatarUrl: avatarUrl, avatarTraceId: await submitAvatarCheck(avatarUrl, openid), avatarStatus: 'pending' });
+  const changes = { nickname, updatedAt: db.serverDate() };
+  // Older clients send the displayed avatar on every save.
+  if (event.avatarChanged !== false) {
+    const row = await profileRow(openid);
+    if (!avatarUrl || avatarUrl === row.avatarUrl) {
+      if (row.avatarStatus || avatarUrl !== (row.avatarUrl || '')) {
+        Object.assign(changes, { avatarUrl, pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
+      }
+    } else if (avatarUrl !== row.pendingAvatarUrl || row.avatarStatus !== 'pending') {
+      Object.assign(changes, { pendingAvatarUrl: avatarUrl, avatarTraceId: await submitAvatarCheck(avatarUrl, openid), avatarStatus: 'pending' });
+    }
   }
-  await users.doc(recordId('profile', openid, 'self')).set({ data: next });
-  return profileView(next, openid);
+  // Keep the external moderation request outside transaction retries.
+  let saved;
+  await db.runTransaction(async transaction => {
+    const ref = transaction.collection('community_users').doc(recordId('profile', openid, 'self'));
+    const { data: current } = await ref.get();
+    if (current) await ref.update({ data: changes });
+    else await ref.set({ data: { openid, ...changes } });
+    saved = profileView({ ...current, ...changes }, openid);
+  });
+  return saved;
 }
 
 async function checkText(content, openid) {

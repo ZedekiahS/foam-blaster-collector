@@ -25,9 +25,22 @@ function cloudHarness() {
   }
   function collection(data, name) {
     const table = data[name] || (data[name] = {});
+    async function read(value) {
+      const snapshot = structuredClone(value);
+      if (name === 'community_users' && h.afterNextProfileRead) {
+        const afterRead = h.afterNextProfileRead;
+        h.afterNextProfileRead = null;
+        await afterRead();
+      }
+      return { data: snapshot };
+    }
     const query = {
       filters: {}, orders: [], size: 100,
       where(filter) { return { ...this, orders: [], filters: filter }; },
+      async update({ data: fields }) {
+        const rows = Object.values(table).filter(row => matches(row, this.filters));
+        for (const row of rows) await this.doc(row._id).update({ data: fields });
+      },
       async add({ data: row }) { const _id = name + '-' + (Object.keys(table).length + 1); table[_id] = { ...row, _id }; return { _id }; },
       orderBy(key, direction) { this.orders.push([key, direction]); return this; },
       limit(size) { this.size = size; return this; },
@@ -52,7 +65,7 @@ function cloudHarness() {
           }
           return 0;
         });
-        return { data: rows.slice(0, this.size) };
+        return read(rows.slice(0, this.size));
       },
       doc(id) {
         function write(value, replace) {
@@ -63,7 +76,7 @@ function cloudHarness() {
           table[id] = row;
         }
         return {
-          get: async () => ({ data: table[id] || null }),
+          get: () => read(table[id] || null),
           update: async ({data}) => write(data, false),
           set: async ({data}) => write(data, true)
         };
@@ -369,4 +382,46 @@ test('头像审核结果不能由小程序端伪造，过期的检查结果不�
   assert.deepEqual({ avatarUrl: result.avatarUrl, avatarStatus: result.avatarStatus, pendingAvatarUrl: result.pendingAvatarUrl }, { avatarUrl: '', avatarStatus: 'pending', pendingAvatarUrl: AVATAR_B });
   await h.push(mediaPush('trace-2', 'pass'));
   assert.equal((await h.call({ action: 'profile' })).avatarUrl, AVATAR_B);
+});
+
+test('换头像与旧审核回调并发时，只有新头像的审核结果生效', async () => {
+  for (const suggest of ['pass', 'risky']) {
+    const h = cloudHarness();
+    await saveAvatar(h, AVATAR_A);
+    h.afterNextProfileRead = () => saveAvatar(h, AVATAR_B);
+    await h.push(mediaPush('trace-1', suggest));
+    const pending = await h.call({ action: 'profile' });
+    assert.equal(pending.pendingAvatarUrl, AVATAR_B);
+    assert.equal(pending.avatarStatus, 'pending');
+    assert.equal(pending.avatarUrl, '');
+    await h.push(mediaPush('trace-2', 'pass'));
+    assert.equal((await h.call({ action: 'profile' })).avatarUrl, AVATAR_B);
+  }
+});
+
+test('修改昵称与审核回调并发时，保存资料保留最新审核结果', async () => {
+  for (const suggest of ['pass', 'risky']) {
+    const h = cloudHarness();
+    await saveAvatar(h, AVATAR_A);
+    h.afterNextProfileRead = () => h.push(mediaPush('trace-1', suggest));
+    // Older clients always send the avatar displayed when the form was opened.
+    const saved = await h.call({ action: 'saveProfile', nickname: '新的昵称', avatarUrl: AVATAR_A });
+    assert.equal(saved.nickname, '新的昵称');
+    assert.equal(saved.avatarUrl, suggest === 'pass' ? AVATAR_A : '');
+    assert.equal(saved.avatarStatus, suggest === 'pass' ? '' : 'rejected');
+    assert.equal(saved.pendingAvatarUrl, '');
+    assert.deepEqual(await h.call({ action: 'profile' }), saved);
+    assert.equal(h.mediaChecks.length, 1);
+  }
+});
+
+test('只改昵称时，旧表单里的头像不会重新送审', async () => {
+  const h = cloudHarness();
+  await saveAvatar(h, AVATAR_A);
+  await h.push(mediaPush('trace-1', 'risky'));
+  const saved = await h.call({ action: 'saveProfile', nickname: '新的昵称', avatarUrl: AVATAR_A, avatarChanged: false });
+  assert.equal(saved.nickname, '新的昵称');
+  assert.equal(saved.avatarStatus, 'rejected');
+  assert.equal(saved.pendingAvatarUrl, '');
+  assert.equal(h.mediaChecks.length, 1);
 });

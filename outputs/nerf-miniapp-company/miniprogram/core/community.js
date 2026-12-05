@@ -60,7 +60,8 @@ function previewAdapter() {
     profile() { return Promise.resolve(normalizeProfile(read().profile || {})); },
     saveProfile(input) {
       const state = read();
-      state.profile = { nickname: input.nickname, avatarUrl: input.avatarUrl || '', isAdmin: state.profile ? state.profile.isAdmin === true : true };
+      state.profile.nickname = input.nickname;
+      if (input.avatarChanged !== false) state.profile.avatarUrl = input.avatarUrl || '';
       write(state);
       return Promise.resolve(normalizeProfile(state.profile));
     },
@@ -137,7 +138,7 @@ function cloudAdapter() {
       const upload = avatar && !/^cloud:\/\//.test(avatar) && wx.cloud.uploadFile
         ? wx.cloud.uploadFile({ cloudPath: 'community-avatars/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg', filePath: avatar }).then(result => result.fileID)
         : Promise.resolve(avatar);
-      return upload.then(avatarUrl => wx.cloud.callFunction({ name: 'community', data: { action: 'saveProfile', nickname: input.nickname, avatarUrl } })).then(checked).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。'));
+      return upload.then(avatarUrl => wx.cloud.callFunction({ name: 'community', data: { action: 'saveProfile', nickname: input.nickname, avatarUrl, avatarChanged: input.avatarChanged !== false } })).then(checked).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。'));
     },
     thread(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'thread', id: input.id, cursor: input.cursor || null } }).then(checked).then(normalizeThread).catch(cloudFailure('主题暂时无法加载，请稍后重试。')); },
     publish(input) { return wx.cloud.callFunction({ name: 'community', data: Object.assign({ action: 'publish' }, input) }).then(checked).then(normalizeList).catch(cloudFailure('发布失败，请稍后重试。')); },

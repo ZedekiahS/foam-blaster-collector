@@ -64,7 +64,9 @@ function harness(raw) {
         if (options.name === 'community') {
           if (data.action === 'profile') return Promise.resolve({ result: h.cloudProfile });
           if (data.action === 'saveProfile') {
-            h.cloudProfile = { nickname: data.nickname, avatarUrl: data.avatarUrl || '', isAdmin: true };
+            h.cloudProfile = data.avatarChanged === false
+              ? { ...h.cloudProfile, nickname: data.nickname }
+              : { nickname: data.nickname, avatarUrl: data.avatarUrl || '', isAdmin: true };
             return Promise.resolve({ result: h.cloudProfile });
           }
           if (data.action === 'publish') h.cloudForum.unshift({ id: 'topic-' + (h.cloudForum.length + 1), category: data.category, title: data.title, modelId: data.modelId || '', text: data.text, date: new Date().toISOString(), mine: true, replyCount: 0, authorName: h.cloudProfile.nickname, avatarUrl: h.cloudProfile.avatarUrl });
@@ -350,6 +352,20 @@ test('论坛资料页显示待审核头像和审核结果说明', async () => {
   assert.match(profile.data.avatarNote, /未通过/);
   profile.chooseAvatar({ detail: { avatarUrl: 'temp://new.jpg' } });
   assert.equal(profile.data.avatarNote, '');
+});
+
+test('资料页单改昵称时保留打开表单后到达的头像审核结果', async () => {
+  const h = harness();
+  const approved = 'cloud://env-1.bucket/community-avatars/old.jpg';
+  h.cloudProfile = { nickname: '泡棉玩家', avatarUrl: approved, pendingAvatarUrl: 'cloud://env-1.bucket/community-avatars/new.jpg', avatarStatus: 'pending' };
+  const profile = page('community-profile');
+  await profile.load();
+  h.cloudProfile = { ...h.cloudProfile, pendingAvatarUrl: '', avatarStatus: 'rejected' };
+  profile.input({ detail: { value: '新的昵称' } });
+  await profile.save();
+  assert.equal(profile.data.nickname, '新的昵称');
+  assert.equal(profile.data.avatarUrl, approved);
+  assert.match(profile.data.avatarNote, /未通过/);
 });
 
 test('论坛支持昵称头像、我的主题、本人删除和管理员处理举报', async () => {

@@ -16,7 +16,8 @@ exports.main = async function (event) {
   const source = String(cloud.getWXContext().SOURCE || '');
   if (source.split(',').some(value => CLIENT_SOURCES.has(value.trim()))) throw new Error('avatarCheck only accepts WeChat message push');
   if (!event || event.Event !== 'wxa_media_check' || typeof event.trace_id !== 'string' || !event.trace_id) return 'success';
-  const { data } = await users.where({ avatarTraceId: event.trace_id, avatarStatus: 'pending' }).limit(1).get();
+  const pending = { avatarTraceId: event.trace_id, avatarStatus: 'pending' };
+  const { data } = await users.where(pending).limit(1).get();
   const row = data && data[0];
   // Unknown or superseded trace IDs (the user chose another avatar meanwhile) change nothing.
   if (!row) return 'success';
@@ -26,6 +27,7 @@ exports.main = async function (event) {
   const update = passed
     ? { avatarUrl: row.pendingAvatarUrl, pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' }
     : { pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: checked ? 'rejected' : 'failed' };
-  await users.doc(row._id).update({ data: Object.assign(update, { avatarCheckedAt: db.serverDate() }) });
+  // The user may have replaced this avatar since the lookup. Match its trace again at write time.
+  await users.where({ _id: row._id, ...pending }).update({ data: { ...update, avatarCheckedAt: db.serverDate() } });
   return 'success';
 };

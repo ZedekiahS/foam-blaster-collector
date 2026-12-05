@@ -18,7 +18,8 @@ function normalizeThread(result) {
 }
 function normalizeProfile(result) {
   const value = valueOf(result);
-  return { nickname: value.nickname || '玩家', avatarUrl: value.avatarUrl || '', isAdmin: value.isAdmin === true };
+  const avatarStatus = ['pending', 'rejected', 'failed'].includes(value.avatarStatus) ? value.avatarStatus : '';
+  return { nickname: value.nickname || '玩家', avatarUrl: value.avatarUrl || '', avatarStatus, pendingAvatarUrl: avatarStatus === 'pending' ? value.pendingAvatarUrl || '' : '', isAdmin: value.isAdmin === true };
 }
 
 // The cloud functions return { error } for refusals the user can act on; show that text.

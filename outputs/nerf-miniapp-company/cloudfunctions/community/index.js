@@ -35,10 +35,35 @@ function postView(row, openid) {
 }
 function replyView(row, openid) { return { id: row._id, postId: row.postId, text: row.text, date: dateText(row.createdAt), mine: row.openid === openid, authorName: row.authorName || '玩家', avatarUrl: row.avatarUrl || '' }; }
 
-async function profile(openid) {
+// avatarUrl is the approved, public avatar. A new upload waits in pendingAvatarUrl until
+// the avatarCheck function receives a passing wxa_media_check result for avatarTraceId.
+// Only the owner ever sees the pending file; the trace ID never leaves the server.
+function profileView(row, openid) {
+  return {
+    nickname: row.nickname || '玩家', avatarUrl: row.avatarUrl || '',
+    avatarStatus: row.avatarStatus || '', pendingAvatarUrl: row.avatarStatus === 'pending' ? row.pendingAvatarUrl || '' : '',
+    isAdmin: isAdmin(openid)
+  };
+}
+
+async function profileRow(openid) {
   const result = await users.doc(recordId('profile', openid, 'self')).get();
-  const row = result && result.data ? result.data : {};
-  return { nickname: row.nickname || '玩家', avatarUrl: row.avatarUrl || '', isAdmin: isAdmin(openid) };
+  return result && result.data ? result.data : {};
+}
+
+async function profile(openid) {
+  return profileView(await profileRow(openid), openid);
+}
+
+async function submitAvatarCheck(fileID, openid) {
+  const { fileList } = await cloud.getTempFileURL({ fileList: [fileID] });
+  const file = fileList && fileList[0];
+  if (!file || file.status !== 0 || !file.tempFileURL) fail('头像文件读取失败，请重新选择头像。');
+  // Cloud calls accept the HTTPS parameter names; the SDK may camel-case the response.
+  const response = await cloud.openapi.security.mediaCheckAsync({ media_url: file.tempFileURL, media_type: 2, version: 2, scene: 1, openid });
+  const traceId = response && (response.traceId || response.trace_id);
+  if (!traceId) throw new Error('mediaCheckAsync returned no trace ID');
+  return traceId;
 }
 
 async function saveProfile(event, openid) {
@@ -47,8 +72,19 @@ async function saveProfile(event, openid) {
   if (nickname.length < 2 || nickname.length > 16) fail('昵称需为 2 至 16 个字。');
   if (!validAvatar(avatarUrl)) fail('头像地址无效，请重新选择头像。');
   await checkText(nickname, openid);
-  await users.doc(recordId('profile', openid, 'self')).set({ data: { openid, nickname, avatarUrl, updatedAt: db.serverDate() } });
-  return { nickname, avatarUrl, isAdmin: isAdmin(openid) };
+  const row = await profileRow(openid);
+  const next = {
+    openid, nickname, avatarUrl: row.avatarUrl || '',
+    pendingAvatarUrl: row.pendingAvatarUrl || '', avatarTraceId: row.avatarTraceId || '', avatarStatus: row.avatarStatus || '',
+    updatedAt: db.serverDate()
+  };
+  if (!avatarUrl) Object.assign(next, { avatarUrl: '', pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
+  else if (avatarUrl === next.avatarUrl) Object.assign(next, { pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
+  else if (!(avatarUrl === next.pendingAvatarUrl && next.avatarStatus === 'pending')) {
+    Object.assign(next, { pendingAvatarUrl: avatarUrl, avatarTraceId: await submitAvatarCheck(avatarUrl, openid), avatarStatus: 'pending' });
+  }
+  await users.doc(recordId('profile', openid, 'self')).set({ data: next });
+  return profileView(next, openid);
 }
 
 async function checkText(content, openid) {

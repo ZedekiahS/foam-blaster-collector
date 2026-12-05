@@ -28,6 +28,7 @@ function cloudHarness() {
     const query = {
       filters: {}, orders: [], size: 100,
       where(filter) { return { ...this, orders: [], filters: filter }; },
+      async add({ data: row }) { const _id = name + '-' + (Object.keys(table).length + 1); table[_id] = { ...row, _id }; return { _id }; },
       orderBy(key, direction) { this.orders.push([key, direction]); return this; },
       limit(size) { this.size = size; return this; },
       aggregate() {
@@ -82,7 +83,16 @@ function cloudHarness() {
       }
     }
   };
-  const sdk = { init() {}, database: () => db, getWXContext: () => ({OPENID: h.openid}), openapi: { security: { msgSecCheck: async () => ({result:{suggest:'pass'}}) } } };
+  h.source = 'wx_client';
+  h.mediaChecks = [];
+  const sdk = {
+    init() {}, database: () => db, getWXContext: () => ({ OPENID: h.openid, SOURCE: h.source }),
+    getTempFileURL: async ({ fileList }) => ({ fileList: fileList.map(fileID => ({ fileID, status: 0, tempFileURL: 'https://tmp.example/' + fileID.split('/').pop() })) }),
+    openapi: { security: {
+      msgSecCheck: async () => ({result:{suggest:'pass'}}),
+      mediaCheckAsync: async params => { h.mediaChecks.push(params); return { errCode: 0, errMsg: 'ok', traceId: 'trace-' + h.mediaChecks.length }; }
+    } }
+  };
   function load(name) {
     const file = require.resolve('../cloudfunctions/' + name + '/index');
     const module = new Module(file);
@@ -92,6 +102,10 @@ function cloudHarness() {
   }
   h.call = load('community');
   h.review = load('publicReviews');
+  const avatarCheck = load('avatarCheck');
+  // Message push arrives from WeChat, not from a mini program client.
+  h.push = event => { const source = h.source; h.source = 'wx_unknown'; return avatarCheck(event).finally(() => { h.source = source; }); };
+  h.avatarCheck = avatarCheck;
   return h;
 }
 
@@ -292,13 +306,74 @@ test('论坛头像只接受本应用上传到 community-avatars 的云文件', a
   }
   assert.equal(h.rows('community_users').length, 0);
   const good = 'cloud://env-1.bucket/community-avatars/1700000000000-abc123.jpg';
-  assert.equal((await save(good)).avatarUrl, good);
+  assert.equal((await save(good)).pendingAvatarUrl, good);
   assert.equal((await save('')).avatarUrl, '');
 });
 
 test('云函数依赖固定版本，部署结果可复现', () => {
-  for (const name of ['community', 'publicReviews']) {
+  for (const name of ['community', 'publicReviews', 'avatarCheck']) {
     const pkg = JSON.parse(fs.readFileSync(require.resolve('../cloudfunctions/' + name + '/package.json'), 'utf8'));
     assert.match(pkg.dependencies['wx-server-sdk'], /^\d+\.\d+\.\d+$/, name);
   }
+});
+
+const AVATAR_A = 'cloud://env-1.bucket/community-avatars/1700000000000-a.jpg';
+const AVATAR_B = 'cloud://env-1.bucket/community-avatars/1700000000001-b.jpg';
+const saveAvatar = (h, avatarUrl) => h.call({ action: 'saveProfile', nickname: '泡棉玩家', avatarUrl });
+const mediaPush = (traceId, suggest, errcode = 0) => ({
+  MsgType: 'event', Event: 'wxa_media_check', trace_id: traceId, version: 2, errcode,
+  result: { suggest, label: suggest === 'pass' ? 100 : 20002 }
+});
+
+test('新头像提交异步检查，审核通过前不公开，通过后才用于新帖子', async () => {
+  const h = cloudHarness();
+  const saved = await saveAvatar(h, AVATAR_A);
+  assert.deepEqual(h.mediaChecks, [{ media_url: 'https://tmp.example/1700000000000-a.jpg', media_type: 2, version: 2, scene: 1, openid: h.openid }]);
+  assert.deepEqual({ avatarUrl: saved.avatarUrl, avatarStatus: saved.avatarStatus, pendingAvatarUrl: saved.pendingAvatarUrl }, { avatarUrl: '', avatarStatus: 'pending', pendingAvatarUrl: AVATAR_A });
+  assert.doesNotMatch(JSON.stringify(saved) + JSON.stringify(await h.call({ action: 'profile' })), /trace-/);
+  await h.call({ action: 'publish', title: '审核前', text: '正文' });
+  assert.equal(h.rows('community_posts')[0].avatarUrl, '');
+
+  assert.equal(await h.push(mediaPush('trace-1', 'pass')), 'success');
+  const approved = await h.call({ action: 'profile' });
+  assert.deepEqual({ avatarUrl: approved.avatarUrl, avatarStatus: approved.avatarStatus, pendingAvatarUrl: approved.pendingAvatarUrl }, { avatarUrl: AVATAR_A, avatarStatus: '', pendingAvatarUrl: '' });
+  await h.call({ action: 'publish', title: '审核后', text: '正文' });
+  assert.equal(h.rows('community_posts').find(row => row.title === '审核后').avatarUrl, AVATAR_A);
+
+  await saveAvatar(h, AVATAR_A);
+  assert.equal(h.mediaChecks.length, 1, '已通过的头像再次保存不重复送检');
+});
+
+test('未通过、需复核或检查出错的头像不公开，原头像保留', async () => {
+  for (const [suggest, errcode, status] of [['risky', 0, 'rejected'], ['review', 0, 'rejected'], ['pass', -1008, 'failed']]) {
+    const h = cloudHarness();
+    await saveAvatar(h, AVATAR_A);
+    await h.push(mediaPush('trace-1', 'pass'));
+    await saveAvatar(h, AVATAR_B);
+    await h.push(mediaPush('trace-2', suggest, errcode));
+    const result = await h.call({ action: 'profile' });
+    assert.deepEqual({ avatarUrl: result.avatarUrl, avatarStatus: result.avatarStatus, pendingAvatarUrl: result.pendingAvatarUrl }, { avatarUrl: AVATAR_A, avatarStatus: status, pendingAvatarUrl: '' }, suggest + ' ' + errcode);
+  }
+});
+
+test('头像审核结果不能由小程序端伪造，过期的检查结果不生效', async () => {
+  const h = cloudHarness();
+  await saveAvatar(h, AVATAR_A);
+  for (const source of ['wx_client', 'wx_devtools', 'wx_localdebug', 'wx_client,scf']) {
+    h.source = source;
+    await assert.rejects(h.avatarCheck(mediaPush('trace-1', 'pass')), /message push/);
+  }
+  h.source = 'wx_client';
+  assert.equal((await h.call({ action: 'profile' })).avatarStatus, 'pending');
+
+  await saveAvatar(h, AVATAR_A);
+  assert.equal(h.mediaChecks.length, 1, '审核中的同一头像不重复送检');
+  await saveAvatar(h, AVATAR_B);
+  await h.push(mediaPush('trace-1', 'pass'));
+  await h.push(mediaPush('unknown-trace', 'pass'));
+  await h.push({ MsgType: 'event', Event: 'other_event', trace_id: 'trace-2' });
+  const result = await h.call({ action: 'profile' });
+  assert.deepEqual({ avatarUrl: result.avatarUrl, avatarStatus: result.avatarStatus, pendingAvatarUrl: result.pendingAvatarUrl }, { avatarUrl: '', avatarStatus: 'pending', pendingAvatarUrl: AVATAR_B });
+  await h.push(mediaPush('trace-2', 'pass'));
+  assert.equal((await h.call({ action: 'profile' })).avatarUrl, AVATAR_B);
 });

@@ -336,6 +336,22 @@ test('云函数拒绝原因原样展示给用户，便于修改后重试', async
   }
 });
 
+test('论坛资料页显示待审核头像和审核结果说明', async () => {
+  const h = harness();
+  const pending = 'cloud://env-1.bucket/community-avatars/pending.jpg';
+  h.cloudProfile = { nickname: '泡棉玩家', avatarUrl: 'cloud://env-1.bucket/community-avatars/old.jpg', avatarStatus: 'pending', pendingAvatarUrl: pending, isAdmin: false };
+  const profile = page('community-profile');
+  await profile.load();
+  assert.equal(profile.data.avatarUrl, pending);
+  assert.match(profile.data.avatarNote, /审核中/);
+  h.cloudProfile = { nickname: '泡棉玩家', avatarUrl: 'cloud://env-1.bucket/community-avatars/old.jpg', avatarStatus: 'rejected', pendingAvatarUrl: pending, isAdmin: false };
+  await profile.load();
+  assert.equal(profile.data.avatarUrl, 'cloud://env-1.bucket/community-avatars/old.jpg');
+  assert.match(profile.data.avatarNote, /未通过/);
+  profile.chooseAvatar({ detail: { avatarUrl: 'temp://new.jpg' } });
+  assert.equal(profile.data.avatarNote, '');
+});
+
 test('论坛支持昵称头像、我的主题、本人删除和管理员处理举报', async () => {
   const h = harness();
   const profile = page('community-profile');

@@ -3,6 +3,7 @@
   <view wx:if="{{loading}}" class="card empty">正在加载…</view>
   <view wx:else class="card profile-form">
     <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar"><image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill"/><text wx:else>选择头像</text></button>
+    <view wx:if="{{avatarNote}}" class="small muted avatar-note">{{avatarNote}}</view>
     <label class="label" for="profile-name">昵称</label>
     <input id="profile-name" class="input" value="{{nickname}}" bindinput="input" maxlength="16" placeholder="2 至 16 个字"/>
     <view wx:if="{{error}}" class="error">{{error}}</view>

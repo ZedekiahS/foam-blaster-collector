@@ -49,3 +49,30 @@ test('新增目录型号缺少参数快照时仍能生成详情和审计结果',
   const audit = JSON.parse(output.get('battery-data-audit.json'));
   assert.equal(audit.entries[extra.id].basis, 'unknown');
 });
+test('both editions inject page code on demand and upload only reachable code', () => {
+  for (const edition of [personal, company]) {
+    const appRoot = path.join(edition, 'miniprogram');
+    const app = JSON.parse(fs.readFileSync(path.join(appRoot, 'app.json'), 'utf8'));
+    assert.equal(app.lazyCodeLoading, 'requiredComponents', edition);
+    const config = JSON.parse(fs.readFileSync(path.join(edition, 'project.config.json'), 'utf8'));
+    const ignored = new Set(config.packOptions.ignore.filter(item => item.type === 'file').map(item => item.value));
+    // Everything app.js or a registered page requires must stay in the upload.
+    const reachable = new Set();
+    const visit = file => {
+      if (reachable.has(file) || !fs.existsSync(file)) return;
+      reachable.add(file);
+      for (const [, spec] of fs.readFileSync(file, 'utf8').matchAll(/require\(\s*['"](\.[^'"]+)['"]\s*\)/g)) {
+        const target = path.resolve(path.dirname(file), spec);
+        visit(target.endsWith('.js') ? target : target + '.js');
+      }
+    };
+    ['app.js'].concat(app.pages.map(page => page + '.js')).forEach(entry => visit(path.join(appRoot, entry)));
+    for (const file of reachable) assert.ok(!ignored.has(path.relative(appRoot, file).split(path.sep).join('/')), 'reachable file ignored: ' + file);
+    // Unregistered pages cannot be opened, so none of their files are uploaded.
+    for (const dir of fs.readdirSync(path.join(appRoot, 'pages'))) {
+      if (app.pages.includes('pages/' + dir + '/' + dir)) continue;
+      for (const file of fs.readdirSync(path.join(appRoot, 'pages', dir))) assert.ok(ignored.has('pages/' + dir + '/' + file), 'unregistered page uploaded: ' + dir + '/' + file);
+    }
+    assert.ok(fs.statSync(path.join(appRoot, 'assets/arena-hero.jpg')).size < 100 * 1024, 'hero image stays compact');
+  }
+});

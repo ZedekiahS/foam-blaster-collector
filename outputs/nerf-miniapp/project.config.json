@@ -56,6 +56,50 @@
       {
         "value": "data/remote-reference-images.js",
         "type": "file"
+      },
+      {
+        "value": "core/directory-catalog.js",
+        "type": "file"
+      },
+      {
+        "value": "data/localized-names.js",
+        "type": "file"
+      },
+      {
+        "value": "data/reference-images.js",
+        "type": "file"
+      },
+      {
+        "value": "pages/directory/directory.js",
+        "type": "file"
+      },
+      {
+        "value": "pages/directory/directory.json",
+        "type": "file"
+      },
+      {
+        "value": "pages/directory/directory.wxml",
+        "type": "file"
+      },
+      {
+        "value": "pages/directory/directory.wxss",
+        "type": "file"
+      },
+      {
+        "value": "pages/recognition/recognition.js",
+        "type": "file"
+      },
+      {
+        "value": "pages/recognition/recognition.json",
+        "type": "file"
+      },
+      {
+        "value": "pages/recognition/recognition.wxml",
+        "type": "file"
+      },
+      {
+        "value": "pages/recognition/recognition.wxss",
+        "type": "file"
       }
     ],
     "include": []

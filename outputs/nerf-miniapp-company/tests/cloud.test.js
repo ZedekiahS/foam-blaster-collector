@@ -158,7 +158,7 @@ test('型号评论可举报、进入管理队列并被原子移除', async () =>
     const targetId = 'a'.repeat(64);
     h.seed('reviews', [{ _id: targetId, status: 'published', text: '待审核评价' }]);
     await h.review({ action: 'report', targetId, reason: '内容不当' });
-    await assert.rejects(h.call({ action: 'moderationList' }), /无权/);
+    assert.deepEqual(await h.call({ action: 'moderationList' }), { error: '无权访问内容管理。' });
     h.openid = 'moderator';
     const { reports } = await h.call({ action: 'moderationList' });
     assert.equal(reports[0].targetType, 'review');
@@ -175,4 +175,63 @@ test('型号评论可举报、进入管理队列并被原子移除', async () =>
     if (previous === undefined) delete process.env.COMMUNITY_ADMIN_OPENIDS;
     else process.env.COMMUNITY_ADMIN_OPENIDS = previous;
   }
+});
+
+function withAdmin(openid, fn) {
+  const previous = process.env.COMMUNITY_ADMIN_OPENIDS;
+  process.env.COMMUNITY_ADMIN_OPENIDS = openid;
+  return Promise.resolve().then(fn).finally(() => {
+    if (previous === undefined) delete process.env.COMMUNITY_ADMIN_OPENIDS;
+    else process.env.COMMUNITY_ADMIN_OPENIDS = previous;
+  });
+}
+
+test('被管理员移除的型号评价不能由作者重新发布', async () => {
+  const h = cloudHarness();
+  const reviewId = require('node:crypto').createHash('sha256').update('review:' + h.openid + ':nerf-x:base').digest('hex');
+  h.seed('reviews', [{ _id: reviewId, modelId: 'nerf-x', versionId: 'base', score: 1, text: '违规内容', status: 'removed' }]);
+  const result = await h.review({ action: 'save', modelId: 'nerf-x', score: 1, text: '违规内容' });
+  assert.match(result.error, /已被管理员移除/);
+  assert.equal(h.rows('reviews')[0].status, 'removed');
+  assert.equal(h.rows('ownerships').length, 0);
+});
+
+test('已处理的举报不会被同一用户重新打开，不存在的内容不能举报', async () => {
+  const h = cloudHarness();
+  await withAdmin('moderator', async () => {
+    h.seed('community_posts', [{ _id: 'post', status: 'published', openid: 'author' }]);
+    const reportPost = { action: 'report', targetId: 'post', targetType: 'post', reason: '内容不当' };
+    await h.call(reportPost);
+    h.openid = 'moderator';
+    const forumReport = h.rows('community_reports')[0];
+    await h.call({ action: 'moderate', reportId: forumReport._id, decision: 'dismiss' });
+    h.openid = 'test-user';
+    assert.deepEqual(await h.call(reportPost), { ok: true });
+    assert.equal(h.rows('community_reports').length, 1);
+    assert.equal(h.rows('community_reports')[0].status, 'dismissed');
+    assert.match((await h.call({ action: 'report', targetId: 'missing', targetType: 'reply', reason: '内容不当' })).error, /不存在/);
+    assert.equal(h.rows('community_reports').length, 1);
+
+    const targetId = 'b'.repeat(64);
+    h.seed('reviews', [{ _id: targetId, status: 'published', text: '原评价' }]);
+    const reportReview = { action: 'report', targetId, reason: '内容不当' };
+    await h.review(reportReview);
+    h.openid = 'moderator';
+    const reviewReport = h.rows('review_reports')[0];
+    await h.call({ action: 'moderate', reportId: reviewReport._id, decision: 'dismiss', targetType: 'review' });
+    h.openid = 'test-user';
+    await h.review(reportReview);
+    assert.equal(h.rows('review_reports')[0].status, 'dismissed');
+    h.rows('reviews')[0].text = '改写后的评价';
+    await h.review(reportReview);
+    assert.equal(h.rows('review_reports')[0].status, 'pending');
+    assert.equal(h.rows('review_reports')[0].reportedText, '改写后的评价');
+  });
+});
+
+test('意外故障仍以异常抛出，不被当作可展示的提示', async () => {
+  const h = cloudHarness();
+  h.seed('community_posts', [{ _id: 'post', status: 'published', replyCount: 0 }]);
+  h.failWrite = 'community_posts';
+  await assert.rejects(h.call({ action: 'reply', postId: 'post', requestId: 'r1', text: '回复' }), /database unavailable/);
 });

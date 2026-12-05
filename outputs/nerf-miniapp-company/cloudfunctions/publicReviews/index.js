@@ -9,7 +9,8 @@ const reviews = db.collection('reviews');
 const ownerships = db.collection('ownerships');
 const reports = db.collection('review_reports');
 
-function fail(message) { throw new Error(message); }
+// Expected refusals carry a userFacing flag; main() returns their text so the client can show it.
+function fail(message) { const error = new Error(message); error.userFacing = true; throw error; }
 function validModelId(value) { return typeof value === 'string' && /^[a-z0-9-]{1,120}$/i.test(value); }
 function validScore(value) { return Number.isInteger(value) && value >= 1 && value <= 10; }
 function recordId(kind, openid, modelId) { return crypto.createHash('sha256').update(kind + ':' + openid + ':' + modelId + ':base').digest('hex'); }
@@ -60,6 +61,9 @@ async function report(targetId, reason, openid) {
   const id = crypto.createHash('sha256').update('review-report:' + openid + ':' + targetId).digest('hex');
   const { data: target } = await reviews.doc(targetId).get();
   if (!target || target.status !== 'published') fail('评价不存在或已移除。');
+  // A report already filed against this wording stays as handled; only rewritten text opens a new one.
+  const { data: existing } = await reports.doc(id).get();
+  if (existing && existing.reportedText === target.text) return { ok: true };
   await reports.doc(id).set({ data: { targetId, reportedText: target.text, reason: text, status: 'pending', createdAt: db.serverDate() } });
   return { ok: true };
 }
@@ -69,7 +73,7 @@ async function checkText(content, openid) {
   if (!response || !response.result || response.result.suggest !== 'pass') fail('体验内容未通过安全检查，请修改后重试。');
 }
 
-exports.main = async function (event) {
+async function dispatch(event) {
   const context = cloud.getWXContext();
   if (!context.OPENID) fail('无法识别当前用户。');
   if (event.action === 'feed') return feed(context.OPENID);
@@ -87,6 +91,7 @@ exports.main = async function (event) {
   const ownershipId = recordId('ownership', context.OPENID, modelId);
   await db.runTransaction(async transaction => {
     const prior = await transaction.collection('reviews').doc(reviewId).get();
+    if (prior && prior.data && prior.data.status === 'removed') fail('你对这款型号的评价已被管理员移除，不能重新发布。');
     const owned = await transaction.collection('ownerships').doc(ownershipId).get();
     await transaction.collection('reviews').doc(reviewId).set({ data: {
       modelId, versionId: 'base', score, text, displayName: '匿名玩家', status: 'published',
@@ -96,4 +101,13 @@ exports.main = async function (event) {
     if (!owned || !owned.data) await transaction.collection('ownerships').doc(ownershipId).set({ data: { modelId, versionId: 'base', source: 'rating', createdAt: db.serverDate() } });
   });
   return list(modelId, reviewId);
+}
+
+exports.main = async function (event) {
+  try {
+    return await dispatch(event);
+  } catch (error) {
+    if (error && error.userFacing) return { error: error.message };
+    throw error;
+  }
 };

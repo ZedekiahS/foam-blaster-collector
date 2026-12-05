@@ -317,6 +317,25 @@ test('云服务失败时不向用户展示微信内部错误', async () => {
   }
 });
 
+test('云函数拒绝原因原样展示给用户，便于修改后重试', async () => {
+  const originalWx = global.wx;
+  const refusal = '内容未通过安全检查，请修改后重试。';
+  global.wx = { cloud: { callFunction() { return Promise.resolve({ result: { error: refusal } }); } } };
+  delete require.cache[require.resolve('../miniprogram/core/community')];
+  delete require.cache[require.resolve('../miniprogram/core/public-reviews')];
+  try {
+    const community = require('../miniprogram/core/community').createCommunity();
+    const reviews = require('../miniprogram/core/public-reviews').createPublicReviews();
+    await assert.rejects(community.publish({ title: '主题', text: '正文' }), { message: refusal });
+    await assert.rejects(community.reply({ postId: 'post', text: '回复', requestId: 'r1' }), { message: refusal });
+    await assert.rejects(community.moderate({ reportId: 'report', decision: 'remove' }), { message: refusal });
+    await assert.rejects(reviews.save({ modelId: model.id, score: 8, text: '体验' }), { message: refusal });
+    await assert.rejects(reviews.report({ id: 'a'.repeat(64) }), { message: refusal });
+  } finally {
+    global.wx = originalWx;
+  }
+});
+
 test('论坛支持昵称头像、我的主题、本人删除和管理员处理举报', async () => {
   const h = harness();
   const profile = page('community-profile');

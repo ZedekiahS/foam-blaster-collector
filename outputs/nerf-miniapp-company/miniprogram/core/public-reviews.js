@@ -22,8 +22,21 @@ function normalizeFeed(result) {
   return { available: value.available !== false, posts: Array.isArray(value.posts) ? value.posts : [] };
 }
 
+// The cloud functions return { error } for refusals the user can act on; show that text.
+// Anything else is an infrastructure failure whose raw WeChat message stays in the console.
+function checked(response) {
+  const value = response && response.result ? response.result : response || {};
+  if (typeof value.error === 'string' && value.error) {
+    const error = new Error(value.error);
+    error.userFacing = true;
+    throw error;
+  }
+  return response;
+}
+
 function cloudFailure(message) {
   return error => {
+    if (error && error.userFacing) throw error;
     if (typeof console !== 'undefined' && console.error) console.error('[public reviews cloud]', error);
     throw new Error(message);
   };
@@ -62,16 +75,16 @@ function previewAdapter() {
 function cloudAdapter() {
   return {
     list(modelId) {
-      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'list', modelId } }).then(normalize).catch(cloudFailure('玩家评分暂时无法加载，请稍后重试。'));
+      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'list', modelId } }).then(checked).then(normalize).catch(cloudFailure('玩家评分暂时无法加载，请稍后重试。'));
     },
     feed() {
-      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'feed' } }).then(normalizeFeed).catch(cloudFailure('玩家评分暂时无法加载，请稍后重试。'));
+      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'feed' } }).then(checked).then(normalizeFeed).catch(cloudFailure('玩家评分暂时无法加载，请稍后重试。'));
     },
     save(input) {
-      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'save', modelId: input.modelId, score: input.score, text: input.text } }).then(normalize).catch(cloudFailure('评分发布失败，请稍后重试。'));
+      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'save', modelId: input.modelId, score: input.score, text: input.text } }).then(checked).then(normalize).catch(cloudFailure('评分发布失败，请稍后重试。'));
     },
     report(input) {
-      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'report', targetId: input.id, reason: input.reason || '内容不当' } }).then(response => response.result || response).catch(cloudFailure('举报提交失败，请稍后重试。'));
+      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'report', targetId: input.id, reason: input.reason || '内容不当' } }).then(checked).then(response => response.result || response).catch(cloudFailure('举报提交失败，请稍后重试。'));
     }
   };
 }

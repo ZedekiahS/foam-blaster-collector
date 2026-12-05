@@ -21,8 +21,21 @@ function normalizeProfile(result) {
   return { nickname: value.nickname || '玩家', avatarUrl: value.avatarUrl || '', isAdmin: value.isAdmin === true };
 }
 
+// The cloud functions return { error } for refusals the user can act on; show that text.
+// Anything else is an infrastructure failure whose raw WeChat message stays in the console.
+function checked(response) {
+  const value = response && response.result ? response.result : response || {};
+  if (typeof value.error === 'string' && value.error) {
+    const error = new Error(value.error);
+    error.userFacing = true;
+    throw error;
+  }
+  return response;
+}
+
 function cloudFailure(message) {
   return error => {
+    if (error && error.userFacing) throw error;
     if (typeof console !== 'undefined' && console.error) console.error('[community cloud]', error);
     throw new Error(message);
   };
@@ -116,22 +129,22 @@ function previewAdapter() {
 
 function cloudAdapter() {
   return {
-    list({ scope = 'all', cursor = null } = {}) { return wx.cloud.callFunction({ name: 'community', data: { action: 'list', scope, cursor } }).then(normalizeList).catch(cloudFailure('论坛服务暂时不可用，请稍后重试。')); },
-    profile() { return wx.cloud.callFunction({ name: 'community', data: { action: 'profile' } }).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。')); },
+    list({ scope = 'all', cursor = null } = {}) { return wx.cloud.callFunction({ name: 'community', data: { action: 'list', scope, cursor } }).then(checked).then(normalizeList).catch(cloudFailure('论坛服务暂时不可用，请稍后重试。')); },
+    profile() { return wx.cloud.callFunction({ name: 'community', data: { action: 'profile' } }).then(checked).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。')); },
     saveProfile(input) {
       const avatar = input.avatarUrl || '';
       const upload = avatar && !/^cloud:\/\//.test(avatar) && wx.cloud.uploadFile
         ? wx.cloud.uploadFile({ cloudPath: 'community-avatars/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg', filePath: avatar }).then(result => result.fileID)
         : Promise.resolve(avatar);
-      return upload.then(avatarUrl => wx.cloud.callFunction({ name: 'community', data: { action: 'saveProfile', nickname: input.nickname, avatarUrl } })).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。'));
+      return upload.then(avatarUrl => wx.cloud.callFunction({ name: 'community', data: { action: 'saveProfile', nickname: input.nickname, avatarUrl } })).then(checked).then(response => normalizeProfile(response)).catch(cloudFailure('论坛资料暂时不可用，请稍后重试。'));
     },
-    thread(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'thread', id: input.id, cursor: input.cursor || null } }).then(normalizeThread).catch(cloudFailure('主题暂时无法加载，请稍后重试。')); },
-    publish(input) { return wx.cloud.callFunction({ name: 'community', data: Object.assign({ action: 'publish' }, input) }).then(normalizeList).catch(cloudFailure('发布失败，请稍后重试。')); },
-    reply(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'reply', postId: input.postId, text: input.text, requestId: input.requestId } }).then(normalizeThread).catch(cloudFailure('回复失败，请稍后重试。')); },
-    remove(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'delete', targetId: input.id, targetType: input.targetType || 'post' } }).then(response => valueOf(response)).catch(cloudFailure('删除失败，请稍后重试。')); },
-    report(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'report', targetId: input.id, targetType: input.targetType || 'post', reason: input.reason || '内容不当' } }).then(response => valueOf(response)).catch(cloudFailure('举报提交失败，请稍后重试。')); },
-    moderationList() { return wx.cloud.callFunction({ name: 'community', data: { action: 'moderationList' } }).then(response => valueOf(response)).catch(cloudFailure('内容管理暂时不可用，请稍后重试。')); },
-    moderate(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'moderate', reportId: input.reportId, decision: input.decision, targetType: input.targetType || 'post' } }).then(response => valueOf(response)).catch(cloudFailure('处理失败，请稍后重试。')); }
+    thread(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'thread', id: input.id, cursor: input.cursor || null } }).then(checked).then(normalizeThread).catch(cloudFailure('主题暂时无法加载，请稍后重试。')); },
+    publish(input) { return wx.cloud.callFunction({ name: 'community', data: Object.assign({ action: 'publish' }, input) }).then(checked).then(normalizeList).catch(cloudFailure('发布失败，请稍后重试。')); },
+    reply(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'reply', postId: input.postId, text: input.text, requestId: input.requestId } }).then(checked).then(normalizeThread).catch(cloudFailure('回复失败，请稍后重试。')); },
+    remove(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'delete', targetId: input.id, targetType: input.targetType || 'post' } }).then(checked).then(response => valueOf(response)).catch(cloudFailure('删除失败，请稍后重试。')); },
+    report(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'report', targetId: input.id, targetType: input.targetType || 'post', reason: input.reason || '内容不当' } }).then(checked).then(response => valueOf(response)).catch(cloudFailure('举报提交失败，请稍后重试。')); },
+    moderationList() { return wx.cloud.callFunction({ name: 'community', data: { action: 'moderationList' } }).then(checked).then(response => valueOf(response)).catch(cloudFailure('内容管理暂时不可用，请稍后重试。')); },
+    moderate(input) { return wx.cloud.callFunction({ name: 'community', data: { action: 'moderate', reportId: input.reportId, decision: input.decision, targetType: input.targetType || 'post' } }).then(checked).then(response => valueOf(response)).catch(cloudFailure('处理失败，请稍后重试。')); }
   };
 }
 

@@ -12,7 +12,8 @@ const reports = db.collection('community_reports');
 const reviewReports = db.collection('review_reports');
 const users = db.collection('community_users');
 
-function fail(message) { throw new Error(message); }
+// Expected refusals carry a userFacing flag; main() returns their text so the client can show it.
+function fail(message) { const error = new Error(message); error.userFacing = true; throw error; }
 function validModelId(value) { return value === '' || (typeof value === 'string' && /^[a-z0-9-]{1,120}$/i.test(value)); }
 function validTargetId(value) { return typeof value === 'string' && /^[a-z0-9_-]{1,128}$/i.test(value); }
 function recordId(kind, openid, value) { return crypto.createHash('sha256').update(kind + ':' + openid + ':' + value).digest('hex'); }
@@ -153,7 +154,13 @@ async function report(event, openid) {
   const reason = String(event.reason || '').trim();
   if (!validTargetId(targetId)) fail('举报对象无效。');
   if (!reason || reason.length > 80) fail('请选择举报原因。');
-  await reports.doc(recordId('report-' + targetType, openid, targetId)).set({ data: { targetId, targetType, reason, openid, status: 'pending', createdAt: db.serverDate() } });
+  const { data: target } = await (targetType === 'reply' ? replies : posts).doc(targetId).get();
+  if (!target || target.status !== 'published') fail('内容不存在或已被移除。');
+  // Forum content cannot be edited, so one report per user and target stays closed once handled.
+  const ref = reports.doc(recordId('report-' + targetType, openid, targetId));
+  const { data: existing } = await ref.get();
+  if (existing) return { ok: true };
+  await ref.set({ data: { targetId, targetType, reason, openid, status: 'pending', createdAt: db.serverDate() } });
   return { ok: true };
 }
 
@@ -196,7 +203,7 @@ async function moderate(event, openid) {
   return moderationList(openid);
 }
 
-exports.main = async function (event) {
+async function dispatch(event) {
   const context = cloud.getWXContext();
   if (!context.OPENID) fail('无法识别当前用户。');
   if (event.action === 'profile') return profile(context.OPENID);
@@ -210,4 +217,13 @@ exports.main = async function (event) {
   if (event.action === 'moderationList') return moderationList(context.OPENID);
   if (event.action === 'moderate') return moderate(event, context.OPENID);
   fail('不支持的操作。');
+}
+
+exports.main = async function (event) {
+  try {
+    return await dispatch(event);
+  } catch (error) {
+    if (error && error.userFacing) return { error: error.message };
+    throw error;
+  }
 };

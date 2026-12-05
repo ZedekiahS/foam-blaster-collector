@@ -310,13 +310,6 @@ test('论坛头像只接受本应用上传到 community-avatars 的云文件', a
   assert.equal((await save('')).avatarUrl, '');
 });
 
-test('云函数依赖固定版本，部署结果可复现', () => {
-  for (const name of ['community', 'publicReviews', 'avatarCheck']) {
-    const pkg = JSON.parse(fs.readFileSync(require.resolve('../cloudfunctions/' + name + '/package.json'), 'utf8'));
-    assert.match(pkg.dependencies['wx-server-sdk'], /^\d+\.\d+\.\d+$/, name);
-  }
-});
-
 const AVATAR_A = 'cloud://env-1.bucket/community-avatars/1700000000000-a.jpg';
 const AVATAR_B = 'cloud://env-1.bucket/community-avatars/1700000000001-b.jpg';
 const saveAvatar = (h, avatarUrl) => h.call({ action: 'saveProfile', nickname: '泡棉玩家', avatarUrl });

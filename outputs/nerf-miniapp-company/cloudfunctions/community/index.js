@@ -16,6 +16,8 @@ const users = db.collection('community_users');
 function fail(message) { const error = new Error(message); error.userFacing = true; throw error; }
 function validModelId(value) { return value === '' || (typeof value === 'string' && /^[a-z0-9-]{1,120}$/i.test(value)); }
 function validTargetId(value) { return typeof value === 'string' && /^[a-z0-9_-]{1,128}$/i.test(value); }
+// Only files this app uploaded to community-avatars/ (see core/community.js); never arbitrary web images.
+function validAvatar(value) { return value === '' || /^cloud:\/\/[^/\s]+\/community-avatars\/[a-z0-9._-]{1,80}$/i.test(value); }
 function recordId(kind, openid, value) { return crypto.createHash('sha256').update(kind + ':' + openid + ':' + value).digest('hex'); }
 function adminOpenids() { return new Set(String(process.env.COMMUNITY_ADMIN_OPENIDS || '').split(',').map(value => value.trim()).filter(Boolean)); }
 function isAdmin(openid) { return adminOpenids().has(openid); }
@@ -43,7 +45,7 @@ async function saveProfile(event, openid) {
   const nickname = String(event.nickname || '').trim();
   const avatarUrl = String(event.avatarUrl || '').trim();
   if (nickname.length < 2 || nickname.length > 16) fail('昵称需为 2 至 16 个字。');
-  if (avatarUrl && !/^(cloud:\/\/|https:\/\/)/i.test(avatarUrl)) fail('头像地址无效。');
+  if (!validAvatar(avatarUrl)) fail('头像地址无效，请重新选择头像。');
   await checkText(nickname, openid);
   await users.doc(recordId('profile', openid, 'self')).set({ data: { openid, nickname, avatarUrl, updatedAt: db.serverDate() } });
   return { nickname, avatarUrl, isAdmin: isAdmin(openid) };
@@ -143,7 +145,7 @@ async function remove(event, openid) {
     if (!target || target.openid !== openid) fail('只能删除自己发布的内容。');
     if (target.status !== 'published') return;
     await ref.update({ data: { status: 'deleted', deletedAt: db.serverDate() } });
-    if (targetType === 'reply') await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } });
+    if (targetType === 'reply') await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1) } });
   });
   return { ok: true };
 }
@@ -195,7 +197,7 @@ async function moderate(event, openid) {
       if (isReview && report.reportedText !== undefined && report.reportedText !== target.text) fail('评价已更新，请保留当前内容并处理旧举报。');
       if (target.status === 'published') {
         await targetRef.update({ data: { status: 'removed', removedAt: db.serverDate(), removedBy: openid } });
-        if (isReply) await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1), updatedAt: db.serverDate() } });
+        if (isReply) await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1) } });
       }
     }
     await reportRef.update({ data: { status: decision === 'remove' ? 'removed' : 'dismissed', handledAt: db.serverDate(), handledBy: openid } });

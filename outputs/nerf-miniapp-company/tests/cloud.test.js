@@ -30,6 +30,18 @@ function cloudHarness() {
       where(filter) { return { ...this, orders: [], filters: filter }; },
       orderBy(key, direction) { this.orders.push([key, direction]); return this; },
       limit(size) { this.size = size; return this; },
+      aggregate() {
+        let filter = {};
+        const pipeline = {
+          match(value) { filter = value; return pipeline; },
+          group() { return pipeline; },
+          async end() {
+            const rows = Object.values(table).filter(row => matches(row, filter));
+            return { list: rows.length ? [{ count: rows.length, average: rows.reduce((sum, row) => sum + row.score, 0) / rows.length }] : [] };
+          }
+        };
+        return pipeline;
+      },
       async get() {
         const rows = Object.values(table).filter(row => matches(row, this.filters));
         rows.sort((a,b) => {
@@ -60,7 +72,7 @@ function cloudHarness() {
   }
   const db = {
     collection: name => collection(records, name),
-    command: { inc: inc => ({ inc }), lt: lt => ({ lt }), and: and => ({ and }), or: or => ({ or }) }, serverDate: () => new Date(),
+    command: { inc: inc => ({ inc }), lt: lt => ({ lt }), and: and => ({ and }), or: or => ({ or }), aggregate: { sum: () => null, avg: () => null } }, serverDate: () => new Date(),
     async runTransaction(fn) {
       const snapshot = structuredClone(records);
       await fn({ collection: name => collection(snapshot, name) });
@@ -234,4 +246,59 @@ test('意外故障仍以异常抛出，不被当作可展示的提示', async ()
   h.seed('community_posts', [{ _id: 'post', status: 'published', replyCount: 0 }]);
   h.failWrite = 'community_posts';
   await assert.rejects(h.call({ action: 'reply', postId: 'post', requestId: 'r1', text: '回复' }), /database unavailable/);
+});
+
+test('删除或移除回复只减少计数，不把主题顶到最前', async () => {
+  const h = cloudHarness();
+  h.seed('community_posts', [{ _id: 'post', status: 'published', replyCount: 0, updatedAt: new Date(1700000000000) }]);
+  const first = await h.call({ action: 'reply', postId: 'post', requestId: 'r1', text: '第一条' });
+  await h.call({ action: 'reply', postId: 'post', requestId: 'r2', text: '第二条' });
+  assert.ok(+h.rows('community_posts')[0].updatedAt > 1700000000000, '新回复会更新主题时间');
+  // Pin the last-activity time far in the past so any later write would be visible.
+  const replied = 1600000000000;
+  h.rows('community_posts')[0].updatedAt = new Date(replied);
+  await h.call({ action: 'delete', targetType: 'reply', targetId: first.replies[0].id });
+  assert.equal(+h.rows('community_posts')[0].updatedAt, replied);
+  await withAdmin('moderator', async () => {
+    h.openid = 'reporter';
+    const second = h.rows('community_replies').find(row => row.text === '第二条');
+    await h.call({ action: 'report', targetId: second._id, targetType: 'reply', reason: '内容不当' });
+    h.openid = 'moderator';
+    await h.call({ action: 'moderate', reportId: h.rows('community_reports')[0]._id, decision: 'remove' });
+  });
+  assert.equal(h.rows('community_posts')[0].replyCount, 0);
+  assert.equal(+h.rows('community_posts')[0].updatedAt, replied);
+});
+
+test('我的评分不受最新 50 条评价的限制，被移除后不再算作我的评分', async () => {
+  const h = cloudHarness();
+  const reviewId = require('node:crypto').createHash('sha256').update('review:' + h.openid + ':nerf-x:base').digest('hex');
+  const base = { modelId: 'nerf-x', versionId: 'base', status: 'published' };
+  h.seed('reviews', [{ ...base, _id: reviewId, score: 9, text: '我的老评价', updatedAt: new Date(1600000000000) }]);
+  h.seed('reviews', Array.from({ length: 50 }, (_, i) => ({ ...base, _id: 'other-' + i, score: 5, text: '别人 ' + i, updatedAt: new Date(1700000000000 + i) })));
+  const result = await h.review({ action: 'list', modelId: 'nerf-x' });
+  assert.equal(result.count, 51);
+  assert.equal(result.comments.length, 50);
+  assert.deepEqual({ score: result.mine.score, text: result.mine.text }, { score: 9, text: '我的老评价' });
+  h.rows('reviews').find(row => row._id === reviewId).status = 'removed';
+  assert.equal((await h.review({ action: 'list', modelId: 'nerf-x' })).mine, null);
+});
+
+test('论坛头像只接受本应用上传到 community-avatars 的云文件', async () => {
+  const h = cloudHarness();
+  const save = avatarUrl => h.call({ action: 'saveProfile', nickname: '泡棉玩家', avatarUrl });
+  for (const bad of ['https://example.com/a.jpg', 'cloud://env-1.bucket/other/a.jpg', 'cloud://env-1.bucket/community-avatars/../x.jpg', 'http://tmp/a.jpg']) {
+    assert.match((await save(bad)).error, /头像地址无效/, bad);
+  }
+  assert.equal(h.rows('community_users').length, 0);
+  const good = 'cloud://env-1.bucket/community-avatars/1700000000000-abc123.jpg';
+  assert.equal((await save(good)).avatarUrl, good);
+  assert.equal((await save('')).avatarUrl, '');
+});
+
+test('云函数依赖固定版本，部署结果可复现', () => {
+  for (const name of ['community', 'publicReviews']) {
+    const pkg = JSON.parse(fs.readFileSync(require.resolve('../cloudfunctions/' + name + '/package.json'), 'utf8'));
+    assert.match(pkg.dependencies['wx-server-sdk'], /^\d+\.\d+\.\d+$/, name);
+  }
 });

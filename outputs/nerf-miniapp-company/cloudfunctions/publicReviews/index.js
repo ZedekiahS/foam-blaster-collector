@@ -24,10 +24,12 @@ async function list(modelId, currentReviewId) {
   const match = { modelId, versionId: 'base', status: 'published' };
   const response = await reviews.where(match).orderBy('updatedAt', 'desc').limit(50).get();
   const rows = response.data || [];
+  // Read the user's own review directly; it may be older than the newest 50.
+  const { data: own } = await reviews.doc(currentReviewId).get();
   const aggregate = db.command.aggregate;
   const statsResponse = await reviews.aggregate().match(match).group({ _id: null, count: aggregate.sum(1), average: aggregate.avg('$score') }).end();
   const stats = statsResponse.list && statsResponse.list[0] ? statsResponse.list[0] : { count: 0, average: null };
-  const mine = rows.find(row => row._id === currentReviewId);
+  const mine = own && own.status === 'published' ? own : null;
   return {
     available: true,
     count: stats.count || 0,

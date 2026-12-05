@@ -20,3 +20,4 @@
 @media (max-width:374px){.detail-tabs .tab-button{font-size:14px;min-height:44px}.quiet-count,.small-label,.fine-print,.disclosure-hint,.quick-label,.history-date,.gallery-count,.edition-meta,.edition-note{font-size:12px}.play-summary,.supporting-copy,.spec-row{font-size:14px}.detail-page .wanted-button,.detail-page .collection-button{font-size:14px;min-height:46px}}
 
 .image-loading-placeholder{position:absolute;top:12rpx;right:24rpx;bottom:18rpx;left:24rpx;height:auto;pointer-events:none}
+.cover-preview{position:absolute;top:12rpx;left:24rpx;right:24rpx;width:auto;height:360rpx;background:#fff}

@@ -32,7 +32,7 @@ function knownValue(value) {
 
 
 Page({
-  data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],itemId:null,score:8,hasPrivateScore:false,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,activeImage:null,activeImageIndex:0},
+  data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],itemId:null,score:8,hasPrivateScore:false,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,coverPreviewReady:false,activeImage:null,activeImageIndex:0},
   onLoad(options){
     this.unloaded=false;
     this.pendingPhotos=[];
@@ -61,13 +61,13 @@ Page({
     const openImage=openImages[model.id]||null;
     const gallery=(imageGalleries[model.id]||[]).map(src=>{
       const image=openImage&&openImage.src===src?openImage:{src,publicationRights:'reference-only',remote:!src.startsWith('/')};
-      return Object.assign({},image,{displaySrc:compactImageSource(src,640),thumbSrc:compactImageSource(src,240),reusable:image.publicationRights==='licensed'||image.publicationRights==='public-domain'});
+      return Object.assign({},image,{displaySrc:compactImageSource(src,640),thumbSrc:compactImageSource(src,320),reusable:image.publicationRights==='licensed'||image.publicationRights==='public-domain'});
     });
     this.originalGallery=gallery.slice();
     const cover=gallery[0]||null;
     const brand=getBrand(model.brandId);
     const requestedTab=options.tab==='info'?'info':options.tab==='review'?'score':options.tab==='collection'?'collection':'';
-    this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
+    this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,coverPreviewReady:false,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
     wx.setNavigationBarTitle({title:model.name});
     share.enable();
     this.refreshLocalState();
@@ -133,7 +133,9 @@ Page({
   },
   removePhoto(e){this.setData({photos:this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index))});},
   preview(e){wx.previewImage({current:e.currentTarget.dataset.path,urls:this.data.photos});},
-  selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true});},
+  selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true,coverPreviewReady:false});},
+  // The 320 rendition (already cached from the catalogue or thumbnail strip) stands in while the 640 one loads.
+  coverPreviewLoaded(e){if(this.data.activeImage&&e.currentTarget.dataset.src===this.data.activeImage.thumbSrc)this.setData({coverPreviewReady:true});},
   imageLoaded(e){if(this.data.activeImage&&(!e.currentTarget.dataset.src||e.currentTarget.dataset.src===this.data.activeImage.src))this.setData({imageLoading:false});},
   galleryError(e){
     const src=e.currentTarget.dataset.src||(this.data.gallery[Number(e.currentTarget.dataset.index)]||{}).src;
@@ -143,11 +145,11 @@ Page({
     const retained=gallery.findIndex(image=>image.src===activeSrc);
     const nextIndex=retained>=0?retained:Math.min(this.data.activeImageIndex,gallery.length-1);
     const activeImage=nextIndex>=0?gallery[nextIndex]:null;
-    this.setData({gallery,activeImageIndex:Math.max(0,nextIndex),activeImage,cover:activeImage,imageLoading:!!activeImage,galleryFailed:gallery.length===0});
+    this.setData({gallery,activeImageIndex:Math.max(0,nextIndex),activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:gallery.length===0});
   },
   retryGallery(){
     const gallery=(this.originalGallery||[]).slice(), activeImage=gallery[0]||null;
-    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,galleryFailed:false});
+    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:false});
   },
   previewGallery(){if(this.data.activeImage)wx.previewImage({current:this.data.activeImage.src,urls:this.data.gallery.map(image=>image.src)});},
   onShareAppMessage(){return share.detail(this.model||this.data.model);},

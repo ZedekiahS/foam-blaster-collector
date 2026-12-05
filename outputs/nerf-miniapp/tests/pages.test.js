@@ -667,3 +667,29 @@ test('切换想收保留正在编辑的评分', () => {
   view.savePrivateScore();
   assert.equal(h.app.store.snapshot().reviews[0].currentScore, 3);
 });
+
+test('详情页先用图鉴里已缓存的 320 封面占位，640 大图加载后替换', () => {
+  harness();
+  const covers = require('../miniprogram/data/image-covers');
+  const id = 'nerf-dir-perses-mxix-5000-64699';
+  const detail = page('detail', { id });
+  const gallery = detail.data.gallery;
+  assert.equal(gallery[0].thumbSrc, covers[id].src, '第一张缩略图与图鉴封面是同一地址，可直接用手机缓存');
+  assert.ok(gallery.filter(image => image.src.includes('static.wikia.nocookie.net')).every(image => image.thumbSrc.includes('scale-to-width-down/320')));
+  assert.deepEqual([detail.data.imageLoading, detail.data.coverPreviewReady], [true, false]);
+  detail.coverPreviewLoaded({ currentTarget: { dataset: { src: gallery[1].thumbSrc } } });
+  assert.equal(detail.data.coverPreviewReady, false, '其他图片的迟到事件不影响当前占位');
+  detail.coverPreviewLoaded({ currentTarget: { dataset: { src: gallery[0].thumbSrc } } });
+  assert.equal(detail.data.coverPreviewReady, true);
+  detail.imageLoaded({ currentTarget: { dataset: { src: gallery[0].src } } });
+  assert.equal(detail.data.imageLoading, false);
+  detail.selectImage({ currentTarget: { dataset: { index: 2 } } });
+  assert.deepEqual([detail.data.imageLoading, detail.data.coverPreviewReady], [true, false], '切换图片后重新等待占位');
+  detail.galleryError({ currentTarget: { dataset: { src: gallery[2].src } } });
+  assert.equal(detail.data.coverPreviewReady, false);
+  detail.retryGallery();
+  assert.equal(detail.data.coverPreviewReady, false);
+  const wxml = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.ok(wxml.includes('class="cover-preview" src="{{activeImage.thumbSrc}}"'), '占位图使用 320 缩略图');
+  assert.ok(wxml.includes('imageLoading && !coverPreviewReady'), '占位图到了就不再显示加载圈');
+});

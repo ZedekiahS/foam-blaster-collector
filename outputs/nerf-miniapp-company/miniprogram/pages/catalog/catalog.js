@@ -127,13 +127,15 @@ Page({
     this.refresh();
     if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 0, duration: 0 });
   },
-  search(e) {
+  search(e) { this.updateQuery(e.detail.value); },
+  clearSearch() { this.updateQuery(''); },
+  updateQuery(query) {
     const app = getApp();
     app.catalogQueryByBrand = app.catalogQueryByBrand || {};
-    app.catalogQueryByBrand[this.data.brand.id] = e.detail.value;
+    app.catalogQueryByBrand[this.data.brand.id] = query;
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
-    this.setData({ query: e.detail.value, activeSeries: '', activeSeriesLabel: '' });
+    this.setData({ query, activeSeries: '', activeSeriesLabel: '' });
     this.refresh();
   },
   quick(e) {
@@ -172,7 +174,7 @@ Page({
     this.seriesLimit = SERIES_PAGE_SIZE;
     this.setData({ activeSeries: key, activeSeriesLabel: group ? group.label : '' });
     this.refresh();
-    if (wx.pageScrollTo) wx.pageScrollTo({ scrollTop: 650, duration: 0 });
+    if (wx.pageScrollTo) wx.pageScrollTo({ selector: '#catalog-heading', duration: 0 });
   },
   allSeries() { this.limit = PAGE_SIZE; this.seriesLimit = SERIES_PAGE_SIZE; this.setData({ activeSeries: '', activeSeriesLabel: '' }); this.refresh(); },
   more() { if (this.data.focused) this.limit += PAGE_SIZE; else this.seriesLimit += SERIES_PAGE_SIZE; this.refresh(); },

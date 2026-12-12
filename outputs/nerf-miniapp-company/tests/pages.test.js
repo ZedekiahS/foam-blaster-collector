@@ -179,6 +179,42 @@ test('品牌首页进入独立图鉴，NERF 可按主系列与子系列浏览', 
   p.sort(dataset({sort:'series'}));assert.equal(p.data.sortKey,'series');assert.ok(p.data.groups.length>1);
 });
 
+test('图鉴单条结果占整行，清除搜索词保留当前品牌和筛选', () => {
+  const h = harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.onShow();
+  view.quick(dataset({ key: 'collection', value: 'missing' }));
+  const count = view.data.resultCount;
+  view.search({ detail: { value: 'Shockwave' } });
+  assert.equal(view.data.resultCount, 1);
+  assert.equal(view.data.groups[0].subgroups[0].items.length, 1);
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(markup, /subgroup\.items\.length === 1 \? 'single-card-grid'/);
+  view.clearSearch();
+  assert.equal(view.data.query, '');
+  assert.equal(h.app.catalogQueryByBrand.nerf, '');
+  assert.equal(view.data.filters.collection, 'missing');
+  assert.equal(view.data.resultCount, count);
+});
+
+test('首页按品牌汇总可见型号，展开收藏明细保留实物和版本计数', () => {
+  const h = harness();
+  saveItem(h, { quantity: 3 });
+  const home = page('brands');
+  home.onShow();
+  const collection = page('collection');
+  collection.onShow();
+  assert.equal(home.data.modelCount, collection.data.modelTotal);
+  assert.equal(collection.data.showBrands, false);
+  collection.toggleBrands();
+  assert.equal(collection.data.showBrands, true);
+  assert.equal(collection.data.brandProgress.find(row => row.id === 'nerf').modelCount, 1);
+  collection.toggleBrands();
+  assert.equal(collection.data.showBrands, false);
+  assert.equal(collection.data.stats.itemCount, 3);
+  assert.equal(collection.data.stats.variantCount, 1);
+});
+
 test('图鉴默认首屏限制产品卡片数量并支持继续加载', () => {
   harness();
   const view = page('catalog', { brand: 'nerf' });
@@ -315,6 +351,41 @@ test('发帖进行中重复点击只发起一次请求', async () => {
   forum.input(event('text', '我的收藏'));
   await Promise.all([forum.publish(), forum.publish()]);
   assert.equal(requests, 1);
+});
+
+test('帖子列表独立展示不可用和加载失败，重试读取时保留发帖草稿', async () => {
+  const h = harness();
+  const forum = page('forum');
+  h.app.community.list = async () => ({ available: false, posts: [] });
+  await forum.load();
+  assert.equal(forum.data.available, false);
+  h.app.community.list = async () => { throw new Error('列表读取失败'); };
+  await forum.retryLoad();
+  assert.equal(forum.data.loadError, '列表读取失败');
+  h.app.community.list = async () => ({ available: true, posts: [] });
+  await forum.retryLoad();
+  assert.equal(forum.data.available, true);
+  assert.equal(forum.data.loadError, '');
+  forum.toggleComposer();
+  forum.input(event('text', '保留的草稿'));
+  await forum.publish();
+  await forum.load();
+  assert.ok(forum.data.error);
+  assert.equal(forum.data.loadError, '');
+  assert.equal(forum.data.text, '保留的草稿');
+});
+
+test('资料加载失败后重试读取用户资料，审核说明和真实昵称重新显示', async () => {
+  const h = harness();
+  const profile = page('community-profile');
+  h.app.community.profile = async () => { throw new Error('连接失败'); };
+  await profile.load();
+  assert.equal(profile.data.loadError, '连接失败');
+  h.app.community.profile = async () => ({ nickname: '玩家名字', avatarUrl: '', pendingAvatarUrl: 'cloud://pending', avatarStatus: 'pending' });
+  await profile.load();
+  assert.equal(profile.data.loadError, '');
+  assert.equal(profile.data.nickname, '玩家名字');
+  assert.match(profile.data.avatarNote, /审核中/);
 });
 
 test('论坛主题与型号评分分离，并支持独立主题、求购和回复', async () => {

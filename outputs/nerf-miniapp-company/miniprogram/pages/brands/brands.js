@@ -7,7 +7,7 @@ Page({
   onLoad(){share.enable();},
   onShareAppMessage(){return share.home();},
   onShareTimeline(){const card=share.home();return {title:card.title,imageUrl:card.imageUrl};},
-  data: { brands: [], stats: {}, storageError: '' },
+  data: { brands: [], modelCount: 0, storageError: '' },
   onShow() {
     const app = getApp();
     const snapshot = ui.state();
@@ -24,7 +24,8 @@ Page({
         wantedCount: Array.from(wanted).filter(id => variantIds.has(id)).length
       });
     });
-    this.setData({ brands: cards, stats: app.store ? app.store.stats() : {}, storageError: app.storageError || '' });
+    const modelCount = cards.reduce((total, brand) => total + brand.modelCount, 0);
+    this.setData({ brands: cards, modelCount, storageError: app.storageError || '' });
   },
   open(e) {
     const brand = e.currentTarget.dataset.brand;

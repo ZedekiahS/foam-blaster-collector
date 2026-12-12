@@ -1,16 +1,12 @@
 <view class="page">
-  <view class="wanted-heading">
-    <view class="title">想收清单</view>
-    <view class="muted small">记下喜欢的版本，下次找它更方便。</view>
-  </view>
   <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
   <view wx:if="{{error}}" class="error">{{error}}</view>
   <block wx:if="{{ready}}">
-    <view class="row between section"><view class="heading">我的目标版本</view><text class="small muted">{{entries.length}} 个</text></view>
+    <view class="row between"><view class="heading">目标版本</view><text class="small muted">{{entries.length}} 个</text></view>
     <view wx:if="{{!entries.length}}" class="card empty">
-      <view class="heading">把心动款记在这里</view>
-      <view>在图鉴详情里选择具体版本，点“想收”加入清单。</view>
-      <button class="primary section" bindtap="catalog">去找喜欢的款</button>
+      <view class="heading">清单还是空的</view>
+      <view>在图鉴详情里选择版本，点「加入想收」。</view>
+      <button class="primary section" bindtap="catalog">浏览图鉴</button>
     </view>
     <view wx:for="{{entries}}" wx:key="id" class="card wanted-card {{item.brandClass}}">
       <view class="row between">

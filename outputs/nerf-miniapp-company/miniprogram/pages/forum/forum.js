@@ -18,7 +18,7 @@ function postView(post) {
 
 Page({
   data: {
-    active: 'all', nextCursor: null, loading: true, error: '', allPosts: [], posts: [],
+    active: 'all', nextCursor: null, loading: true, loadError: '', error: '', allPosts: [], posts: [],
     composerOpen: false, category: 'discussion', title: '', text: '',
     query: '', matches: [], selectedModel: null, publishing: false, available: true
   },
@@ -29,17 +29,19 @@ Page({
     const cursor = append ? this.data.nextCursor : null;
     const request = {};
     this.listRequest = request;
-    this.setData({ loading: true, error: '' });
+    this.retryAppend = append;
+    this.setData({ loading: true, loadError: '' });
     return getApp().community.list({ scope, cursor }).then(result => {
       if (request !== this.listRequest) return;
       const incoming = (result.posts || []).map(postView);
       const allPosts = append ? this.data.allPosts.concat(incoming) : incoming;
       this.setData({ loading: false, available: result.available !== false, allPosts, posts: this.filtered(allPosts, scope), nextCursor: result.nextCursor || null });
     }).catch(error => {
-      if (request === this.listRequest) this.setData({ loading: false, error: error.message || '论坛内容加载失败，请稍后重试。' });
+      if (request === this.listRequest) this.setData({ loading: false, loadError: error.message || '论坛内容加载失败，请稍后重试。' });
     });
   },
   loadMore() { return this.load(true); },
+  retryLoad() { return this.load(this.retryAppend); },
   filtered(posts, active) {
     if (active === 'all') return posts;
     if (active === 'mine') return posts.filter(post => post.mine);
@@ -95,7 +97,7 @@ Page({
       this.listRequest = null;
       const allPosts = (result.posts || []).map(postView);
       this.setData({
-        loading: false, nextCursor: result.nextCursor || null,
+        loading: false, loadError: '', nextCursor: result.nextCursor || null,
         publishing: false, composerOpen: false, title: '', text: '', query: '', matches: [], selectedModel: null,
         allPosts, posts: this.filtered(allPosts, this.data.active)
       });

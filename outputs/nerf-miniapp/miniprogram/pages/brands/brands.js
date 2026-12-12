@@ -4,7 +4,7 @@ const ui = require('../../utils/ui');
 const share = require('../../utils/share');
 
 Page({
-  data: { brands: [], stats: {}, storageError: '' },
+  data: { brands: [], modelCount: 0, storageError: '' },
   onLoad() { share.enable(); },
   onShow() {
     const app = getApp();
@@ -22,7 +22,8 @@ Page({
         wantedCount: Array.from(wanted).filter(id => variantIds.has(id)).length
       });
     });
-    this.setData({ brands: cards, stats: app.store ? app.store.stats() : {}, storageError: app.storageError || '' });
+    const modelCount = cards.reduce((total, brand) => total + brand.modelCount, 0);
+    this.setData({ brands: cards, modelCount, storageError: app.storageError || '' });
   },
   open(e) {
     const brand = e.currentTarget.dataset.brand;

@@ -1,1 +1,20 @@
-<view class="page moderation-page"><view class="moderation-hero"><view class="title">内容管理</view></view><view wx:if="{{error}}" class="error">{{error}}</view><view wx:if="{{loading}}" class="card empty">正在加载待处理举报…</view><view wx:elif="{{!reports.length}}" class="card empty"><view class="heading">没有待处理举报</view><view>新的举报会显示在这里。</view></view><view wx:for="{{reports}}" wx:key="id" class="card report-card"><view class="report-meta"><text class="type-badge">{{item.typeLabel}}</text><text>{{item.dateLabel}}</text></view><view wx:if="{{item.targetTitle}}" class="report-title">{{item.targetTitle}}</view><view class="report-text">{{item.targetText}}</view><view class="report-reason">举报原因：{{item.reason}}</view><view class="report-actions"><button data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="dismiss" loading="{{handling === item.id}}" bindtap="decide">保留内容</button><button class="danger" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="remove" loading="{{handling === item.id}}" bindtap="decide">移除内容</button></view></view></view>
+<view class="page moderation-page">
+  <view wx:if="{{loading}}" class="card empty">正在加载举报…</view>
+  <view wx:elif="{{error}}" class="card state-message">
+    <text>{{error}}</text><button class="retry" bindtap="load">重新加载</button>
+  </view>
+  <view wx:elif="{{!reports.length}}" class="card empty">没有待处理举报</view>
+  <view wx:if="{{reports.length}}" class="report-list">
+    <view wx:for="{{reports}}" wx:key="id" class="card report-card">
+      <view class="report-meta"><text class="type-badge">{{item.typeLabel}}</text><text>{{item.dateLabel}}</text></view>
+      <view wx:if="{{item.targetTitle}}" class="report-title">{{item.targetTitle}}</view>
+      <view class="report-text">{{item.targetText}}</view>
+      <view class="report-reason"><text class="reason-label">举报原因</text>{{item.reason}}</view>
+      <view class="report-actions">
+        <button class="keep" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="dismiss" disabled="{{!!handling || loading}}" bindtap="decide">保留内容</button>
+        <button class="remove" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="remove" disabled="{{!!handling || loading}}" bindtap="decide">移除内容</button>
+      </view>
+      <view wx:if="{{handling === item.id}}" class="handling-note">正在处理…</view>
+    </view>
+  </view>
+</view>

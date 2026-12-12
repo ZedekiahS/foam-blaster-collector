@@ -178,6 +178,42 @@ test('品牌首页进入独立图鉴，NERF 可按主系列与子系列浏览', 
   p.sort(dataset({sort:'series'}));assert.equal(p.data.sortKey,'series');assert.ok(p.data.groups.length>1);
 });
 
+test('图鉴单条结果占整行，清除搜索词保留当前品牌和筛选', () => {
+  const h = harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.onShow();
+  view.quick(dataset({ key: 'collection', value: 'missing' }));
+  const count = view.data.resultCount;
+  view.search({ detail: { value: 'Shockwave' } });
+  assert.equal(view.data.resultCount, 1);
+  assert.equal(view.data.groups[0].subgroups[0].items.length, 1);
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(markup, /subgroup\.items\.length === 1 \? 'single-card-grid'/);
+  view.clearSearch();
+  assert.equal(view.data.query, '');
+  assert.equal(h.app.catalogQueryByBrand.nerf, '');
+  assert.equal(view.data.filters.collection, 'missing');
+  assert.equal(view.data.resultCount, count);
+});
+
+test('首页按品牌汇总可见型号，展开收藏明细保留实物和版本计数', () => {
+  const h = harness();
+  saveItem(h, { quantity: 3 });
+  const home = page('brands');
+  home.onShow();
+  const collection = page('collection');
+  collection.onShow();
+  assert.equal(home.data.modelCount, collection.data.modelTotal);
+  assert.equal(collection.data.showBrands, false);
+  collection.toggleBrands();
+  assert.equal(collection.data.showBrands, true);
+  assert.equal(collection.data.brandProgress.find(row => row.id === 'nerf').modelCount, 1);
+  collection.toggleBrands();
+  assert.equal(collection.data.showBrands, false);
+  assert.equal(collection.data.stats.itemCount, 3);
+  assert.equal(collection.data.stats.variantCount, 1);
+});
+
 test('图鉴默认首屏限制产品卡片数量并支持继续加载', () => {
   harness();
   const view = page('catalog', { brand: 'nerf' });

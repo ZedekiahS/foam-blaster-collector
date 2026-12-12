@@ -3,11 +3,7 @@
 }
 
 .more-heading {
-  margin-bottom: 28rpx;
-}
-
-.more-heading .title {
-  margin: 8rpx 0 12rpx;
+  margin-bottom: 18rpx;
 }
 
 button.tool-card {
@@ -87,8 +83,8 @@ button.tool-card {
 .scan-icon view::after {
   content: "";
   position: absolute;
-  width: 20rpx;
-  height: 20rpx;
+  width: 11rpx;
+  height: 11rpx;
   border-color: #078d92;
 }
 
@@ -155,7 +151,7 @@ button.tool-card {
 
 .tool-note {
   margin-top: 5rpx;
-  font-size: 23rpx;
+  font-size: 26rpx;
   line-height: 1.45;
   color: #536780;
 }
@@ -179,20 +175,15 @@ button.tool-card {
   padding: 5rpx 9rpx;
   border-radius: 8rpx;
   background: #e2f4f3;
-  color: #08787d;
-  font-size: 20rpx;
+  color: #00656a;
+  font-size: 24rpx;
   font-weight: 700;
 }
 
-.collection-summary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12rpx 18rpx;
-  margin-top: 30rpx;
-  padding: 20rpx 4rpx;
-  color: #536780;
-  font-size: 22rpx;
+@media (max-width: 374px) {
+  .tool-note, .beta { font-size: 12px; }
+  .tool-title { font-size: 14px; }
+  button.tool-card { gap: 14rpx; padding: 20rpx; }
 }
 
 .tool-icon-image {

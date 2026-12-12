@@ -12,11 +12,11 @@ function profileData(profile) {
 }
 
 Page({
-  data: { loading: true, error: '', nickname: '', avatarUrl: '', avatarNote: '', avatarChanged: false, saving: false },
+  data: { loading: true, loadError: '', error: '', nickname: '', avatarUrl: '', avatarNote: '', avatarChanged: false, saving: false },
   onShow() { this.load(); },
   load() {
-    this.setData({ loading: true, error: '' });
-    return getApp().community.profile().then(profile => this.setData(Object.assign({ loading: false }, profileData(profile)))).catch(error => this.setData({ loading: false, error: error.message || '论坛资料加载失败。' }));
+    this.setData({ loading: true, loadError: '', error: '' });
+    return getApp().community.profile().then(profile => this.setData(Object.assign({ loading: false }, profileData(profile)))).catch(error => this.setData({ loading: false, loadError: error.message || '论坛资料加载失败。' }));
   },
   input(e) { this.setData({ nickname: e.detail.value }); },
   chooseAvatar(e) { if (e.detail && e.detail.avatarUrl) this.setData({ avatarUrl: e.detail.avatarUrl, avatarNote: '', avatarChanged: true }); },

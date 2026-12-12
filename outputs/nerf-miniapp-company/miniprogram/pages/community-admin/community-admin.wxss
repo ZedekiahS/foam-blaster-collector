@@ -1,1 +1,17 @@
-.moderation-hero{padding:28rpx;border-radius:28rpx;background:#15385f;color:#fff}.moderation-hero .eyebrow{color:#ffd37b}.moderation-hero .small{margin-top:10rpx}.report-card{padding:22rpx 24rpx}.report-meta,.report-actions{display:flex;align-items:center;justify-content:space-between;gap:12rpx}.report-meta{color:#718198;font-size:22rpx}.type-badge{padding:5rpx 10rpx;border-radius:999rpx;background:#fff0dd;color:#8f5300;font-weight:800}.report-title{margin-top:16rpx;color:#17314f;font-size:28rpx;font-weight:850}.report-text{margin-top:10rpx;color:#41556d;line-height:1.6}.report-reason{margin-top:16rpx;padding:12rpx 14rpx;border-radius:12rpx;background:#f2f5fa;color:#5b6e84;font-size:23rpx}.report-actions{margin-top:18rpx}.report-actions button{flex:1}.report-actions .danger{background:#b6282f;color:#fff}
+.moderation-page .card{margin:0 0 16rpx;border:2rpx solid #dce5f0;border-radius:22rpx;background:#fff}
+.report-card{padding:24rpx}
+.report-meta,.state-message{display:flex;align-items:center;justify-content:space-between;gap:16rpx}
+.report-meta,.reason-label,.handling-note{color:#536780;font-size:24rpx}
+.type-badge{padding:3rpx 10rpx;border-radius:7rpx;background:#edf3fc;color:#174eaa;font-weight:700}
+.report-title,.report-text,.report-reason{overflow-wrap:anywhere}
+.report-title{margin-top:16rpx;color:#17314f;font-size:30rpx;font-weight:750}
+.report-text{margin-top:10rpx;color:#253e5a;font-size:28rpx;line-height:1.6;white-space:pre-wrap}
+.report-reason{margin-top:18rpx;padding:14rpx 0;border-top:2rpx solid #dce5f0;color:#17314f;font-size:26rpx}
+.reason-label{margin-right:12rpx}
+.report-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12rpx}
+.report-actions button{width:100%;min-width:0;min-height:44px;margin:0;padding:12rpx;border-radius:14rpx;font-size:26rpx;white-space:normal}
+.report-actions .keep{background:#edf3fc;color:#174eaa}
+.report-actions .remove{background:#fff2f0;color:#a12e26}
+.handling-note{margin-top:10rpx}
+.state-message{padding:18rpx 22rpx}
+.retry{flex:none;width:auto;min-height:44px;margin:0;padding:10rpx 14rpx;background:transparent;color:#1753c3}

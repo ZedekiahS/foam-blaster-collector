@@ -9,7 +9,7 @@ function percent(value, total) {
 
 Page({
   data: {
-    ready: false, storageError: '', error: '', items: [], collectionSets: [], brandProgress: [], stats: {},
+    ready: false, showBrands: false, storageError: '', error: '', items: [], collectionSets: [], brandProgress: [], stats: {},
     modelTotal: models.filter(model => model.projectileKind !== 'gel').length,
     variantTotal: models.filter(model => model.projectileKind !== 'gel').reduce((total, model) => total + model.variants.length, 0)
   },
@@ -71,6 +71,7 @@ Page({
       });
     });
   },
+  toggleBrands() { this.setData({ showBrands: !this.data.showBrands }); },
   open(e) {
     const item = this.data.items.find(entry => entry.id === e.currentTarget.dataset.id);
     if (!item) return;

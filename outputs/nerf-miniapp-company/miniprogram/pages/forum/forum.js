@@ -73,6 +73,7 @@ Page({
   clearModel() { this.setData({ selectedModel: null, query: '', matches: [] }); },
   toggleComposer() { this.setData({ composerOpen: !this.data.composerOpen, error: '' }); },
   publish() {
+    if (this.data.publishing) return;
     const category = this.data.category;
     const title = String(this.data.title || '').trim();
     const text = String(this.data.text || '').trim();
@@ -84,7 +85,13 @@ Page({
     if (!service) { this.setData({ error: '论坛服务暂时不可用，请稍后重试。' }); return; }
     this.setData({ publishing: true, error: '' });
     const scope = this.data.active;
-    return service.publish({ category, title, text, modelId: model ? model.id : '', scope }).then(result => {
+    const draft = { category, title, text, modelId: model ? model.id : '' };
+    const draftKey = JSON.stringify(draft);
+    if (!this.pendingPost || this.pendingPost.draftKey !== draftKey) {
+      this.pendingPost = { draftKey, requestId: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) };
+    }
+    return service.publish({ ...draft, scope, requestId: this.pendingPost.requestId }).then(result => {
+      this.pendingPost = null;
       this.listRequest = null;
       const allPosts = (result.posts || []).map(postView);
       this.setData({

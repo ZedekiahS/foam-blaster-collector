@@ -145,12 +145,25 @@ async function publish(event, openid) {
   if (!text || text.length > 1000) fail('主题内容需为 1 至 1000 个字。');
   if (!validModelId(modelId)) fail('关联型号无效。');
   if (category === 'wanted' && !modelId) fail('求购帖请关联具体型号。');
+  const requestId = event.requestId === undefined ? crypto.randomBytes(16).toString('hex') : event.requestId;
+  if (!validTargetId(requestId)) fail('主题标识无效。');
+  const id = recordId('post', openid, requestId);
   await checkText(title + '\n' + text, openid);
   const author = await profile(openid);
-  await posts.add({ data: {
-    openid, category, title, text, modelId, authorName: author.nickname, avatarUrl: author.avatarUrl,
-    status: 'published', replyCount: 0, createdAt: db.serverDate(), updatedAt: db.serverDate()
-  } });
+  await db.runTransaction(async transaction => {
+    const ref = transaction.collection('community_posts').doc(id);
+    const { data: previous } = await ref.get();
+    if (previous) {
+      if (previous.category !== category || previous.title !== title || previous.text !== text || previous.modelId !== modelId) {
+        fail('主题内容已更改，请重新提交。');
+      }
+      return;
+    }
+    await ref.set({ data: {
+      openid, category, title, text, modelId, authorName: author.nickname, avatarUrl: author.avatarUrl,
+      status: 'published', replyCount: 0, createdAt: db.serverDate(), updatedAt: db.serverDate()
+    } });
+  });
   return list(openid, event);
 }
 

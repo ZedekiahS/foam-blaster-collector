@@ -146,6 +146,40 @@ test('下架写入失败保留待处理举报，重试成功才结案', async ()
   }
 });
 
+test('发帖响应丢失后并发重试只保留原主题，新的请求可以发布同文', async () => {
+  const h = cloudHarness();
+  const draft = { action: 'publish', title: '收藏交流', text: '本周的新收藏', requestId: 'first' };
+  await h.call(draft); // The server committed this post, but the response never reached the client.
+  const original = structuredClone(h.rows('community_posts')[0]);
+  const retries = await Promise.all([h.call(draft), h.call(draft)]);
+  for (const result of retries) assert.deepEqual(result.posts.map(post => post.id), [original._id]);
+  assert.deepEqual(h.rows('community_posts'), [original]);
+  await h.call({ ...draft, requestId: 'second' });
+  assert.equal(h.rows('community_posts').length, 2);
+});
+
+test('发帖请求标识按用户隔离，修改已提交的内容不能复用旧标识', async () => {
+  const h = cloudHarness();
+  const draft = { action: 'publish', title: '主题标题', text: '原始内容', modelId: 'shockwave', requestId: 'shared' };
+  await h.call(draft);
+  for (const edit of [{ title: '新标题' }, { text: '修改内容' }, { category: 'wanted' }, { modelId: 'other' }]) {
+    assert.ok((await h.call({ ...draft, ...edit })).error);
+  }
+  assert.equal(h.rows('community_posts').length, 1);
+  assert.equal(h.rows('community_posts')[0].text, draft.text);
+  h.openid = 'another-user';
+  await h.call(draft);
+  assert.equal(h.rows('community_posts').length, 2);
+});
+
+test('发帖兼容旧客户端，每次未带请求标识的主动提交仍可创建新主题', async () => {
+  const h = cloudHarness();
+  const draft = { action: 'publish', title: '同样的标题', text: '同样的正文' };
+  await h.call(draft);
+  await h.call(draft);
+  assert.equal(h.rows('community_posts').length, 2);
+});
+
 test('回复和计数在一次事务内提交，客户端重试同一请求只产生一条', async () => {
   const h = cloudHarness();
   h.seed('community_posts', [{ _id: 'post', status: 'published', replyCount: 0 }]);

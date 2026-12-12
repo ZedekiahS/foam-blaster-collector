@@ -262,6 +262,61 @@ test('底部导航保持四个一级入口，想收与拍照识别入口收进�
 
 });
 
+test('发帖失败保留草稿和请求标识，再写同文或修改草稿会生成新标识', async context => {
+  const h = harness();
+  const forum = page('forum');
+  const attempts = [];
+  const call = h.wx.cloud.callFunction;
+  let loseResponse = true;
+  context.mock.method(console, 'error', () => {});
+  h.wx.cloud.callFunction = async options => {
+    const result = await call(options);
+    if (options.data.action === 'publish') {
+      attempts.push(options.data.requestId);
+      if (loseResponse) {
+        loseResponse = false;
+        throw new Error('response lost');
+      }
+    }
+    return result;
+  };
+  function enterDraft() {
+    forum.input(event('title', '收藏交流'));
+    forum.input(event('text', '我的收藏'));
+  }
+  enterDraft();
+  await forum.publish();
+  assert.ok(forum.data.error);
+  assert.equal(forum.data.text, '我的收藏');
+  await forum.publish();
+  assert.ok(attempts[0], '发往云函数的请求必须带标识');
+  assert.equal(attempts[1], attempts[0]);
+  assert.equal(forum.data.text, '');
+
+  enterDraft();
+  loseResponse = true;
+  await forum.publish();
+  assert.notEqual(attempts[2], attempts[0], '主动再发同文是一条新主题');
+  forum.input(event('text', '更换了正文'));
+  await forum.publish();
+  assert.notEqual(attempts[3], attempts[2], '修改草稿后不能再用旧请求标识');
+});
+
+test('发帖进行中重复点击只发起一次请求', async () => {
+  const h = harness();
+  const forum = page('forum');
+  const call = h.wx.cloud.callFunction;
+  let requests = 0;
+  h.wx.cloud.callFunction = options => {
+    if (options.data.action === 'publish') requests++;
+    return call(options);
+  };
+  forum.input(event('title', '收藏交流'));
+  forum.input(event('text', '我的收藏'));
+  await Promise.all([forum.publish(), forum.publish()]);
+  assert.equal(requests, 1);
+});
+
 test('论坛主题与型号评分分离，并支持独立主题、求购和回复', async () => {
   const h = harness();
   h.cloudReviews.set(model.id, { id: 'review-only', score: 9, text: '详情页里的评分', date: new Date().toISOString(), mine: true });

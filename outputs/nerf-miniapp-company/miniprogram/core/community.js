@@ -75,9 +75,17 @@ function previewAdapter() {
     },
     publish(input) {
       const state = read();
+      const id = 'preview-topic-' + (input.requestId || Date.now());
+      const previous = state.posts.find(post => post.id === id);
+      if (input.requestId && previous) {
+        if (previous.category !== input.category || previous.title !== input.title || previous.text !== input.text || previous.modelId !== (input.modelId || '')) {
+          return Promise.reject(new Error('主题内容已更改，请重新提交。'));
+        }
+        return list();
+      }
       const now = new Date().toISOString();
       state.posts.unshift({
-        id: 'preview-topic-' + Date.now(), category: input.category, title: input.title,
+        id, category: input.category, title: input.title,
         text: input.text, modelId: input.modelId || '', date: now, mine: true, replyCount: 0,
         authorName: (state.profile && state.profile.nickname) || '玩家', avatarUrl: (state.profile && state.profile.avatarUrl) || ''
       });

@@ -3,6 +3,24 @@ const test=require('node:test'), assert=require('node:assert/strict'), fs=requir
 const root=path.resolve(__dirname,'..');
 const personal=path.join(root,'outputs/nerf-miniapp');
 const company=path.join(root,'outputs/nerf-miniapp-company');
+
+test('两版设置与收藏集的按钮宽度能覆盖微信 style v2 的默认宽度', () => {
+  for (const edition of [personal, company]) {
+    const styles = page => fs.readFileSync(path.join(edition, 'miniprogram/pages', page, page + '.wxss'), 'utf8');
+    // 单个类的优先级低于微信的默认按钮选择器，需带上所在区域的类。
+    function checkWidth(css, scope, actions, width) {
+      for (const action of actions) {
+        const rule = new RegExp('\\.' + scope + '\\s+\\.' + action + '\\s*(?:,[^{}]*)?\\{(?:[^}]*;)?\\s*width:\\s*' + width + '\\s*[;}]');
+        assert.match(css, rule, edition + ' ' + action);
+      }
+    }
+    checkWidth(styles('about'), 'card', ['primary', 'backup-toggle', 'credit-toggle'], '100%');
+    const set = styles('collection-set');
+    checkWidth(set, 'collection-set-page', ['clear-date', 'result-action', 'remove-target'], 'auto');
+    checkWidth(set, 'collection-set-page', ['retry-images', 'save-set', 'delete-set'], '100%');
+  }
+});
+
 test('personal package excludes public UGC routes, cloud clients and community functions',()=>{
   const app=JSON.parse(fs.readFileSync(path.join(personal,'miniprogram/app.json'),'utf8'));
   assert.equal(app.tabBar.list.length,3);

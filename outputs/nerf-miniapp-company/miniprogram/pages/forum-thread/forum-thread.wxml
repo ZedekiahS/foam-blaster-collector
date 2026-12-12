@@ -1,6 +1,6 @@
 <view class="page thread-page">
   <view wx:if="{{loading && !post}}" class="card empty">正在加载主题…</view>
-  <view wx:elif="{{loadError}}" class="card state-message">
+  <view wx:elif="{{loadError && !retryOlder}}" class="card state-message">
     <text>{{loadError}}</text><button wx:if="{{id}}" class="text-button" bindtap="retryLoad">重新加载</button>
   </view>
   <view wx:if="{{error}}" class="error">{{error}}</view>
@@ -24,6 +24,9 @@
     </view>
 
     <view class="section-heading"><view class="heading">回复</view><text>{{post.replyCount}} 条</text></view>
+    <view wx:if="{{loadError && retryOlder}}" class="card state-message">
+      <text>{{loadError}}</text><button class="text-button" bindtap="retryLoad">重新加载</button>
+    </view>
     <button wx:if="{{nextCursor && !loadError}}" class="older-replies" disabled="{{loading}}" loading="{{loading}}" bindtap="olderReplies">更早的回复</button>
     <view wx:if="{{!replies.length}}" class="card empty">暂无回复</view>
     <view wx:else class="reply-list">

@@ -16,7 +16,7 @@ function viewPost(post) {
 function viewReply(reply) { return Object.assign({}, reply, { dateLabel: reply.date ? ui.dateText(reply.date) : '' }); }
 
 Page({
-  data: { id: '', nextCursor: null, loading: true, loadError: '', error: '', replyError: '', post: null, replies: [], replyText: '', publishing: false },
+  data: { id: '', nextCursor: null, loading: true, loadError: '', retryOlder: false, error: '', replyError: '', post: null, replies: [], replyText: '', publishing: false },
   onLoad(options) { this.setData({ id: options && options.id ? options.id : '' }); },
   onShow() { this.load(); },
   load(older = false) {
@@ -24,8 +24,7 @@ Page({
     if (!this.data.id) { this.setData({ loading: false, loadError: '主题地址无效。' }); return Promise.resolve(); }
     const request = {};
     this.threadRequest = request;
-    this.retryOlder = older;
-    this.setData({ loading: true, loadError: '', error: '' });
+    this.setData({ loading: true, loadError: '', retryOlder: older, error: '' });
     return getApp().community.thread({ id: this.data.id, cursor: older ? this.data.nextCursor : null }).then(result => {
       if (this.threadRequest !== request) return;
       if (!result.post) throw new Error('主题不存在或已被移除。');
@@ -36,7 +35,7 @@ Page({
     });
   },
   olderReplies() { return this.load(true); },
-  retryLoad() { return this.load(this.retryOlder); },
+  retryLoad() { return this.load(this.data.retryOlder); },
   input(e) { this.setData({ replyText: e.detail.value }); },
   openModel() {
     if (this.data.post && this.data.post.modelId) wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(this.data.post.modelId) });

@@ -374,6 +374,47 @@ test('更多主题加载失败时提示留在列表底部，重试仍接着加�
   assert.equal(forum.data.retryAppend, false, '整页刷新失败的提示仍在顶部');
 });
 
+test('更早回复加载失败时在回复区重试原游标，首屏和整页刷新失败仍在顶部', async () => {
+  const h = harness();
+  const thread = page('forum-thread', { id: 'topic' });
+  const cursor = { time: 1, id: 'recent' };
+  const requests = [];
+  let offline = true;
+  h.app.community.thread = async input => {
+    requests.push(input.cursor);
+    if (offline) throw new Error('网络中断');
+    return {
+      post: { id: 'topic' },
+      replies: [{ id: input.cursor ? 'older' : 'recent' }],
+      nextCursor: input.cursor ? null : cursor
+    };
+  };
+  await thread.load();
+  assert.equal(thread.data.loadError, '网络中断');
+  assert.equal(thread.data.retryOlder, false);
+  offline = false;
+  await thread.retryLoad();
+  offline = true;
+  await thread.olderReplies();
+  assert.equal(thread.data.loadError, '网络中断');
+  assert.equal(thread.data.retryOlder, true);
+  assert.deepEqual(thread.data.replies.map(row => row.id), ['recent']);
+  offline = false;
+  await thread.retryLoad();
+  assert.deepEqual(requests, [null, null, cursor, cursor]);
+  assert.deepEqual(thread.data.replies.map(row => row.id), ['older', 'recent']);
+  assert.equal(thread.data.loadError, '');
+  offline = true;
+  await thread.load();
+  assert.equal(thread.data.retryOlder, false);
+  assert.equal(thread.data.loadError, '网络中断');
+  assert.equal(requests.at(-1), null);
+
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/forum-thread/forum-thread.wxml'), 'utf8');
+  assert.match(markup, /loadError && !retryOlder[\s\S]*?class="card topic-main"/);
+  assert.match(markup, /class="section-heading"[\s\S]*?loadError && retryOlder[\s\S]*?bindtap="retryLoad"[\s\S]*?class="reply-list"/);
+});
+
 test('帖子列表独立展示不可用和加载失败，重试读取时保留发帖草稿', async () => {
   const h = harness();
   const forum = page('forum');

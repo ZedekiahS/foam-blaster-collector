@@ -55,7 +55,7 @@ Page({
   onLoad(options) {
     const requested = options.brand && brands.some(brand => brand.id === options.brand) ? options.brand : (getApp().activeBrand || 'nerf');
     getApp().activeBrand = requested;
-    this.failedCoverIds = new Set();
+    this.coverStates = new Map();
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
     this.setData({ brand: getBrand(requested), query: (getApp().catalogQueryByBrand || {})[requested] || '' });
@@ -86,7 +86,9 @@ Page({
     const visibleModels = flatMode || focused ? scoped.slice(0, this.limit) : visibleBaseGroups.flatMap(group => group.items.slice(0, PREVIEW_PER_SERIES));
     const cardsById = new Map(visibleModels.map(model => {
       const view = card(model, snapshot);
-      if (this.failedCoverIds && this.failedCoverIds.has(model.id)) view.cover = null;
+      const state = this.coverStates.get(model.id);
+      view.coverAttempt = state ? state.attempt : 0;
+      if (state && state.failed) view.cover = null;
       return [model.id, view];
     }));
     const visibleGroups = flatMode ? [{
@@ -100,6 +102,12 @@ Page({
         subgroups: group.subgroups.map(subgroup => ({ key: subgroup.key, label: subgroup.label, count: subgroup.count, items: subgroup.items.map(model => cardsById.get(model.id)) }))
       };
     });
+    this.coverPaths = new Map();
+    visibleGroups.forEach((group, g) => group.subgroups.forEach((subgroup, s) => {
+      subgroup.items.forEach((item, i) => {
+        this.coverPaths.set(item.id, `groups[${g}].subgroups[${s}].items[${i}]`);
+      });
+    }));
     this.currentMatched = scoped;
     this.setData({
       filters, groups: visibleGroups, visibleCount: visibleModels.length, resultCount: scoped.length,
@@ -170,13 +178,28 @@ Page({
   more() { if (this.data.focused) this.limit += PAGE_SIZE; else this.seriesLimit += SERIES_PAGE_SIZE; this.refresh(); },
   onReachBottom() { if (this.data.hasMore) this.more(); },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
-  retryImages() { this.failedCoverIds = new Set(); this.setData({ hasImageErrors: false }); this.refresh(); },
+  retryImages() {
+    if (!this.data.hasImageErrors) return;
+    const changes = { hasImageErrors: false };
+    for (const [id, state] of this.coverStates) {
+      if (!state.failed) continue;
+      state.failed = false;
+      state.attempt++;
+      const path = this.coverPaths.get(id);
+      if (path) {
+        changes[path + '.cover'] = referenceImages[id];
+        changes[path + '.coverAttempt'] = state.attempt;
+      }
+    }
+    this.setData(changes);
+  },
   imageError(e) {
-    const id = e.currentTarget.dataset.id;
-    if (!this.failedCoverIds) this.failedCoverIds = new Set();
-    this.failedCoverIds.add(id);
-    const groups = this.data.groups.map(group => Object.assign({}, group, { subgroups: group.subgroups.map(subgroup => Object.assign({}, subgroup, { items: subgroup.items.map(item => item.id === id ? Object.assign({}, item, { cover: null }) : item) })) }));
-    this.setData({ groups, hasImageErrors: true });
+    const { id, attempt } = e.currentTarget.dataset;
+    const path = this.coverPaths.get(id);
+    const state = this.coverStates.get(id);
+    if (!path || (state && state.failed) || Number(attempt) !== (state ? state.attempt : 0)) return;
+    this.coverStates.set(id, { attempt: Number(attempt), failed: true });
+    this.setData({ [path + '.cover']: null, hasImageErrors: true });
   },
   onShareAppMessage() { return share.catalog(this.data.brand); },
   onShareTimeline() { return share.catalogTimeline(this.data.brand); },

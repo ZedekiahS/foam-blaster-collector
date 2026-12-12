@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 
 function catalogPage() {
@@ -11,10 +12,32 @@ function catalogPage() {
   delete require.cache[require.resolve('../miniprogram/pages/catalog/catalog')];
   require('../miniprogram/pages/catalog/catalog');
   const page = Object.assign({}, definition, { data: JSON.parse(JSON.stringify(definition.data)) });
-  page.setData = changes => { page.data = Object.assign(page.data, changes); };
+  page.patches = [];
+  page.setData = changes => {
+    page.patches.push(changes);
+    for (const [key, value] of Object.entries(changes)) {
+      const parts = key.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const target = parts.slice(0, -1).reduce((object, part) => object[part], page.data);
+      target[parts.at(-1)] = value;
+    }
+  };
   page.onLoad({ brand: 'nerf' });
   page.onShow();
   return page;
+}
+
+function visibleCards(page) {
+  return page.data.groups.flatMap((group, g) => group.subgroups.flatMap((subgroup, s) =>
+    subgroup.items.map((item, i) => ({ item, path: `groups[${g}].subgroups[${s}].items[${i}]` }))
+  ));
+}
+
+function coverError(item) {
+  return { currentTarget: { dataset: { id: item.id, attempt: item.coverAttempt } } };
+}
+
+function coverPatchKeys(page) {
+  return page.patches.splice(0).flatMap(Object.keys).filter(key => key !== 'hasImageErrors').sort();
 }
 
 test('catalogue and UI load only the compact cover index, not every product gallery', () => {
@@ -37,8 +60,9 @@ test('catalogue retains product covers and sends each rendered card only once', 
 
 test('failed catalogue cover falls back without re-requesting on a subsequent refresh', () => {
   const page = catalogPage();
-  const id = page.data.groups[0].subgroups[0].items[0].id;
-  page.imageError({ currentTarget: { dataset: { id } } });
+  const first = page.data.groups[0].subgroups[0].items[0];
+  const id = first.id;
+  page.imageError(coverError(first));
   page.refresh();
   const card = page.data.groups.flatMap(group => group.subgroups.flatMap(subgroup => subgroup.items)).find(item => item.id === id);
   assert.ok(card.cover === null, 'failed covers should remain a brand placeholder while this page is open');
@@ -46,6 +70,62 @@ test('failed catalogue cover falls back without re-requesting on a subsequent re
   const retried = page.data.groups.flatMap(group => group.subgroups.flatMap(subgroup => subgroup.items)).find(item => item.id === id);
   assert.ok(retried.cover);
   assert.equal(page.data.hasImageErrors, false);
+});
+
+test('multiple cover errors and retry patch only the affected cards', () => {
+  const page = catalogPage();
+  const [first, second, untouched] = visibleCards(page).filter(entry => entry.item.cover);
+  const original = [first.item.cover, second.item.cover, untouched.item.cover];
+  const oldEvent = coverError(first.item);
+  page.patches.length = 0;
+  page.imageError(oldEvent);
+  page.imageError(coverError(second.item));
+  assert.deepEqual(coverPatchKeys(page), [first.path + '.cover', second.path + '.cover'].sort());
+  assert.equal(first.item.cover, null);
+  assert.equal(second.item.cover, null);
+  assert.equal(untouched.item.cover, original[2]);
+  assert.equal(page.data.hasImageErrors, true);
+  page.imageError(oldEvent);
+  assert.equal(page.patches.length, 0, 'a duplicate error does not write again');
+
+  page.retryImages();
+  assert.deepEqual(coverPatchKeys(page), [first, second].flatMap(({ path }) => [path + '.cover', path + '.coverAttempt']).sort());
+  assert.deepEqual([first.item.cover, second.item.cover, untouched.item.cover], original);
+  assert.equal(page.data.hasImageErrors, false);
+  assert.equal(untouched.item.coverAttempt, 0);
+  assert.ok(first.item.coverAttempt > 0);
+  page.refresh();
+  const refreshed = visibleCards(page).find(({ item }) => item.id === first.item.id);
+  assert.equal(refreshed.item.coverAttempt, first.item.coverAttempt);
+  page.patches.length = 0;
+  page.imageError(oldEvent);
+  assert.equal(page.patches.length, 0, 'an error from before retry cannot hide the restored cover');
+  page.imageError(coverError(refreshed.item));
+  assert.equal(refreshed.item.cover, null, 'the new attempt can still fail');
+});
+
+test('late cover errors after sorting target only the same visible model', () => {
+  const page = catalogPage();
+  const before = visibleCards(page).filter(entry => entry.item.cover);
+  page.sort({ currentTarget: { dataset: { sort: 'newest' } } });
+  let after = visibleCards(page);
+  const movedCard = () => before.find(old => after.some(now => now.item.id === old.item.id && now.path !== old.path));
+  const removed = before.find(old => !after.some(now => now.item.id === old.item.id));
+  assert.ok(removed);
+  page.patches.length = 0;
+  page.imageError(coverError(removed.item));
+  assert.equal(page.patches.length, 0, 'an error from a removed card cannot affect the new list');
+  while (!movedCard() && page.data.hasMore) { page.more(); after = visibleCards(page); }
+  const moved = movedCard();
+  assert.ok(moved);
+  const current = after.find(now => now.item.id === moved.item.id);
+  page.patches.length = 0;
+  page.imageError(coverError(moved.item));
+  assert.deepEqual(coverPatchKeys(page), [current.path + '.cover']);
+  assert.equal(current.item.cover, null);
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  const image = template.match(/<image\b[^>]*\bbinderror="imageError"[^>]*>/)[0];
+  assert.match(image, /data-attempt="{{item\.coverAttempt}}"/, 'the request attempt must travel with the rendered image');
 });
 
 

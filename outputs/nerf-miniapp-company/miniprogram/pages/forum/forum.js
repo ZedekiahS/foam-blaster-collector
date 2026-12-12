@@ -18,7 +18,7 @@ function postView(post) {
 
 Page({
   data: {
-    active: 'all', nextCursor: null, loading: true, loadError: '', error: '', allPosts: [], posts: [],
+    active: 'all', nextCursor: null, loading: true, loadError: '', retryAppend: false, error: '', allPosts: [], posts: [],
     composerOpen: false, category: 'discussion', title: '', text: '',
     query: '', matches: [], selectedModel: null, publishing: false, available: true
   },
@@ -29,8 +29,7 @@ Page({
     const cursor = append ? this.data.nextCursor : null;
     const request = {};
     this.listRequest = request;
-    this.retryAppend = append;
-    this.setData({ loading: true, loadError: '' });
+    this.setData({ loading: true, loadError: '', retryAppend: append });
     return getApp().community.list({ scope, cursor }).then(result => {
       if (request !== this.listRequest) return;
       const incoming = (result.posts || []).map(postView);
@@ -41,7 +40,7 @@ Page({
     });
   },
   loadMore() { return this.load(true); },
-  retryLoad() { return this.load(this.retryAppend); },
+  retryLoad() { return this.load(this.data.retryAppend); },
   filtered(posts, active) {
     if (active === 'all') return posts;
     if (active === 'mine') return posts.filter(post => post.mine);

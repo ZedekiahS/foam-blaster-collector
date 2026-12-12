@@ -12,13 +12,13 @@
 .mini-avatar{flex:none;width:48rpx;height:48rpx;border-radius:50%}
 .topic-body,.reply-body{color:#253e5a;font-size:29rpx;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .topic-body{margin:22rpx 0}
-.linked-model{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16rpx;margin:0;padding:16rpx;border-radius:14rpx;background:#f1f5fb;color:#17314f;text-align:left;white-space:normal}
+.thread-page .linked-model{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16rpx;margin:0;padding:16rpx;border-radius:14rpx;background:#f1f5fb;color:#17314f;text-align:left;white-space:normal}
 .linked-action{flex:none;font-size:24rpx;color:#1753c3}
 .topic-foot,.reply-foot{justify-content:flex-end}
 .topic-foot{border-top:2rpx solid #dce5f0;margin-top:18rpx}
-.text-button{flex:none;width:auto;min-height:44px;margin:0;padding:8rpx 12rpx;background:transparent;color:#536780;font-size:25rpx}
+.thread-page .text-button{flex:none;width:auto;min-height:44px;margin:0;padding:8rpx 12rpx;background:transparent;color:#536780;font-size:25rpx}
 .section-heading{margin:28rpx 0 12rpx}
-.older-replies{width:100%;min-height:44px;margin-bottom:12rpx}
+.thread-page .older-replies{width:100%;min-height:44px;margin:0 0 12rpx}
 .reply-list{overflow:hidden}
 .reply-card{padding:18rpx 22rpx 2rpx}
 .reply-card + .reply-card{border-top:2rpx solid #dce5f0}
@@ -28,4 +28,4 @@
 .reply-composer .textarea{margin:16rpx 0}
 .reply-composer .primary{width:100%;min-height:44px}
 .state-message{padding:18rpx 22rpx;margin-bottom:16rpx}
-.state-message .text-button{color:#1753c3}
+.thread-page .state-message .text-button{color:#1753c3}

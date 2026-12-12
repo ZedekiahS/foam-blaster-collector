@@ -32,7 +32,7 @@
   </view>
 
   <view wx:if="{{loading && !posts.length}}" class="card empty">正在加载帖子…</view>
-  <view wx:elif="{{loadError}}" class="card state-message">
+  <view wx:elif="{{loadError && !retryAppend}}" class="card state-message">
     <text>{{loadError}}</text><button class="retry" bindtap="retryLoad">重新加载</button>
   </view>
   <view wx:elif="{{!available}}" class="card empty">论坛服务暂不可用</view>
@@ -47,6 +47,9 @@
       <view class="topic-title">{{item.title}}</view><view class="topic-excerpt">{{item.text}}</view>
       <view class="topic-foot"><text>{{item.authorName || '玩家'}}</text><text>{{item.replyCount || 0}} 条回复</text></view>
     </button>
+  </view>
+  <view wx:if="{{loadError && retryAppend}}" class="card state-message">
+    <text>{{loadError}}</text><button class="retry" bindtap="retryLoad">重新加载</button>
   </view>
   <button wx:if="{{nextCursor && !loadError}}" class="more-posts" loading="{{loading}}" disabled="{{loading}}" bindtap="loadMore">更多主题</button>
 </view>

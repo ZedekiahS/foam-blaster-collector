@@ -7,7 +7,7 @@
 }
 .total { display: flex; gap: 14rpx; align-items: baseline; font-size: 27rpx; }
 .total-number { font-size: 60rpx; font-weight: 800; line-height: 1.2; }
-.progress-toggle {
+.collection-page .progress-toggle {
   flex: none;
   gap: 14rpx;
   margin: 0;
@@ -32,7 +32,7 @@
 .completion-note { margin-top: 24rpx; }
 
 .collection-sets { margin-top: 22rpx; }
-.set-create { flex: none; margin: 0; width: auto; min-height: 44px; padding: 8rpx; font-size: 28rpx; background: transparent; }
+.collection-page .set-create { flex: none; margin: 0; width: auto; min-height: 44px; padding: 8rpx; font-size: 28rpx; background: transparent; }
 button.collection-set-card {
   display: block;
   width: 100% !important;
@@ -68,7 +68,7 @@ button.collection-set-card {
 .remove-link { color: #ab2424; min-width: 112rpx; }
 .photo-missing { display: flex; align-items: center; justify-content: center; text-align: center; color: #536780; padding: 12rpx; }
 @media (max-width: 374px) {
-  .progress-toggle, .completion-line, .brand-record-label, .set-progress-label { font-size: 13px; }
+  .collection-page .progress-toggle, .completion-line, .brand-record-label, .set-progress-label { font-size: 13px; }
   .empty-hint, .variant-name, .record-note { font-size: 14px; }
   .set-name { font-size: 15px; }
 }

@@ -353,6 +353,27 @@ test('发帖进行中重复点击只发起一次请求', async () => {
   assert.equal(requests, 1);
 });
 
+test('更多主题加载失败时提示留在列表底部，重试仍接着加载后续帖子', async () => {
+  const h = harness();
+  const forum = page('forum');
+  const post = id => ({ id, category: 'discussion', title: id, text: id, date: '', mine: false });
+  const cursor = { time: 1, id: 'a' };
+  const requests = [];
+  h.app.community.list = async () => ({ available: true, posts: [post('a')], nextCursor: cursor });
+  await forum.load();
+  h.app.community.list = async () => { throw new Error('网络中断'); };
+  await forum.loadMore();
+  assert.equal(forum.data.loadError, '网络中断');
+  assert.equal(forum.data.retryAppend, true);
+  h.app.community.list = async input => { requests.push(input.cursor); return { available: true, posts: [post('b')] }; };
+  await forum.retryLoad();
+  assert.deepEqual(requests, [cursor]);
+  assert.deepEqual(forum.data.posts.map(item => item.id), ['a', 'b']);
+  h.app.community.list = async () => { throw new Error('网络中断'); };
+  await forum.load();
+  assert.equal(forum.data.retryAppend, false, '整页刷新失败的提示仍在顶部');
+});
+
 test('帖子列表独立展示不可用和加载失败，重试读取时保留发帖草稿', async () => {
   const h = harness();
   const forum = page('forum');

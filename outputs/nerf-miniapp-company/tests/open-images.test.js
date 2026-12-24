@@ -13,12 +13,12 @@ const { models } = require('../miniprogram/data/unified-catalog');
 test('open image manifest only contains reusable licenses and known models', () => {
   const allowed = /^(CC BY(?:-SA)? \d\.\d|CC0(?: \d\.\d)?|Public domain)$/;
   const modelIds = new Set(models.map(model => model.id));
-  assert.equal(manifest.length, 8);
+  assert.equal(manifest.length, 21);
   assert.equal(new Set(manifest.map(item => item.modelId)).size, manifest.length);
   manifest.forEach(item => {
     assert.match(item.license, allowed);
     assert.ok(modelIds.has(item.modelId), 'unknown model ' + item.modelId);
-    assert.match(item.sourcePage, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(item.sourcePage, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|www\.flickr\.com\/photos\/[^/]+\/\d+\/$)/);
     assert.match(item.licenseUrl, /^https:\/\//);
     assert.ok(item.creator);
     assert.equal(item.modified, true);
@@ -40,7 +40,7 @@ test('open image files are local, compact, attributed, and override unverified r
     assert.equal(record.credit, item.credit);
     assert.deepEqual(referenceImages[item.modelId], record);
   });
-  assert.ok(totalBytes < 200 * 1024, 'open image batch should stay below 200 KiB');
+  assert.ok(totalBytes < 400 * 1024, 'open image batch should stay below 400 KiB');
   assert.equal(referenceImages.shockwave.publicationRights, 'licensed');
   assert.equal(referenceImages.longshot.publicationRights, 'public-domain');
   assert.equal(referenceImages.vulcan.publicationRights, 'licensed');
@@ -54,7 +54,7 @@ test('首批开放图片同时覆盖 NERF 与 XSHOT，并优先服务具体型�
     assert.match(item.caption, /识别型号/);
     return result;
   }, {});
-  assert.deepEqual(counts, { nerf: 7, xshot: 1 });
+  assert.deepEqual(counts, { nerf: 20, xshot: 1 });
 });
 
 test('三个品牌的已有产品图均保留，只有品牌Logo的型号不伪装为产品封面', () => {

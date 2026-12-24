@@ -265,6 +265,14 @@ test('a blocked detail image drops the whole host and keeps the other pictures',
   mixed.data.imageLoading = false;
   mixed.imageLoaded(loaded(fandom('A.png')));
   assert.equal(mixed.data.imageLoading, false, 'a late event for a dropped image changes nothing');
+  const local = open([{ src: '/assets/open/a.jpg' }, { src: fandom('B.png') }, { src: fandom('C.png') }]);
+  Object.assign(local.data, { activeImage: { ...local.data.activeImage }, imageLoading: false }); // setData stores copies
+  local.dropBlockedImages(loaded(fandom('B.png')));
+  assert.deepEqual(local.data.gallery.map(image => image.src), ['/assets/open/a.jpg'], 'a blocked thumbnail removes the grey pictures');
+  assert.equal(local.data.activeImage.src, '/assets/open/a.jpg');
+  assert.equal(local.data.imageLoading, false, 'the picture already on screen stays loaded');
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(template.match(/<image class="gallery-thumb-image"[^>]*>/)[0], /data-src="\{\{item\.src\}\}" bindload="dropBlockedImages"/);
   const only = open([{ src: fandom('A.png') }, { src: fandom('B.png') }]);
   only.imageLoaded(loaded(fandom('A.png')));
   assert.equal(only.data.activeImage, null);

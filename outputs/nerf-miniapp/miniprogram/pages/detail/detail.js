@@ -142,6 +142,10 @@ Page({
     if(!isBlockedImage(e.currentTarget.dataset.src,e.detail))return false;
     const gallery=this.data.gallery.filter(image=>!isFandomImage(image.src));
     if(gallery.length===this.data.gallery.length)return true;
+    const activeSrc=this.data.activeImage&&this.data.activeImage.src;
+    const retained=gallery.findIndex(image=>image.src===activeSrc);
+    // A picture that stays on screen fires no second load event, so leave its state alone.
+    if(retained>=0){this.setData({gallery,activeImageIndex:retained});return true;}
     const activeImage=gallery[0]||null;
     this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:false});
     return true;

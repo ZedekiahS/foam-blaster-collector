@@ -1,6 +1,7 @@
 const { models } = require('../../data/unified-catalog');
 const { getBrand } = require('../../data/brands');
 const referenceImages = require('../../data/image-covers');
+const { isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 
 const SEARCH_LIMIT = 16;
@@ -67,12 +68,17 @@ Page({
     this.refreshResults();
   },
   retryImages() { this.failedCoverIds = new Set(); this.setData({ hasImageErrors: false }); this.refreshSelected(); },
-  imageError(e) {
+  imageError(e) { this.dropCover(e.currentTarget.dataset.id, false); },
+  imageLoaded(e) {
     const id = e.currentTarget.dataset.id;
+    const cover = referenceImages[id];
+    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(id, true);
+  },
+  dropCover(id, blocked) {
     if (!this.failedCoverIds) this.failedCoverIds = new Set();
     this.failedCoverIds.add(id);
     const index = this.data.selected.findIndex(item => item.id === id);
-    if (index >= 0) this.setData({ ['selected[' + index + '].cover']: null, hasImageErrors: true });
+    if (index >= 0) this.setData(Object.assign({ ['selected[' + index + '].cover']: null }, blocked ? {} : { hasImageErrors: true }));
   },
   refreshResults() {
     const query = this.data.query.trim().toLowerCase();

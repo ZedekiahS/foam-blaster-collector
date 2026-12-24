@@ -141,7 +141,10 @@ test('CDN thumbnails preserve aspect ratio, query strings and never upscale smal
 test('cover index preserves licensed local photos and omits known brand-only logos', () => {
   const covers = require('../miniprogram/data/image-covers');
   const originals = require('../miniprogram/data/open-images');
-  assert.equal(Object.keys(covers).length, 895);
+  assert.equal(Object.keys(covers).length, 885);
+  const galleries = require('../miniprogram/data/image-galleries');
+  const urls = Object.values(covers).map(cover => cover.src).concat(Object.values(galleries).flat());
+  assert.ok(urls.every(url => !/zurutoys\.com|cdn\.sanity\.io/.test(url)), 'dead hosts must not come back');
   for (const [id, image] of Object.entries(originals)) assert.equal(covers[id].src, image.src);
   assert.equal(covers['xshot-xshot-caliber'], undefined);
   assert.equal(covers['xshot-xshot-ranger-x8'], undefined);
@@ -195,4 +198,76 @@ test('detail gallery failures retain original sources and retry restores them', 
   assert.equal(page.data.activeImage.src,original[0].src);
   page.imageLoaded({currentTarget:{dataset:{src:original[0].src}}});
   assert.equal(page.data.imageLoading,false);
+});
+
+const BLOCKED = { width: 300, height: 171 };
+const fandom = name => 'https://static.wikia.nocookie.net/nerf/images/a/a/' + name + '/revision/latest/scale-to-width-down/480';
+
+test('only the grey Fandom picture counts as blocked', () => {
+  const { isBlockedImage } = require('../miniprogram/utils/image-source');
+  assert.equal(isBlockedImage(fandom('A.png'), BLOCKED), true);
+  assert.equal(isBlockedImage(fandom('A.png'), { width: 320, height: 182 }), false);
+  assert.equal(isBlockedImage('https://cdn.shopify.com/a.png', BLOCKED), false);
+  assert.equal(isBlockedImage(fandom('A.png'), undefined), false);
+});
+
+test('blocked catalogue covers become text covers without offering a retry', () => {
+  const page = catalogPage();
+  const [blocked, broken, loaded] = visibleCards(page).filter(entry => entry.item.cover && /wikia/.test(entry.item.cover.src));
+  const event = (item, detail) => Object.assign(coverError(item), { detail });
+  page.imageLoaded(event(loaded.item, { width: 320, height: 200 }));
+  assert.ok(loaded.item.cover);
+  page.imageLoaded(event(blocked.item, BLOCKED));
+  assert.equal(blocked.item.cover, null);
+  assert.equal(page.data.hasImageErrors, false);
+  page.imageError(coverError(broken.item));
+  page.retryImages();
+  assert.ok(broken.item.cover);
+  assert.equal(blocked.item.cover, null, 'retrying a blocked host cannot help');
+  page.refresh();
+  assert.equal(visibleCards(page).find(entry => entry.item.id === blocked.item.id).item.cover, null);
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(template.match(/<image\b[^>]*\bbinderror="imageError"[^>]*>/)[0], /bindload="imageLoaded"/);
+});
+
+test('blocked collection-set covers become placeholders without offering a retry', () => {
+  let definition;
+  global.Page = value => { definition = value; };
+  delete require.cache[require.resolve('../miniprogram/pages/collection-set/collection-set')];
+  require('../miniprogram/pages/collection-set/collection-set');
+  const page = Object.assign({}, definition, { data: { selected: [{ id: 'saturn', cover: {} }], hasImageErrors: false } });
+  const patches = [];
+  page.setData = changes => patches.push(changes);
+  page.imageLoaded({ currentTarget: { dataset: { id: 'saturn' } }, detail: { width: 320, height: 200 } });
+  assert.deepEqual(patches, []);
+  page.imageLoaded({ currentTarget: { dataset: { id: 'saturn' } }, detail: BLOCKED });
+  assert.deepEqual(patches, [{ 'selected[0].cover': null }]);
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/collection-set/collection-set.wxml'), 'utf8');
+  assert.match(template, /bindload="imageLoaded" binderror="imageError"/);
+});
+
+test('a blocked detail image drops the whole host and keeps the other pictures', () => {
+  let definition;
+  global.Page = value => { definition = value; };
+  delete require.cache[require.resolve('../miniprogram/pages/detail/detail')];
+  require('../miniprogram/pages/detail/detail');
+  const open = gallery => {
+    const page = Object.assign({}, definition, { originalGallery: gallery.slice(), data: { gallery, activeImage: gallery[0], activeImageIndex: 0, imageLoading: true, galleryFailed: false } });
+    page.setData = values => Object.assign(page.data, values);
+    return page;
+  };
+  const loaded = src => ({ currentTarget: { dataset: { src } }, detail: BLOCKED });
+  const mixed = open([{ src: fandom('A.png') }, { src: fandom('B.png') }, { src: 'https://cdn.shopify.com/c.png' }]);
+  mixed.coverPreviewLoaded(loaded(fandom('A.png')));
+  assert.deepEqual(mixed.data.gallery.map(image => image.src), ['https://cdn.shopify.com/c.png']);
+  assert.equal(mixed.data.activeImage.src, 'https://cdn.shopify.com/c.png');
+  assert.equal(mixed.data.imageLoading, true);
+  mixed.data.imageLoading = false;
+  mixed.imageLoaded(loaded(fandom('A.png')));
+  assert.equal(mixed.data.imageLoading, false, 'a late event for a dropped image changes nothing');
+  const only = open([{ src: fandom('A.png') }, { src: fandom('B.png') }]);
+  only.imageLoaded(loaded(fandom('A.png')));
+  assert.equal(only.data.activeImage, null);
+  assert.equal(only.data.galleryFailed, false, 'no retry button for a blocked host');
+  assert.equal(only.data.imageLoading, false);
 });

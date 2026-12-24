@@ -61,11 +61,14 @@ test('三个品牌的已有产品图均保留，只有品牌Logo的型号不伪�
   const scoped = models.filter(model => model.projectileKind !== 'gel');
   assert.equal(scoped.length, 897);
   const brandOnly = new Set(['xshot-xshot-caliber', 'xshot-xshot-ranger-x8']);
-  assert.equal(Object.keys(referenceImages).length, scoped.length - brandOnly.size);
+  // Their only pictures were on hosts that no longer serve them; Reaper X keeps a group promo photo in its gallery.
+  const noPicture = new Set(['pro-fury-x', 'ejector-shell', 'blastercorn', 'blastercorn-big-rizz', 'insanity-micro', 'insanity-manic', 'insanity-clip-mania', 'horrorfire-dread-hammer', 'horrorfire-doomsday'].map(id => 'xshot-xshot-' + id));
+  const noCover = new Set([...brandOnly, ...noPicture, 'xshot-xshot-horrorfire-reaper-x']);
+  assert.equal(Object.keys(referenceImages).length, scoped.length - noCover.size);
   scoped.forEach(model => {
-    if (brandOnly.has(model.id)) assert.equal(referenceImages[model.id], undefined);
+    if (noCover.has(model.id)) assert.equal(referenceImages[model.id], undefined);
     else assert.ok(referenceImages[model.id], 'missing cover for ' + model.id);
-    assert.ok(Array.isArray(imageGalleries[model.id]) && imageGalleries[model.id].length, 'missing gallery for ' + model.id);
+    if (!noPicture.has(model.id)) assert.ok(Array.isArray(imageGalleries[model.id]) && imageGalleries[model.id].length, 'missing gallery for ' + model.id);
   });
   assert.equal(scoped.filter(model => model.brandId === 'nerf').length, 731);
   assert.equal(scoped.filter(model => model.brandId === 'dart-zone').length, 102);

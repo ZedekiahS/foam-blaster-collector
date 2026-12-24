@@ -23,4 +23,14 @@ function compactImageSource(src, width) {
   return parts[0] + '?' + kept.join('&');
 }
 
-module.exports = { compactImageSource };
+function isFandomImage(src) {
+  return /^https?:\/\/static\.wikia\.nocookie\.net\//i.test(String(src || ''));
+}
+
+// Fandom answers mini program requests with 404 plus this one grey 300x171 picture. The image
+// component renders it and fires load, not error, so its size is the only signal available.
+function isBlockedImage(src, detail) {
+  return isFandomImage(src) && !!detail && Number(detail.width) === 300 && Number(detail.height) === 171;
+}
+
+module.exports = { compactImageSource, isFandomImage, isBlockedImage };

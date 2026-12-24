@@ -3,7 +3,7 @@ const { getBrand } = require('../../data/brands');
 const { getProductDetails } = require('../../data/product-details');
 const imageGalleries = require('../../data/image-galleries');
 const openImages = require('../../data/open-images');
-const { compactImageSource } = require('../../utils/image-source');
+const { compactImageSource, isFandomImage, isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 const photos = require('../../utils/photos');
 const share = require('../../utils/share');
@@ -171,8 +171,17 @@ Page({
   preview(e){wx.previewImage({current:e.currentTarget.dataset.path,urls:this.data.photos});},
   selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true,coverPreviewReady:false});},
   // The 320 rendition (already cached from the catalogue or thumbnail strip) stands in while the 640 one loads.
-  coverPreviewLoaded(e){if(this.data.activeImage&&e.currentTarget.dataset.src===this.data.activeImage.thumbSrc)this.setData({coverPreviewReady:true});},
-  imageLoaded(e){if(this.data.activeImage&&(!e.currentTarget.dataset.src||e.currentTarget.dataset.src===this.data.activeImage.src))this.setData({imageLoading:false});},
+  coverPreviewLoaded(e){if(this.dropBlockedImages(e))return;if(this.data.activeImage&&e.currentTarget.dataset.src===this.data.activeImage.thumbSrc)this.setData({coverPreviewReady:true});},
+  imageLoaded(e){if(this.dropBlockedImages(e))return;if(this.data.activeImage&&(!e.currentTarget.dataset.src||e.currentTarget.dataset.src===this.data.activeImage.src))this.setData({imageLoading:false});},
+  // The host blocks all of its images alike, so drop them together instead of flashing through each one.
+  dropBlockedImages(e){
+    if(!isBlockedImage(e.currentTarget.dataset.src,e.detail))return false;
+    const gallery=this.data.gallery.filter(image=>!isFandomImage(image.src));
+    if(gallery.length===this.data.gallery.length)return true;
+    const activeImage=gallery[0]||null;
+    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:false});
+    return true;
+  },
   galleryError(e){
     const src=e.currentTarget.dataset.src||(this.data.gallery[Number(e.currentTarget.dataset.index)]||{}).src;
     if(!src||!this.data.gallery.some(image=>image.src===src))return;

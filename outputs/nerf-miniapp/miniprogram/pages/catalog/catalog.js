@@ -2,6 +2,7 @@ const { models } = require('../../data/unified-catalog');
 const { brands, getBrand } = require('../../data/brands');
 const referenceImages = require('../../data/image-covers');
 const catalog = require('../../core/multibrand-catalog');
+const { isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 const share = require('../../utils/share');
 
@@ -172,7 +173,7 @@ Page({
     if (!this.data.hasImageErrors) return;
     const changes = { hasImageErrors: false };
     for (const [id, state] of this.coverStates) {
-      if (!state.failed) continue;
+      if (!state.failed || state.blocked) continue;
       state.failed = false;
       state.attempt++;
       const path = this.coverPaths.get(id);
@@ -183,13 +184,19 @@ Page({
     }
     this.setData(changes);
   },
-  imageError(e) {
+  imageError(e) { this.dropCover(e, false); },
+  imageLoaded(e) {
+    const cover = referenceImages[e.currentTarget.dataset.id];
+    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(e, true);
+  },
+  // A blocked host refuses every request alike, so those covers offer no retry.
+  dropCover(e, blocked) {
     const { id, attempt } = e.currentTarget.dataset;
     const path = this.coverPaths.get(id);
     const state = this.coverStates.get(id);
     if (!path || (state && state.failed) || Number(attempt) !== (state ? state.attempt : 0)) return;
-    this.coverStates.set(id, { attempt: Number(attempt), failed: true });
-    this.setData({ [path + '.cover']: null, hasImageErrors: true });
+    this.coverStates.set(id, { attempt: Number(attempt), failed: true, blocked });
+    this.setData(Object.assign({ [path + '.cover']: null }, blocked ? {} : { hasImageErrors: true }));
   },
   onShareAppMessage() { return share.catalog(this.data.brand); },
   onShareTimeline() { return share.catalogTimeline(this.data.brand); },

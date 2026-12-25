@@ -253,7 +253,8 @@ async function moderate(event, openid) {
       const { data: target } = await targetRef.get();
       if (!target) fail('未能确认被举报内容的状态。');
       if (isReview && report.reportedText !== undefined && report.reportedText !== target.text) fail('评价已更新，请保留当前内容并处理旧举报。');
-      if (target.status === 'published') {
+      // An author can delete a reported review and post it again, so removal also covers a deleted one.
+      if (target.status === 'published' || (isReview && target.status === 'deleted')) {
         await targetRef.update({ data: { status: 'removed', removedAt: db.serverDate(), removedBy: openid } });
         if (isReply) await transaction.collection('community_posts').doc(target.postId).update({ data: { replyCount: command.inc(-1) } });
       }

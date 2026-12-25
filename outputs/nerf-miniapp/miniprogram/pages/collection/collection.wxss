@@ -25,10 +25,8 @@
 .overview .progress { height: 10rpx; margin-top: 10rpx; background: rgba(255,255,255,.22); }
 .overview .progress-fill { background: #81ceff; }
 .progress-fill.started { min-width: 3px; }
-.collection-page .version-fill { background: #ffad54; }
 .brand-breakdown { margin-top: 14rpx; }
 .brand-progress + .brand-progress { margin-top: 26rpx; }
-.series-variant { height: 8rpx; margin-top: 10rpx; }
 .completion-note { margin-top: 24rpx; }
 
 .collection-sets { margin-top: 22rpx; }

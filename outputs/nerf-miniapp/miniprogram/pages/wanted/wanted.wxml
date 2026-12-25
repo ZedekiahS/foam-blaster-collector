@@ -2,10 +2,10 @@
   <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
   <view wx:if="{{error}}" class="error">{{error}}</view>
   <block wx:if="{{ready}}">
-    <view class="row between"><view class="heading">目标版本</view><text class="small muted">{{entries.length}} 个</text></view>
+    <view class="row between"><view class="heading">想收型号</view><text class="small muted">{{entries.length}} 个</text></view>
     <view wx:if="{{!entries.length}}" class="card empty">
       <view class="heading">清单还是空的</view>
-      <view>在图鉴详情里选择版本，点「加入想收」。</view>
+      <view>在图鉴里打开型号，点「加入想收」。</view>
       <button class="primary section" bindtap="catalog">浏览图鉴</button>
     </view>
     <view wx:for="{{entries}}" wx:key="id" class="card wanted-card {{item.brandClass}}">
@@ -16,10 +16,10 @@
       <view class="variant-name">{{item.variantName}}</view>
       <view wx:if="{{item.productCode}}" class="small muted product-code">产品编号 {{item.productCode}}</view>
       <view class="row wanted-actions">
-        <button class="outline grow" data-id="{{item.id}}" bindtap="open">查看这个版本</button>
+        <button class="outline grow" data-id="{{item.id}}" bindtap="open">查看型号</button>
         <button class="link" data-id="{{item.id}}" bindtap="remove">取消想收</button>
       </view>
     </view>
-    <view class="footer-note">按版本单独记录 · 清单仅保存在当前设备</view>
+    <view class="footer-note">清单仅保存在当前设备</view>
   </block>
 </view>

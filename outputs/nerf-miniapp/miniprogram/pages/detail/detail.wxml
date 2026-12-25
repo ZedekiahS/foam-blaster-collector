@@ -1,5 +1,5 @@
-<view class="page detail-page {{brandClass}}">
-  <view class="error" wx:if="{{error}}">{{error}}</view>
+<view class="page detail-page {{brandClass}} {{error ? 'has-action-error' : ''}}">
+  <view class="error" wx:if="{{error && !model}}">{{error}}</view>
   <view class="error" wx:if="{{storageError}}">{{storageError}}</view>
   <block wx:if="{{model}}">
     <view class="product-hero">
@@ -56,11 +56,12 @@
         <view class="supporting-copy">按自己的使用感受打分，评分只保存在当前设备。</view>
         <view class="private-score-editor"><view class="section-heading"><text class="form-label">当前分数</text><view class="private-score-value">{{score}}<text> / 10</text></view></view><slider min="1" max="10" step="1" value="{{score}}" activeColor="#1753c3" backgroundColor="#dbe5f5" block-color="#1753c3" block-size="24" bindchange="score"/><view class="score-endpoints"><text>1 分</text><text>10 分</text></view></view>
         <button class="primary private-score-save" disabled="{{!canWrite}}" bindtap="savePrivateScore" hover-class="control-pressed">{{hasPrivateScore ? '更新我的评分' : '保存我的评分'}}</button>
-        <view class="fine-print private-score-note">评分不会上传，也不会向其他用户展示。</view>
+        <button wx:if="{{hasPrivateScore}}" class="link danger-link" disabled="{{!canWrite}}" bindtap="removePrivateScore" hover-class="control-pressed">删除我的评分</button>
+        <view class="fine-print private-score-note">保存评分会自动把这款加入“我的收藏”。评分不会上传，也不会向其他用户展示。</view>
       </view>
     </view>
 
 
-    <view wx:if="{{!formFocused}}" class="detail-action-bar"><view class="action-bar-inner"><button class="wanted-button {{wanted ? 'is-wanted' : ''}}" disabled="{{!canWrite || !selectedVariant}}" bindtap="toggleWanted" hover-class="control-pressed">{{wanted ? '已加入想收' : '加入想收'}}</button><button class="collection-button" disabled="{{!canWrite || photoBusy}}" loading="{{photoBusy}}" bindtap="collectionAction" hover-class="control-pressed">{{activeTab === 'collection' ? itemId ? '保存修改' : '保存收藏' : itemId ? '查看收藏' : '记入收藏'}}</button></view></view>
+    <view wx:if="{{!formFocused}}" class="detail-action-bar"><view wx:if="{{error}}" class="error action-error">{{error}}</view><view class="action-bar-inner"><button class="wanted-button {{wanted ? 'is-wanted' : ''}}" disabled="{{!canWrite || !selectedVariant}}" bindtap="toggleWanted" hover-class="control-pressed">{{wanted ? '已加入想收' : '加入想收'}}</button><button class="collection-button" disabled="{{!canWrite || photoBusy}}" loading="{{photoBusy}}" bindtap="collectionAction" hover-class="control-pressed">{{activeTab === 'collection' ? itemId ? '保存修改' : '保存收藏' : itemId ? '查看收藏' : '记入收藏'}}</button></view></view>
   </block>
 </view>

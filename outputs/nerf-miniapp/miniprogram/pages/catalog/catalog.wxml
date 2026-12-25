@@ -24,7 +24,7 @@
     <button wx:if="{{!focused && group.count > group.visibleCount}}" class="series-more" data-series="{{group.key}}" bindtap="series">查看 {{group.label}} 全部 {{group.count}} 款 ›</button>
   </view>
   <button wx:if="{{hasMore}}" class="catalog-more" bindtap="more">继续加载</button>
-  <view wx:if="{{!visibleCount}}" class="empty"><view class="heading">没找到匹配的型号</view><view>可以调整搜索词或筛选条件。</view><button class="outline section" bindtap="clear">清空搜索与筛选</button></view>
+  <view wx:if="{{!visibleCount}}" class="empty"><view class="heading">{{emptyState.title}}</view><view>{{emptyState.copy}}</view><button class="outline section" bindtap="clear">{{emptyState.action}}</button></view>
   <button class="link catalog-info" bindtap="about">数据、图片与备份说明</button>
   <view class="catalog-tabbar" aria-label="小程序底部导航">
     <button class="catalog-tab-item active" bindtap="home"><image src="/assets/tabbar/catalog-active.png" mode="aspectFit"/><text>图鉴</text></button>

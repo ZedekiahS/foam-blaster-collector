@@ -13,19 +13,14 @@
         <view class="row between"><text>已收型号</text><text><text class="completion-count">{{stats.modelCount}}</text> / {{modelTotal}}</text></view>
         <view class="progress"><view class="progress-fill {{stats.modelCount ? 'started' : ''}}" style="width: {{modelProgress}}%;"></view></view>
       </view>
-      <view class="completion-line">
-        <view class="row between"><text>已收版本</text><text><text class="completion-count">{{stats.variantCount}}</text> / {{variantTotal}}</text></view>
-        <view class="progress"><view class="progress-fill version-fill {{stats.variantCount ? 'started' : ''}}" style="width: {{variantProgress}}%;"></view></view>
-      </view>
     </view>
     <view wx:if="{{showBrands}}" class="brand-breakdown card">
       <view class="brand-progress {{item.className}}" wx:for="{{brandProgress}}" wx:key="id">
         <view class="brand-record-label">{{item.name}}</view>
-        <view class="row between wrap small"><text>型号 {{item.modelCount}} / {{item.modelTotal}}</text><text>版本 {{item.variantCount}} / {{item.variantTotal}}</text></view>
+        <view class="row between wrap small"><text>型号 {{item.modelCount}} / {{item.modelTotal}}</text></view>
         <view class="progress"><view class="progress-fill {{item.modelCount ? 'started' : ''}}" style="width: {{item.modelProgress}}%;"></view></view>
-        <view class="progress series-variant"><view class="progress-fill version-fill {{item.variantCount ? 'started' : ''}}" style="width: {{item.variantProgress}}%;"></view></view>
       </view>
-      <view class="small muted completion-note">每个型号和版本只计一次。实物总数按实际数量统计。</view>
+      <view class="small muted completion-note">每个型号只计一次。实物总数按实际数量统计。</view>
     </view>
     <view wx:if="{{stats.unknownCount > 0}}" class="notice">{{stats.unknownCount}} 把实物的版本待确认，已计入型号进度。</view>
 

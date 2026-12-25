@@ -10,8 +10,7 @@ function percent(value, total) {
 Page({
   data: {
     ready: false, showBrands: false, storageError: '', error: '', items: [], collectionSets: [], brandProgress: [], stats: {},
-    modelTotal: models.filter(model => model.projectileKind !== 'gel').length,
-    variantTotal: models.filter(model => model.projectileKind !== 'gel').reduce((total, model) => total + model.variants.length, 0)
+    modelTotal: models.filter(model => model.projectileKind !== 'gel').length
   },
   onShow() { this.refresh(); },
   refresh() {
@@ -24,7 +23,6 @@ Page({
       const snapshot = app.store.snapshot();
       const stats = app.store.stats();
       const ownedModelIds = new Set(snapshot.items.map(item => item.modelId));
-      const ownedVariantIds = new Set(snapshot.items.filter(item => item.variantId).map(item => item.variantId));
       const items = snapshot.items.map(item => {
         const model = models.find(entry => entry.id === item.modelId);
         if (!model) return null;
@@ -42,14 +40,11 @@ Page({
       }).filter(Boolean);
       const brandProgress = brands.map(brand => {
         const entries = models.filter(model => model.brandId === brand.id && model.projectileKind !== 'gel');
-        const variants = entries.reduce((all, model) => all.concat(model.variants), []);
         const modelCount = entries.filter(model => ownedModelIds.has(model.id)).length;
-        const variantCount = variants.filter(variant => ownedVariantIds.has(variant.id)).length;
         return {
           id: brand.id, name: brand.shortLabel, className: brand.className,
-          modelCount, modelTotal: entries.length, variantCount, variantTotal: variants.length,
-          modelProgress: percent(modelCount, entries.length),
-          variantProgress: percent(variantCount, variants.length)
+          modelCount, modelTotal: entries.length,
+          modelProgress: percent(modelCount, entries.length)
         };
       });
       const collectionSets = (snapshot.collectionSets || []).map(set => {
@@ -66,8 +61,7 @@ Page({
       });
       this.setData({
         ready: true, storageError: '', items, collectionSets, brandProgress, stats,
-        modelProgress: percent(stats.modelCount, this.data.modelTotal),
-        variantProgress: percent(stats.variantCount, this.data.variantTotal)
+        modelProgress: percent(stats.modelCount, this.data.modelTotal)
       });
     });
   },

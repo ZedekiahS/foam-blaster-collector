@@ -12,6 +12,13 @@ function run(page, action) {
   try { page.setData({ error: '' }); return action(); }
   catch (error) { page.setData({ error: error.message || '操作未保存，请重试。' }); return undefined; }
 }
+// WeChat asks before the back button discards a draft. A swipe back cannot be intercepted.
+function guardLeave(page, dirty) {
+  if (!!page.leaveGuarded === dirty) return;
+  page.leaveGuarded = dirty;
+  if (dirty && wx.enableAlertBeforeUnload) wx.enableAlertBeforeUnload({ message: '有内容还没有保存，确定要离开吗？' });
+  if (!dirty && wx.disableAlertBeforeUnload) wx.disableAlertBeforeUnload();
+}
 function state() { return getApp().store ? getApp().store.snapshot() : { items: [], wanted: [], reviews: [], collectionSets: [] }; }
 function collectionItems(snapshot) {
   return snapshot.items.concat(snapshot.wanted.map(id => {
@@ -37,4 +44,4 @@ function dateText(value) {
   const date=new Date(value), pad=n=>String(n).padStart(2,'0');
   return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+' '+pad(date.getHours())+':'+pad(date.getMinutes());
 }
-module.exports = { label, run, state, cards, collectionItems, openModel, dateText };
+module.exports = { label, run, guardLeave, state, cards, collectionItems, openModel, dateText };

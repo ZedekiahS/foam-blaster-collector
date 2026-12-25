@@ -5,6 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const { models, meta: unifiedMeta } = require('../miniprogram/data/unified-catalog');
 const { getProductDetails, detailCount } = require('../miniprogram/data/product-details');
 const { meta: directoryMeta } = require('../miniprogram/data/directory');
@@ -46,6 +47,8 @@ function harness(raw) {
     setStorageSync(key, value) { if (h.failWrites) throw new Error('storage full'); h.storage.set(key, clone(value)); h.writes++; },
     setNavigationBarTitle(options) { h.title = options.title; },
     showToast(options) { h.toasts.push(options); },
+    enableAlertBeforeUnload(options) { h.leaveMessage = options.message; },
+    disableAlertBeforeUnload() { h.leaveMessage = ''; },
     showModal(options) { options.success({ confirm: h.modalConfirm, cancel: !h.modalConfirm }); },
     navigateTo(options) { h.navigation = options.url; },
     navigateBack() { h.wentBack = true; },
@@ -728,4 +731,116 @@ test('详情页先用图鉴里已缓存的 320 封面占位，640 大图加载�
   const wxml = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
   assert.ok(wxml.includes('class="cover-preview" src="{{activeImage.thumbSrc}}"'), '占位图使用 320 缩略图');
   assert.ok(wxml.includes('imageLoading && !coverPreviewReady'), '占位图到了就不再显示加载圈');
+});
+
+test('弹窗按钮不超过微信允许的 4 个字，收藏集确认后可以删除', () => {
+  const pagesRoot = path.resolve(__dirname, '../miniprogram/pages');
+  for (const name of fs.readdirSync(pagesRoot)) {
+    const file = path.join(pagesRoot, name, name + '.js');
+    if (!fs.existsSync(file)) continue;
+    for (const match of fs.readFileSync(file, 'utf8').matchAll(/(?:confirmText|cancelText):\s*'([^']*)'/g)) assert.ok(match[1].length <= 4, name + '：' + match[1]);
+  }
+  const h = harness();
+  const set = h.app.store.saveCollectionSet({ name: '目标', targetDate: '', modelIds: [model.id] });
+  const view = page('collection-set', { id: set.id });
+  view.removeSet();
+  assert.deepEqual(h.app.store.snapshot().collectionSets, []);
+  assert.equal(h.wentBack, true);
+});
+
+test('未保存的收藏备注和收藏集修改在返回前提醒，保存后不再提醒', () => {
+  const h = harness();
+  const view = detail();
+  assert.ok(!h.leaveMessage);
+  view.input(event('note', '草稿'));
+  assert.match(h.leaveMessage, /还没有保存/);
+  view.input(event('note', ''));
+  assert.equal(h.leaveMessage, '');
+  view.input(event('note', '草稿'));
+  view.saveItem();
+  assert.equal(h.leaveMessage, '');
+  const set = page('collection-set');
+  set.nameInput({ detail: { value: '目标' } });
+  set.toggleModel(dataset({ id: model.id }));
+  assert.match(h.leaveMessage, /还没有保存/);
+  set.save();
+  assert.equal(h.leaveMessage, '');
+});
+
+test('保存失败的原因显示在操作按钮旁，修改输入后消失', () => {
+  harness();
+  const view = detail({ tab: 'collection' });
+  view.input(event('quantity', '0'));
+  view.saveItem();
+  assert.match(view.data.error, /正整数/);
+  view.input(event('quantity', '1'));
+  assert.equal(view.data.error, '');
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /class="detail-action-bar"><view wx:if="\{\{error\}\}"/);
+  const setMarkup = fs.readFileSync(require.resolve('../miniprogram/pages/collection-set/collection-set.wxml'), 'utf8');
+  assert.match(setMarkup, /class="error">\{\{error\}\}<\/view>\s*<button class="primary save-set"/);
+});
+
+test('筛选页只列出当前品牌有结果的选项，并显示正在使用的收藏状态', () => {
+  const h = harness();
+  const catalog = require('../miniprogram/core/multibrand-catalog');
+  for (const brand of ['nerf', 'dart-zone', 'xshot']) {
+    const view = page('filters', { brand });
+    assert.ok(view.data.groups.length);
+    view.data.groups.forEach(group => group.options.filter(option => option.value).forEach(option => {
+      const filters = { [group.key]: group.key === 'features' ? [option.value] : option.value };
+      assert.ok(catalog.filterBrandModels(models, brand, filters, '', { items: [], wanted: [] }).length, brand + ' ' + group.label + ' ' + option.label);
+    }));
+  }
+  h.app.filtersByBrand = { nerf: { collection: 'owned' } };
+  const view = page('filters', { brand: 'nerf' });
+  assert.equal(view.data.filters.collection, 'owned');
+  assert.equal(view.data.count, 0);
+  view.choose(dataset({ key: 'collection', value: '' }));
+  assert.equal(view.data.count, 731);
+});
+
+test('没有收藏时点已拥有说明尚未收藏，叠加条件时说明当前范围', () => {
+  const h = harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.quick(dataset({ key: 'collection', value: 'owned' }));
+  assert.equal(view.data.emptyState.title, '还没有收藏 NERF 型号');
+  saveItem(h);
+  view.updateQuery('没有这种型号');
+  assert.match(view.data.emptyState.copy, /已拥有/);
+  view.clear();
+  assert.equal(view.data.emptyState, null);
+});
+
+test('搜索不要求输入连字符，收藏集与图鉴使用相同的分词规则', () => {
+  harness();
+  const names = (brand, query) => {
+    const view = page('catalog', { brand });
+    view.updateQuery(query);
+    return view.data.resultCount;
+  };
+  assert.ok(names('nerf', 'longshot cs6') > 0);
+  assert.ok(names('nerf', 'maverick rev6') > 0);
+  assert.ok(names('nerf', 'elite 2.0') < 100, '小数点仍参与匹配');
+  const set = page('collection-set');
+  const search = value => { set.search({ detail: { value } }); return set.data.results.length; };
+  assert.ok(search('rapid strike') > 0);
+  assert.ok(search('longshot cs6') > 0);
+});
+
+test('私人评分说明会加入收藏，删除评分后保留收藏记录', () => {
+  const h = harness();
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /保存评分会自动把这款加入“我的收藏”/);
+  const view = detail();
+  view.score({ detail: { value: 6 } });
+  assert.match(h.leaveMessage, /还没有保存/);
+  view.savePrivateScore();
+  assert.equal(h.leaveMessage, '');
+  view.removePrivateScore();
+  assert.deepEqual(h.app.store.snapshot().reviews, []);
+  assert.equal(h.app.store.snapshot().items.length, 1);
+  assert.equal(view.data.hasPrivateScore, false);
+  assert.equal(view.data.score, 8);
+  assert.equal(h.leaveMessage, '');
 });

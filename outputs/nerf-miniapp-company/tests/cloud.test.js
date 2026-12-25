@@ -459,3 +459,31 @@ test('只改昵称时，旧表单里的头像不会重新送审', async () => {
   assert.equal(saved.pendingAvatarUrl, '');
   assert.equal(h.mediaChecks.length, 1);
 });
+
+test('作者删除评价后可以重新发布，管理员移除已删除的被举报评价后不能再发布', async () => {
+  const h = cloudHarness();
+  const save = { action: 'save', modelId: 'model-one', score: 6, text: '体验' };
+  await h.review(save);
+  const removed = await h.review({ action: 'delete', modelId: 'model-one' });
+  assert.equal(removed.count, 0);
+  assert.equal(removed.mine, null);
+  assert.equal(h.rows('reviews')[0].status, 'deleted');
+  assert.equal(h.rows('ownerships').length, 1);
+  assert.equal((await h.review(save)).mine.score, 6);
+  const author = h.openid;
+  h.openid = 'reporter';
+  await h.review({ action: 'delete', modelId: 'model-one' });
+  assert.equal(h.rows('reviews')[0].status, 'published', '只能删除自己的评价');
+  await h.review({ action: 'report', targetId: h.rows('reviews')[0]._id, reason: '内容不当' });
+  h.openid = author;
+  await h.review({ action: 'delete', modelId: 'model-one' });
+  await withAdmin('moderator', async () => {
+    h.openid = 'moderator';
+    const { reports } = await h.call({ action: 'moderationList' });
+    await h.call({ action: 'moderate', decision: 'remove', reportId: reports[0].id, targetType: 'review' });
+  });
+  h.openid = author;
+  await h.review({ action: 'delete', modelId: 'model-one' });
+  assert.equal(h.rows('reviews')[0].status, 'removed');
+  assert.match((await h.review(save)).error, /管理员移除/);
+});

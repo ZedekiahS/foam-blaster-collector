@@ -1,6 +1,7 @@
 'use strict';
 
 const { models } = require('../../data/unified-catalog');
+const { matchesText, searchTokens } = require('../../core/catalog');
 const ui = require('../../utils/ui');
 
 const mainModels = models.filter(model => model.projectileKind !== 'gel');
@@ -30,9 +31,17 @@ Page({
     const request = {};
     this.listRequest = request;
     this.setData({ loading: true, loadError: '', retryAppend: append });
-    return getApp().community.list({ scope, cursor }).then(result => {
+    // Coming back from a thread refreshes every page already open, so the list keeps its place.
+    const wanted = append ? 1 : this.pages || 1;
+    const read = (next, left, posts) => getApp().community.list({ scope, cursor: next }).then(result => {
+      const all = posts.concat(result.posts || []);
+      if (request === this.listRequest && left > 1 && result.nextCursor) return read(result.nextCursor, left - 1, all);
+      return Object.assign({}, result, { posts: all, pages: wanted - left + 1 });
+    });
+    return read(cursor, wanted, []).then(result => {
       if (request !== this.listRequest) return;
-      const incoming = (result.posts || []).map(postView);
+      this.pages = append ? (this.pages || 1) + 1 : result.pages;
+      const incoming = result.posts.map(postView);
       const allPosts = append ? this.data.allPosts.concat(incoming) : incoming;
       this.setData({ loading: false, available: result.available !== false, allPosts, posts: this.filtered(allPosts, scope), nextCursor: result.nextCursor || null });
     }).catch(error => {
@@ -49,6 +58,7 @@ Page({
   selectSection(e) {
     const active = e.currentTarget.dataset.section;
     if (!['all', 'mine'].includes(active)) return;
+    this.pages = 1;
     this.setData({ active, posts: this.filtered(this.data.allPosts, active), nextCursor: null, error: '' });
     return this.load();
   },
@@ -60,8 +70,8 @@ Page({
     const field = e.currentTarget.dataset.field;
     const value = e.detail.value;
     if (field === 'query') {
-      const query = String(value || '').trim().toLowerCase();
-      const matches = query ? mainModels.filter(model => [model.name, model.englishName, model.series].concat(model.aliases || []).join(' ').toLowerCase().includes(query)).slice(0, 6).map(model => ({ id: model.id, name: model.name, series: model.series })) : [];
+      const tokens = searchTokens(value);
+      const matches = tokens.length ? mainModels.filter(model => matchesText([model.name, model.englishName, model.series].concat(model.aliases || []), tokens)).slice(0, 6).map(model => ({ id: model.id, name: model.name, series: model.series })) : [];
       this.setData({ query: value, matches });
       return;
     }
@@ -94,6 +104,7 @@ Page({
     return service.publish({ ...draft, scope, requestId: this.pendingPost.requestId }).then(result => {
       this.pendingPost = null;
       this.listRequest = null;
+      this.pages = 1;
       const allPosts = (result.posts || []).map(postView);
       this.setData({
         loading: false, loadError: '', nextCursor: result.nextCursor || null,

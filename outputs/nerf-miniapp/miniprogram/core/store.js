@@ -277,6 +277,15 @@ function createStore(storageAdapter, catalogModels) {
     });
   }
 
+  function removeReview(id) {
+    requireValue(validId(id), '评分记录 ID 无效。');
+    if (!state.reviews.some(function (review) { return review.id === id; })) return false;
+    return change(function (next) {
+      next.reviews = next.reviews.filter(function (review) { return review.id !== id; });
+      return true;
+    });
+  }
+
   function addReply(reviewId, text) {
     requireValue(validId(reviewId) && state.reviews.some(function (review) { return review.id === reviewId; }), '体验记录不存在。');
     requireValue(typeof text === 'string' && text.trim().length > 0, '回复不能为空。');
@@ -373,7 +382,7 @@ function createStore(storageAdapter, catalogModels) {
     });
   }
 
-  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup: restoreBackup };
+  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, removeReview: removeReview, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup: restoreBackup };
 }
 
 // Aggregate one variant only. A later current record replaces the same user's old vote.

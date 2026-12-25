@@ -34,6 +34,28 @@ function matchesYear(actual, selected) {
   return false;
 }
 
+// People type "cs6" or "rev6" for CS-6 and REV-6, so hyphens and apostrophes never decide a match.
+function withoutHyphens(value) {
+  return value.replace(/[-\u2010-\u2015'\u2019]/g, '');
+}
+
+function searchTokens(query) {
+  return text(query).split(/\s+/).filter(Boolean);
+}
+
+function matchesText(words, tokens) {
+  if (!tokens.length) return true;
+  const haystack = text(words.join(' '));
+  let plain;
+  return tokens.every(function (token) {
+    if (haystack.includes(token)) return true;
+    const plainToken = withoutHyphens(token);
+    if (!plainToken) return false;
+    if (plain === undefined) plain = withoutHyphens(haystack);
+    return plain.includes(plainToken);
+  });
+}
+
 function facetText(key, value) {
   const known = labels[key] || {};
   return text(value) + ' ' + text(known[value == null ? 'unknown' : value]);
@@ -62,8 +84,7 @@ function matchesQuery(model, variant, unit, mode, tokens) {
     modeKeys.forEach(function (key) { words.push(facetText(key, mode[key])); });
     (mode.features || []).forEach(function (feature) { words.push(facetText('features', feature)); });
   }
-  const haystack = text(words.join(' '));
-  return tokens.every(function (token) { return haystack.includes(token); });
+  return matchesText(words, tokens);
 }
 
 /**
@@ -78,7 +99,7 @@ function matchesQuery(model, variant, unit, mode, tokens) {
 function filterModels(models, filters, collectionItems) {
   filters = filters || {};
   collectionItems = collectionItems || [];
-  const tokens = text(filters.q).trim().split(/\s+/).filter(Boolean);
+  const tokens = searchTokens(filters.q);
   const features = Array.isArray(filters.features) ? filters.features.filter(Boolean)
     : filters.features ? [filters.features] : [];
   const hasModeFilters = features.length > 0 || modeKeys.some(function (key) {
@@ -138,4 +159,4 @@ function filterModels(models, filters, collectionItems) {
   });
 }
 
-module.exports = { filterModels };
+module.exports = { filterModels, matchesText, searchTokens };

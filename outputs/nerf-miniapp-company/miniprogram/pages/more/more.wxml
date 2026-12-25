@@ -2,7 +2,7 @@
   <view class="more-heading row between"><view class="heading">收藏工具</view><text class="small muted">{{ownedCount}} 条收藏记录</text></view>
   <view wx:if="{{storageError}}" class="error">{{storageError}}</view>
   <button class="tool-card wanted-tool" bindtap="wanted">
-    <view class="tool-icon heart-icon"><image class="tool-icon-image" src="/assets/tabbar/wanted.png" mode="aspectFit" aria-label="想收清单"/></view><view class="tool-copy"><view class="tool-title">想收清单</view><view class="tool-note">按版本查看收藏目标</view></view><view class="tool-side"><text class="tool-count">{{wantedCount}}</text><text>›</text></view>
+    <view class="tool-icon heart-icon"><image class="tool-icon-image" src="/assets/tabbar/wanted.png" mode="aspectFit" aria-label="想收清单"/></view><view class="tool-copy"><view class="tool-title">想收清单</view><view class="tool-note">查看想收的型号</view></view><view class="tool-side"><text class="tool-count">{{wantedCount}}</text><text>›</text></view>
   </button>
   <button class="tool-card recognition-tool is-coming" bindtap="recognize" aria-label="拍照识别，即将开放">
     <view class="tool-icon scan-icon"><view></view></view><view class="tool-copy"><view class="tool-title">拍照识别</view><view class="tool-note">拍照查找图鉴条目</view></view><view class="tool-side"><text class="beta">即将开放</text></view>

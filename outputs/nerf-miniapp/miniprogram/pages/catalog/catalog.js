@@ -15,6 +15,20 @@ function countFilters(filters) {
   return Object.keys(filters || {}).reduce((total, key) => total + (Array.isArray(filters[key]) ? filters[key].length : filters[key] && filters[key] !== 'all' ? 1 : 0), 0);
 }
 
+// An empty "owned" or "wanted" list usually means nothing is recorded yet, not a bad search.
+function emptyState(brand, filters, snapshot) {
+  const owned = filters.collection === 'owned';
+  if (owned || filters.collection === 'wanted') {
+    const status = owned ? '已拥有' : '想收';
+    if (!catalog.filterBrandModels(models, brand.id, { collection: filters.collection }, '', snapshot).length) return {
+      title: owned ? '还没有收藏 ' + brand.shortLabel + ' 型号' : '还没有想收的 ' + brand.shortLabel + ' 型号',
+      copy: '打开一个型号，点「' + (owned ? '记入收藏' : '加入想收') + '」后会显示在这里。', action: '查看全部型号'
+    };
+    return { title: '没找到匹配的型号', copy: '现在只显示「' + status + '」的型号，可以清空条件再试。', action: '清空搜索与筛选' };
+  }
+  return { title: '没找到匹配的型号', copy: '可以调整搜索词或筛选条件。', action: '清空搜索与筛选' };
+}
+
 function coverFor(model) {
   return referenceImages[model.id] || null;
 }
@@ -41,7 +55,7 @@ function card(model, snapshot) {
 Page({
   data: {
     brand: getBrand('nerf'), brands, query: '', filters: {}, visibleCount: 0, groups: [], hasImageErrors: false, sortKey: 'series',
-    filterCount: 0, resultCount: 0, storageError: '',
+    filterCount: 0, resultCount: 0, storageError: '', emptyState: null,
     activeSeries: '', activeSeriesLabel: '', focused: false, hasMore: false,
     collectionOptions: [{ value: 'all', label: '全部' }, { value: 'missing', label: '未拥有' }, { value: 'owned', label: '已拥有' }, { value: 'wanted', label: '想收' }]
   },
@@ -101,6 +115,7 @@ Page({
     this.setData({
       filters, groups: visibleGroups, visibleCount: visibleModels.length, resultCount: scoped.length,
       storageError: app.storageError || '', filterCount: countFilters(filters), focused,
+      emptyState: visibleModels.length ? null : emptyState(this.data.brand, filters, snapshot),
       activeSeriesLabel, hasMore: focused ? visibleModels.length < scoped.length : visibleBaseGroups.length < fullGroups.length
     });
     wx.setNavigationBarTitle({ title: this.data.brand.label });

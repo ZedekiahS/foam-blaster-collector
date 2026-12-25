@@ -1,5 +1,5 @@
-<view class="page detail-page {{brandClass}}">
-  <view class="error" wx:if="{{error}}">{{error}}</view>
+<view class="page detail-page {{brandClass}} {{error ? 'has-action-error' : ''}}">
+  <view class="error" wx:if="{{error && !model}}">{{error}}</view>
   <view class="error" wx:if="{{storageError}}">{{storageError}}</view>
   <block wx:if="{{model}}">
     <view class="product-hero">
@@ -58,18 +58,19 @@
         <view class="public-score" wx:if="{{publicCount}}"><view class="public-average">{{publicAverage}}<text> / 10</text></view><view class="supporting-copy">来自玩家公开体验</view></view>
         <view wx:elif="{{publicState === 'loading'}}" class="empty-copy">正在加载玩家评分…</view>
         <view wx:elif="{{publicState === 'ready'}}" class="empty-copy">还没有玩家评分，来写第一条。</view>
-        <view wx:else class="empty-copy">暂时无法加载玩家评分，请稍后重试。</view>
+        <block wx:else><view class="empty-copy">暂时无法加载玩家评分，请稍后重试。</view><button class="link" bindtap="loadPublicReviews" hover-class="control-pressed">重新加载</button></block>
 
         <view class="score-editor"><view class="section-heading"><text class="form-label">{{review ? '更新我的评分' : '我给它几分？'}}</text><view class="score-value">{{score}}<text> / 10</text></view></view><slider disabled="{{publishing}}" min="1" max="10" step="1" value="{{score}}" activeColor="#1753c3" backgroundColor="#dbe5f5" block-color="#1753c3" block-size="24" bindchange="score"/><view class="score-endpoints"><text>1 分 · 不满意</text><text>10 分 · 很喜欢</text></view></view>
         <label class="form-label" for="review-text">使用体验</label>
         <textarea disabled="{{publishing}}" id="review-text" class="textarea detail-textarea" value="{{reviewText}}" data-field="reviewText" bindinput="input" bindfocus="formFocus" bindblur="formBlur" maxlength="600" placeholder="上手感受、玩法、优点和遇到的问题…" cursor-spacing="28"/>
         <view class="fine-print field-hint">发布评分会自动把这款加入“我的收藏”。体验会公开给其他玩家。</view>
-        <button class="primary form-submit" loading="{{publishing}}" disabled="{{!canWrite || publishing}}" bindtap="saveReview" hover-class="control-pressed">{{review ? '更新评分与体验' : '发布评分与体验'}}</button>
+        <button class="primary form-submit" loading="{{publishing}}" disabled="{{!canWrite || publishing || removing}}" bindtap="saveReview" hover-class="control-pressed">{{review ? '更新评分与体验' : '发布评分与体验'}}</button>
+        <button wx:if="{{review || publicMine}}" class="link danger-link" loading="{{removing}}" disabled="{{publishing || removing}}" bindtap="removeReview" hover-class="control-pressed">删除我的评价</button>
 
         <view wx:if="{{publicComments.length}}" class="public-comments"><view class="subsection-title">玩家体验</view><view wx:for="{{publicComments}}" wx:key="id" class="public-comment"><view class="comment-heading"><text>{{item.mine ? '我的评价' : '玩家评价'}}</text><text class="comment-score">{{item.score}} / 10</text></view><view class="review-text">{{item.text}}</view><button wx:if="{{!item.mine}}" size="mini" data-id="{{item.id}}" bindtap="reportReview">举报</button><view wx:if="{{item.date}}" class="history-date">{{item.date}}</view></view></view>
       </view>
     </view>
 
-    <view wx:if="{{!formFocused}}" class="detail-action-bar"><view class="action-bar-inner"><button class="wanted-button {{wanted ? 'is-wanted' : ''}}" disabled="{{!canWrite || !selectedVariant}}" bindtap="toggleWanted" hover-class="control-pressed">{{wanted ? '已加入想收' : '加入想收'}}</button><button class="collection-button" disabled="{{!canWrite || photoBusy}}" loading="{{photoBusy}}" bindtap="collectionAction" hover-class="control-pressed">{{activeTab === 'collection' ? itemId ? '保存修改' : '保存收藏' : itemId ? '查看收藏' : '记入收藏'}}</button></view></view>
+    <view wx:if="{{!formFocused}}" class="detail-action-bar"><view wx:if="{{error}}" class="error action-error">{{error}}</view><view class="action-bar-inner"><button class="wanted-button {{wanted ? 'is-wanted' : ''}}" disabled="{{!canWrite || !selectedVariant}}" bindtap="toggleWanted" hover-class="control-pressed">{{wanted ? '已加入想收' : '加入想收'}}</button><button class="collection-button" disabled="{{!canWrite || photoBusy}}" loading="{{photoBusy}}" bindtap="collectionAction" hover-class="control-pressed">{{activeTab === 'collection' ? itemId ? '保存修改' : '保存收藏' : itemId ? '查看收藏' : '记入收藏'}}</button></view></view>
   </block>
 </view>

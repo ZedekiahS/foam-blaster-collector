@@ -6,13 +6,24 @@ const ui = require('../../utils/ui');
 
 const KIND_LABELS = { dart: '软镖', round: '球形弹', missile: '泡棉火箭', arrow: '泡棉箭', disc: '飞盘', gel: '凝胶弹' };
 
+const COLLECTION_OPTIONS = [{ value: '', label: '全部' }, { value: 'missing', label: '未拥有' }, { value: 'owned', label: '已拥有' }, { value: 'wanted', label: '想收' }];
+const HIDDEN_FACETS = new Set(['series', 'ammo', 'year']);
+
+// Offer only the options that at least one model of this brand can match, and no group that is all unknown.
+function usableFacets(brandModels, brandId) {
+  return facets.filter(facet => !HIDDEN_FACETS.has(facet.key)).map(facet => ({
+    key: facet.key, label: facet.label,
+    options: facet.options.filter(option => option.value && catalog.filterBrandModels(brandModels, brandId, { [facet.key]: option.value }, '').length)
+  })).filter(facet => facet.options.some(option => option.value !== 'unknown'));
+}
+
 Page({
-  data: { brand: getBrand('nerf'), groups: [], count: 0, yearOptions: ['全部年份'], yearIndex: 0, seriesOptions: ['全部系列'], seriesIndex: 0, projectileOptions: [] },
+  data: { collectionOptions: COLLECTION_OPTIONS,  brand: getBrand('nerf'), groups: [], count: 0, yearOptions: ['全部年份'], yearIndex: 0, seriesOptions: ['全部系列'], seriesIndex: 0, projectileOptions: [] },
   onLoad(options) {
     this.brandId = options.brand || getApp().activeBrand || 'nerf';
     getApp().activeBrand = this.brandId;
     const brandModels = models.filter(model => model.brandId === this.brandId && model.projectileKind !== 'gel');
-    this.brandModels = brandModels;
+    this.facets = usableFacets(brandModels, this.brandId);
     const yearOptions = ['全部年份'].concat(catalog.distinct(brandModels, 'releaseYear').sort((a, b) => b - a).map(String));
     const seriesOptions = ['全部系列'].concat(catalog.distinct(brandModels, 'series').sort((a, b) => String(a).localeCompare(String(b))));
     const app = getApp();
@@ -26,11 +37,10 @@ Page({
     this.refresh();
   },
   refresh() {
-    const ignored = new Set(['series', 'ammo', 'year']);
-    const groups = facets.filter(facet => !ignored.has(facet.key)).map(facet => ({
+    const groups = this.facets.map(facet => ({
       key: facet.key,
       label: facet.label,
-      options: [{ value: '', label: '不限' }].concat(facet.options.filter(option => option.value !== '')).map(option => Object.assign({}, option, {
+      options: [{ value: '', label: '不限' }].concat(facet.options).map(option => Object.assign({}, option, {
         active: facet.key === 'features' ? option.value ? (this.draft.features || []).includes(option.value) : !(this.draft.features || []).length : (this.draft[facet.key] || '') === option.value
       }))
     }));

@@ -68,6 +68,12 @@ function previewAdapter() {
       write(records);
       return Promise.resolve(result(input.modelId));
     },
+    remove(input) {
+      const records = read();
+      delete records[input.modelId];
+      write(records);
+      return Promise.resolve(result(input.modelId));
+    },
     report() { return Promise.resolve({ ok: true }); }
   };
 }
@@ -83,6 +89,9 @@ function cloudAdapter() {
     save(input) {
       return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'save', modelId: input.modelId, score: input.score, text: input.text } }).then(checked).then(normalize).catch(cloudFailure('评分发布失败，请稍后重试。'));
     },
+    remove(input) {
+      return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'delete', modelId: input.modelId } }).then(checked).then(normalize).catch(cloudFailure('评价删除失败，请稍后重试。'));
+    },
     report(input) {
       return wx.cloud.callFunction({ name: 'publicReviews', data: { action: 'report', targetId: input.id, reason: input.reason || '内容不当' } }).then(checked).then(response => response.result || response).catch(cloudFailure('举报提交失败，请稍后重试。'));
     }
@@ -91,7 +100,7 @@ function cloudAdapter() {
 
 function unavailableAdapter() {
   const empty = { available: false, average: null, count: 0, comments: [], mine: null };
-  return { list() { return Promise.resolve(empty); }, feed() { return Promise.resolve({ available: false, posts: [] }); }, save() { return Promise.reject(new Error('公开评分服务暂时不可用，请稍后重试。')); }, report() { return Promise.reject(new Error('举报服务暂时不可用，请稍后重试。')); } };
+  return { list() { return Promise.resolve(empty); }, feed() { return Promise.resolve({ available: false, posts: [] }); }, save() { return Promise.reject(new Error('公开评分服务暂时不可用，请稍后重试。')); }, remove() { return Promise.reject(new Error('公开评分服务暂时不可用，请稍后重试。')); }, report() { return Promise.reject(new Error('举报服务暂时不可用，请稍后重试。')); } };
 }
 
 function createPublicReviews() {

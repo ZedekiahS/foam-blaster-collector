@@ -75,6 +75,16 @@ async function checkText(content, openid) {
   if (!response || !response.result || response.result.suggest !== 'pass') fail('体验内容未通过安全检查，请修改后重试。');
 }
 
+// The author may publish again later; a review an administrator removed stays removed.
+async function remove(modelId, reviewId) {
+  await db.runTransaction(async transaction => {
+    const ref = transaction.collection('reviews').doc(reviewId);
+    const own = await ref.get();
+    if (own && own.data && own.data.status === 'published') await ref.update({ data: { status: 'deleted', deletedAt: db.serverDate() } });
+  });
+  return list(modelId, reviewId);
+}
+
 async function dispatch(event) {
   const context = cloud.getWXContext();
   if (!context.OPENID) fail('无法识别当前用户。');
@@ -84,6 +94,7 @@ async function dispatch(event) {
   if (!validModelId(modelId)) fail('型号无效。');
   const reviewId = recordId('review', context.OPENID, modelId);
   if (event.action === 'list') return list(modelId, reviewId);
+  if (event.action === 'delete') return remove(modelId, reviewId);
   if (event.action !== 'save') fail('不支持的操作。');
   const score = Number(event.score);
   const text = String(event.text || '').trim();

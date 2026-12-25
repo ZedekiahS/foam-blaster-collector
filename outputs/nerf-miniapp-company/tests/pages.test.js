@@ -5,6 +5,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const { models, meta: unifiedMeta } = require('../miniprogram/data/unified-catalog');
 const { getProductDetails, detailCount } = require('../miniprogram/data/product-details');
 const { meta: directoryMeta } = require('../miniprogram/data/directory');
@@ -46,6 +47,8 @@ function harness(raw) {
     setStorageSync(key, value) { if (h.failWrites) throw new Error('storage full'); h.storage.set(key, clone(value)); h.writes++; },
     setNavigationBarTitle(options) { h.title = options.title; },
     showToast(options) { h.toasts.push(options); },
+    enableAlertBeforeUnload(options) { h.leaveMessage = options.message; },
+    disableAlertBeforeUnload() { h.leaveMessage = ''; },
     showModal(options) { options.success({ confirm: h.modalConfirm, cancel: !h.modalConfirm }); },
     navigateTo(options) { h.navigation = options.url; },
     navigateBack() { h.wentBack = true; },
@@ -105,6 +108,7 @@ function harness(raw) {
         }
         if (data.action === 'feed') return Promise.resolve({ result: { available: true, posts: Array.from(h.cloudReviews.entries()).map(([modelId, record]) => Object.assign({ modelId }, record)) } });
         if (data.action === 'report') return Promise.resolve({ result: { ok: true } });
+        if (data.action === 'delete') h.cloudReviews.delete(data.modelId);
         if (data.action === 'save') h.cloudReviews.set(data.modelId, { id: 'mine-' + data.modelId, score: data.score, text: data.text, date: new Date().toISOString(), mine: true });
         const record = h.cloudReviews.get(data.modelId);
         return Promise.resolve({ result: { available: true, average: record ? record.score : null, count: record ? 1 : 0, comments: record ? [record] : [], mine: record || null } });
@@ -1110,4 +1114,161 @@ test('详情页先用图鉴里已缓存的 320 封面占位，640 大图加载�
   const wxml = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
   assert.ok(wxml.includes('class="cover-preview" src="{{activeImage.thumbSrc}}"'), '占位图使用 320 缩略图');
   assert.ok(wxml.includes('imageLoading && !coverPreviewReady'), '占位图到了就不再显示加载圈');
+});
+
+test('弹窗按钮不超过微信允许的 4 个字，收藏集确认后可以删除', () => {
+  const pagesRoot = path.resolve(__dirname, '../miniprogram/pages');
+  for (const name of fs.readdirSync(pagesRoot)) {
+    const file = path.join(pagesRoot, name, name + '.js');
+    if (!fs.existsSync(file)) continue;
+    for (const match of fs.readFileSync(file, 'utf8').matchAll(/(?:confirmText|cancelText):\s*'([^']*)'/g)) assert.ok(match[1].length <= 4, name + '：' + match[1]);
+  }
+  const h = harness();
+  const set = h.app.store.saveCollectionSet({ name: '目标', targetDate: '', modelIds: [model.id] });
+  const view = page('collection-set', { id: set.id });
+  view.removeSet();
+  assert.deepEqual(h.app.store.snapshot().collectionSets, []);
+  assert.equal(h.wentBack, true);
+});
+
+test('未保存的收藏备注和收藏集修改在返回前提醒，保存后不再提醒', () => {
+  const h = harness();
+  const view = detail();
+  assert.ok(!h.leaveMessage);
+  view.input(event('note', '草稿'));
+  assert.match(h.leaveMessage, /还没有保存/);
+  view.input(event('note', ''));
+  assert.equal(h.leaveMessage, '');
+  view.input(event('note', '草稿'));
+  view.saveItem();
+  assert.equal(h.leaveMessage, '');
+  const set = page('collection-set');
+  set.nameInput({ detail: { value: '目标' } });
+  set.toggleModel(dataset({ id: model.id }));
+  assert.match(h.leaveMessage, /还没有保存/);
+  set.save();
+  assert.equal(h.leaveMessage, '');
+});
+
+test('保存失败的原因显示在操作按钮旁，修改输入后消失', () => {
+  harness();
+  const view = detail({ tab: 'collection' });
+  view.input(event('quantity', '0'));
+  view.saveItem();
+  assert.match(view.data.error, /正整数/);
+  view.input(event('quantity', '1'));
+  assert.equal(view.data.error, '');
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /class="detail-action-bar"><view wx:if="\{\{error\}\}"/);
+  const setMarkup = fs.readFileSync(require.resolve('../miniprogram/pages/collection-set/collection-set.wxml'), 'utf8');
+  assert.match(setMarkup, /class="error">\{\{error\}\}<\/view>\s*<button class="primary save-set"/);
+});
+
+test('筛选页只列出当前品牌有结果的选项，并显示正在使用的收藏状态', () => {
+  const h = harness();
+  const catalog = require('../miniprogram/core/multibrand-catalog');
+  for (const brand of ['nerf', 'dart-zone', 'xshot']) {
+    const view = page('filters', { brand });
+    assert.ok(view.data.groups.length);
+    view.data.groups.forEach(group => group.options.filter(option => option.value).forEach(option => {
+      const filters = { [group.key]: group.key === 'features' ? [option.value] : option.value };
+      assert.ok(catalog.filterBrandModels(models, brand, filters, '', { items: [], wanted: [] }).length, brand + ' ' + group.label + ' ' + option.label);
+    }));
+  }
+  h.app.filtersByBrand = { nerf: { collection: 'owned' } };
+  const view = page('filters', { brand: 'nerf' });
+  assert.equal(view.data.filters.collection, 'owned');
+  assert.equal(view.data.count, 0);
+  view.choose(dataset({ key: 'collection', value: '' }));
+  assert.equal(view.data.count, 731);
+});
+
+test('没有收藏时点已拥有说明尚未收藏，叠加条件时说明当前范围', () => {
+  const h = harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.quick(dataset({ key: 'collection', value: 'owned' }));
+  assert.equal(view.data.emptyState.title, '还没有收藏 NERF 型号');
+  saveItem(h);
+  view.updateQuery('没有这种型号');
+  assert.match(view.data.emptyState.copy, /已拥有/);
+  view.clear();
+  assert.equal(view.data.emptyState, null);
+});
+
+test('搜索不要求输入连字符，收藏集与图鉴使用相同的分词规则', () => {
+  harness();
+  const names = (brand, query) => {
+    const view = page('catalog', { brand });
+    view.updateQuery(query);
+    return view.data.resultCount;
+  };
+  assert.ok(names('nerf', 'longshot cs6') > 0);
+  assert.ok(names('nerf', 'maverick rev6') > 0);
+  assert.ok(names('nerf', 'elite 2.0') < 100, '小数点仍参与匹配');
+  const set = page('collection-set');
+  const search = value => { set.search({ detail: { value } }); return set.data.results.length; };
+  assert.ok(search('rapid strike') > 0);
+  assert.ok(search('longshot cs6') > 0);
+});
+
+test('作者可以删除自己的公开评价，收藏记录保留，删除失败时不改动本机评分', async () => {
+  const h = harness();
+  const view = detail();
+  view.score({ detail: { value: 6 } });
+  view.input(event('reviewText', '体验'));
+  await view.saveReview();
+  assert.equal(h.leaveMessage, '');
+  assert.equal(view.data.publicMine.score, 6);
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const remove = h.app.publicReviews.remove;
+  h.app.publicReviews.remove = async () => { throw new Error('评价删除失败，请稍后重试。'); };
+  view.removeReview();
+  await settle();
+  assert.equal(view.data.error, '评价删除失败，请稍后重试。');
+  assert.equal(h.app.store.snapshot().reviews.length, 1);
+  h.app.publicReviews.remove = remove;
+  view.removeReview();
+  await settle();
+  assert.equal(h.cloudReviews.size, 0);
+  assert.equal(view.data.publicMine, null);
+  assert.equal(view.data.removing, false);
+  assert.deepEqual(h.app.store.snapshot().reviews, []);
+  assert.equal(h.app.store.snapshot().items.length, 1);
+  assert.equal(h.toasts.at(-1).title, '评价已删除');
+});
+
+test('玩家评分加载失败可以原地重试', async () => {
+  const h = harness();
+  const list = h.app.publicReviews.list;
+  h.app.publicReviews.list = async () => { throw new Error('网络中断'); };
+  const view = detail();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(view.data.publicState, 'error');
+  h.app.publicReviews.list = list;
+  await view.loadPublicReviews();
+  assert.equal(view.data.publicState, 'ready');
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /bindtap="loadPublicReviews"/);
+});
+
+test('从帖子返回时刷新已翻开的每一页，切换范围后回到第一页', async () => {
+  const h = harness();
+  const forum = page('forum');
+  const calls = [];
+  h.app.community.list = async ({ scope, cursor }) => {
+    calls.push(cursor);
+    const index = cursor ? cursor.index : 0;
+    return { available: true, posts: [{ id: 'post-' + index, mine: true }], nextCursor: index < 3 ? { index: index + 1 } : null };
+  };
+  await forum.load();
+  await forum.loadMore();
+  await forum.loadMore();
+  calls.length = 0;
+  await forum.load();
+  assert.equal(calls.length, 3);
+  assert.deepEqual(forum.data.posts.map(post => post.id), ['post-0', 'post-1', 'post-2']);
+  assert.deepEqual(forum.data.nextCursor, { index: 3 });
+  calls.length = 0;
+  await forum.selectSection(dataset({ section: 'mine' }));
+  assert.equal(calls.length, 1);
 });

@@ -1,16 +1,17 @@
 const { models } = require('../../data/unified-catalog');
 const { getBrand } = require('../../data/brands');
 const referenceImages = require('../../data/image-covers');
+const { matchesText, searchTokens } = require('../../core/catalog');
 const { isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 
 const SEARCH_LIMIT = 16;
 
-function searchable(model) {
+function searchWords(model) {
   return [model.name, model.englishName, model.series]
     .concat(model.aliases || [])
     .concat((model.variants || []).flatMap(variant => [variant.name, variant.productCode]))
-    .filter(Boolean).join(' ').toLowerCase();
+    .filter(Boolean);
 }
 
 function modelView(model, ownedIds) {
@@ -51,8 +52,14 @@ Page({
     }
     this.selectedIds = set ? set.modelIds.slice() : [];
     this.setData({ ready: true, setId: this.setId, name: set ? set.name : '', targetDate: set ? set.targetDate : '', today });
+    this.savedDraft = this.draftKey();
     this.refreshSelected();
     wx.setNavigationBarTitle({ title: set ? set.name : '新建收藏集' });
+  },
+  draftKey() { return JSON.stringify([this.data.name, this.data.targetDate, this.selectedIds]); },
+  draftChanged() {
+    if (this.data.error) this.setData({ error: '' });
+    ui.guardLeave(this, this.draftKey() !== this.savedDraft);
   },
   onShow() { if (this.data.ready) this.refreshSelected(); },
   refreshSelected() {
@@ -81,30 +88,32 @@ Page({
     if (index >= 0) this.setData(Object.assign({ ['selected[' + index + '].cover']: null }, blocked ? {} : { hasImageErrors: true }));
   },
   refreshResults() {
-    const query = this.data.query.trim().toLowerCase();
-    if (!query) { this.setData({ results: [] }); return; }
+    const tokens = searchTokens(this.data.query);
+    if (!tokens.length) { this.setData({ results: [] }); return; }
     const selected = new Set(this.selectedIds);
-    const results = models.filter(model => model.projectileKind !== 'gel' && searchable(model).includes(query)).slice(0, SEARCH_LIMIT).map(model => {
+    const results = models.filter(model => model.projectileKind !== 'gel' && matchesText(searchWords(model), tokens)).slice(0, SEARCH_LIMIT).map(model => {
       const brand = getBrand(model.brandId);
       return { id: model.id, name: model.name, englishName: model.englishName && model.englishName !== model.name ? model.englishName : '', series: model.series, brandLabel: brand.shortLabel, selected: selected.has(model.id) };
     });
     this.setData({ results });
   },
-  nameInput(e) { this.setData({ name: e.detail.value }); },
+  nameInput(e) { this.setData({ name: e.detail.value }); this.draftChanged(); },
   search(e) { this.setData({ query: e.detail.value }); this.refreshResults(); },
-  dateChange(e) { this.setData({ targetDate: e.detail.value }); },
-  clearDate() { this.setData({ targetDate: '' }); },
+  dateChange(e) { this.setData({ targetDate: e.detail.value }); this.draftChanged(); },
+  clearDate() { this.setData({ targetDate: '' }); this.draftChanged(); },
   toggleModel(e) {
     const id = e.currentTarget.dataset.id;
     if (!models.some(model => model.id === id)) return;
     const index = this.selectedIds.indexOf(id);
     if (index >= 0) this.selectedIds.splice(index, 1); else this.selectedIds.push(id);
     this.refreshSelected();
+    this.draftChanged();
   },
   removeModel(e) {
     const id = e.currentTarget.dataset.id;
     this.selectedIds = this.selectedIds.filter(modelId => modelId !== id);
     this.refreshSelected();
+    this.draftChanged();
   },
   openModel(e) {
     const id = e.currentTarget.dataset.id;
@@ -119,6 +128,8 @@ Page({
       const set = getApp().store.saveCollectionSet({ id: this.setId || undefined, name: this.data.name, targetDate: this.data.targetDate, modelIds: this.selectedIds });
       this.setId = set.id;
       this.setData({ setId: set.id, name: set.name, saving: false });
+      this.savedDraft = this.draftKey();
+      this.draftChanged();
       wx.setNavigationBarTitle({ title: set.name });
       wx.showToast({ title: '收藏集已保存', icon: 'success' });
     } catch (error) {
@@ -130,12 +141,13 @@ Page({
     wx.showModal({
       title: '删除这个收藏集？',
       content: '只删除目标清单，不会删除已经收藏的实物记录。',
-      confirmText: '删除收藏集',
+      confirmText: '确认删除',
       confirmColor: '#ab2424',
       success: result => {
         if (!result.confirm) return;
         ui.run(this, () => {
           getApp().store.removeCollectionSet(this.setId);
+          ui.guardLeave(this, false);
           wx.navigateBack();
         });
       }

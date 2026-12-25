@@ -70,6 +70,7 @@ Page({
     this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,coverPreviewReady:false,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
     wx.setNavigationBarTitle({title:model.name});
     share.enable();
+    this.savedItem=this.itemDraft();
     this.refreshLocalState();
   },
   onUnload(){this.unloaded=true;if(this.pendingPhotos&&this.pendingPhotos.length)photos.removeUnreferenced(this.pendingPhotos,ui.state());},
@@ -77,18 +78,21 @@ Page({
     const variant=this.data.selectedVariant;
     const snapshot=ui.state();
     const review=variant?snapshot.reviews.find(entry=>entry.variantId===variant.id):null;
-    this.setData({wanted:!!(variant&&snapshot.wanted.includes(variant.id)),score:review?review.currentScore:8,hasPrivateScore:!!review});
+    this.savedScore=review?review.currentScore:8;
+    this.setData({wanted:!!(variant&&snapshot.wanted.includes(variant.id)),score:this.savedScore,hasPrivateScore:!!review});
   },
-  selectTab(e){const tab=e.currentTarget.dataset.tab;if(['info','collection','score'].includes(tab))this.setData({activeTab:tab,formFocused:false});},
+  selectTab(e){const tab=e.currentTarget.dataset.tab;if(['info','collection','score'].includes(tab))this.setData({activeTab:tab,formFocused:false,error:''});},
   toggleSection(){this.setData({specsExpanded:!this.data.specsExpanded});},
   collectionAction(){
     if(this.data.activeTab==='collection'){this.saveItem();return;}
     this.setData({activeTab:'collection',formFocused:false},()=>{if(typeof wx.pageScrollTo==='function')wx.pageScrollTo({selector:'#detail-tabs',duration:200});});
   },
+  draftChanged(){ui.guardLeave(this,this.itemDraft()!==this.savedItem||this.data.score!==this.savedScore);},
+  itemDraft(){const {quantity,note,photos}=this.data;return JSON.stringify([quantity,note,photos]);},
   formFocus(){this.setData({formFocused:true});},
   formBlur(){this.setData({formFocused:false});},
-  input(e){this.setData({[e.currentTarget.dataset.field]:e.detail.value});},
-  score(e){this.setData({score:Number(e.detail.value)});},
+  input(e){this.setData({[e.currentTarget.dataset.field]:e.detail.value,error:''});this.draftChanged();},
+  score(e){this.setData({score:Number(e.detail.value)});this.draftChanged();},
   saveItem(){
     ui.run(this,()=>{
       if(!getApp().store)throw new Error('收藏暂时无法保存，请稍后重试。');
@@ -98,6 +102,7 @@ Page({
       photos.removeUnreferenced(cleanup,getApp().store.snapshot());
       this.pendingPhotos=[];
       this.setData({itemId:item.id});
+      this.savedItem=this.itemDraft();this.draftChanged();
       wx.showToast({title:'收藏已保存',icon:'success'});
     });
   },
@@ -117,8 +122,21 @@ Page({
       store.saveReview({modelId:this.model.id,variantId,score:this.data.score}, true);
       const owned=store.snapshot().items.find(item=>item.modelId===this.model.id&&item.variantId===variantId);
       this.setData({itemId:this.data.itemId||(owned&&owned.id)||null,hasPrivateScore:true});
+      this.savedScore=this.data.score;this.draftChanged();
       wx.showToast({title:'评分已保存',icon:'success'});
     });
+  },
+  removePrivateScore(){
+    wx.showModal({title:'删除我的评分？',content:'只删除评分，收藏记录会保留。',confirmText:'确认删除',confirmColor:'#ab2424',success:result=>{
+      if(!result.confirm)return;
+      ui.run(this,()=>{
+        const store=getApp().store;
+        const review=store.snapshot().reviews.find(entry=>entry.variantId===this.data.selectedVariant.id);
+        if(review)store.removeReview(review.id);
+        this.refreshLocalState();this.draftChanged();
+        wx.showToast({title:'评分已删除',icon:'none'});
+      });
+    }});
   },
   async addPhoto(){
     if(this.data.photoBusy||!this.data.canWrite)return;
@@ -127,11 +145,11 @@ Page({
     try{
       const paths=await photos.chooseSavedPhotos(6-this.data.photos.length);
       if(this.unloaded){photos.removeUnreferenced(paths,ui.state());return;}
-      this.pendingPhotos.push(...paths);this.setData({photos:this.data.photos.concat(paths)});
+      this.pendingPhotos.push(...paths);this.setData({photos:this.data.photos.concat(paths)});this.draftChanged();
     }catch(error){const message=error.errMsg||error.message||'';if(!this.unloaded&&!/cancel/i.test(message))this.setData({error:'照片未添加。请检查微信照片授权。'+message});}
     finally{if(!this.unloaded)this.setData({photoBusy:false});}
   },
-  removePhoto(e){this.setData({photos:this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index))});},
+  removePhoto(e){this.setData({photos:this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index)),error:''});this.draftChanged();},
   preview(e){wx.previewImage({current:e.currentTarget.dataset.path,urls:this.data.photos});},
   selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true,coverPreviewReady:false});},
   // The 320 rendition (already cached from the catalogue or thumbnail strip) stands in while the 640 one loads.

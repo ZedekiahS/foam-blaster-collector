@@ -3,10 +3,10 @@
   <view class="error" wx:if="{{storageError}}">{{storageError}}</view>
   <block wx:if="{{model}}">
     <view class="product-hero">
-      <view class="hero-topline"><view><text class="brand-detail-label">{{brand.shortLabel}}</text><text class="series-label">{{model.series}}</text></view></view>
+      <view class="hero-topline"><view><text class="brand-detail-label">{{brand.shortLabel}}</text><text class="series-label">{{model.series}}</text></view><text wx:if="{{activeImage.localCover}}" class="small-label">本机封面</text></view>
       <view class="product-stage">
         <image wx:if="{{activeImage}}" class="official-cover" src="{{activeImage.displaySrc || activeImage.src}}" mode="aspectFit" bindtap="previewGallery" data-index="{{activeImageIndex}}" data-src="{{activeImage.src}}" bindload="imageLoaded" binderror="galleryError" aria-label="{{model.name}} 产品图片，点击放大"/>
-        <image wx:if="{{activeImage && imageLoading}}" class="cover-preview" src="{{activeImage.thumbSrc}}" mode="aspectFit" data-src="{{activeImage.thumbSrc}}" bindload="coverPreviewLoaded" bindtap="previewGallery" aria-hidden="true"/>
+        <image wx:if="{{activeImage && imageLoading && !activeImage.localCover}}" class="cover-preview" src="{{activeImage.thumbSrc}}" mode="aspectFit" data-src="{{activeImage.thumbSrc}}" bindload="coverPreviewLoaded" bindtap="previewGallery" aria-hidden="true"/>
         <view wx:if="{{!activeImage || (imageLoading && !coverPreviewReady)}}" class="cover-placeholder {{activeImage ? 'image-loading-placeholder' : ''}}"><view class="target-ring"><view class="target-center"/></view><text>{{galleryFailed ? '图片未能加载' : activeImage ? brand.shortLabel : '暂无产品图片'}}</text><button wx:if="{{galleryFailed}}" class="link" bindtap="retryGallery">重新加载</button></view>
         <text wx:if="{{gallery.length > 1}}" class="gallery-count">{{activeImageIndex + 1}} / {{gallery.length}}</text>
       </view>
@@ -46,9 +46,15 @@
         <label class="form-label" for="note">收藏备注</label>
         <textarea id="note" class="textarea detail-textarea" value="{{note}}" data-field="note" bindinput="input" bindfocus="formFocus" bindblur="formBlur" maxlength="2000" placeholder="入手时间、品相、包装或自己的备注…" cursor-spacing="28"/>
         <view class="section-heading photo-heading"><text class="form-label">我的实物照片</text><text class="quiet-count">{{photos.length}} / 6</text></view>
-        <view class="photo-grid"><view wx:for="{{photos}}" wx:key="*this" class="photo-tile"><image class="photo" src="{{item}}" mode="aspectFill" lazy-load fade-in="{{false}}" data-path="{{item}}" bindtap="preview" aria-label="实物照片，点击预览"/><button class="photo-remove" data-index="{{index}}" bindtap="removePhoto" hover-class="control-pressed">移除</button></view></view>
+        <view class="photo-grid">
+          <view wx:for="{{photos}}" wx:key="*this" class="photo-tile">
+            <image class="photo" src="{{item}}" mode="aspectFill" lazy-load fade-in="{{false}}" data-path="{{item}}" bindtap="preview" aria-label="实物照片，点击预览"/>
+            <button class="photo-cover {{coverPhoto === item ? 'is-selected' : ''}}" data-index="{{index}}" bindtap="toggleCover" hover-class="control-pressed">{{coverPhoto === item ? '取消封面' : '设为封面'}}</button>
+            <button class="photo-remove" data-index="{{index}}" bindtap="removePhoto" hover-class="control-pressed">移除</button>
+          </view>
+        </view>
         <button class="add-photo-button" loading="{{photoBusy}}" disabled="{{photoBusy || photos.length >= 6 || !canWrite}}" bindtap="addPhoto" hover-class="control-pressed"><text class="add-symbol">+</text><text>{{photoBusy ? '正在保存照片' : photos.length ? '继续添加照片' : '添加实物照片'}}</text></button>
-        <view class="fine-print">收藏备注和实物照片仅自己可见。最多 6 张照片。</view>
+        <view class="fine-print">收藏备注和实物照片仅自己可见。保存后，所选照片会作为这款型号的本机封面，分享时仍用公共图片。</view>
       </view>
     </view>
 

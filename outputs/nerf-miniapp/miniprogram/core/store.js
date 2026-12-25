@@ -88,6 +88,7 @@ function createStore(storageAdapter, catalogModels) {
       requireValue(validId(id) && !ids.has(id), '记录 ID 无效或重复。');
       ids.add(id);
     }
+    const coveredModels = new Set();
     data.items.forEach(function (item) {
       requireValue(isObject(item), '收藏记录无效。');
       checkRecordId(item.id);
@@ -95,6 +96,11 @@ function createStore(storageAdapter, catalogModels) {
       requireValue(Number.isSafeInteger(item.quantity) && item.quantity > 0, '收藏数量必须是正整数。');
       requireValue(typeof item.note === 'string', '收藏备注必须是文字。');
       checkPhotos(item.photos);
+      if (item.coverPhoto !== undefined) {
+        requireValue(item.photos.includes(item.coverPhoto), '本机封面必须是这条收藏中的照片。');
+        requireValue(!coveredModels.has(item.modelId), '同一型号只能设置一张本机封面。');
+        coveredModels.add(item.modelId);
+      }
     });
     const wantedIds = new Set();
     data.wanted.forEach(function (id) {
@@ -195,6 +201,16 @@ function createStore(storageAdapter, catalogModels) {
       const index = input.id === undefined ? -1 : next.items.findIndex(function (item) { return item.id === input.id; });
       if (index >= 0) requireValue(next.items[index].modelId === input.modelId, '已有收藏记录不能移到其他型号。');
       const item = { id: input.id || nextId(next, 'item'), modelId: input.modelId, variantId: input.variantId, quantity: input.quantity, note: note, photos: photos.slice() };
+      if (input.coverPhoto === undefined) {
+        const previous = index >= 0 ? next.items[index].coverPhoto : undefined;
+        if (photos.includes(previous)) item.coverPhoto = previous;
+      } else if (input.coverPhoto !== null && input.coverPhoto !== '') {
+        // Transfer the model's cover in the same storage write as the photo edit.
+        next.items.forEach(function (entry) {
+          if (entry.modelId === item.modelId) delete entry.coverPhoto;
+        });
+        item.coverPhoto = input.coverPhoto;
+      }
       if (index < 0) next.items.push(item);
       else next.items[index] = item;
       return item;

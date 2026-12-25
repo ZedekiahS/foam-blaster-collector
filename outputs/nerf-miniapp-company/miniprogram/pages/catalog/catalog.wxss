@@ -60,7 +60,11 @@
 }
 .search-input { flex: 1; min-width: 0; height: 46px; font-size: 29rpx; }
 .catalog-page .search-clear { flex: none; width: 44px; margin: 0; min-height: 44px; padding: 0; background: transparent; color: #52657b; font-size: 42rpx; }
-.catalog-sortbar { margin: 12rpx 0 16rpx; border-bottom: 2rpx solid #d9e2ef; }
+.catalog-sortbar {
+  grid-template-columns: 1fr 1.4fr 1fr 1.4fr 1.4fr;
+  margin: 12rpx 0 16rpx;
+  border-bottom: 2rpx solid #d9e2ef;
+}
 .catalog-sortbar .sort-option { position: relative; }
 .catalog-sortbar .sort-option.active, .catalog-sortbar .filter-option.has-filters { color: var(--brand); font-weight: 800; }
 .sort-option.active::before {

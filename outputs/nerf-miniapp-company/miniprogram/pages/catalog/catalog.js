@@ -1,8 +1,7 @@
 const { models } = require('../../data/unified-catalog');
 const { brands, getBrand } = require('../../data/brands');
-const referenceImages = require('../../data/image-covers');
+const ListCovers = require('../../utils/list-covers');
 const catalog = require('../../core/multibrand-catalog');
-const { isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 const share = require('../../utils/share');
 
@@ -29,10 +28,6 @@ function emptyState(brand, filters, snapshot) {
   return { title: '没找到匹配的型号', copy: '可以调整搜索词或筛选条件。', action: '清空搜索与筛选' };
 }
 
-function coverFor(model) {
-  return referenceImages[model.id] || null;
-}
-
 function ratingFor(modelId, snapshot) {
   const reviews = (snapshot.reviews || []).filter(review => review.modelId === modelId && Number.isFinite(review.currentScore));
   if (!reviews.length) return { value: 0, count: 0, label: '' };
@@ -55,7 +50,7 @@ function card(model, snapshot) {
     variantCount: (model.variants || []).length,
     owned: snapshot.items.some(item => item.modelId === model.id && item.quantity > 0), ownedVariants,
     rating: rating.value, ratingCount: rating.count, ratingLabel: rating.label,
-    cover: coverFor(model), mark: brand.shortLabel, brandLabel: brand.shortLabel,
+    mark: brand.shortLabel, brandLabel: brand.shortLabel,
     brandClass: brand.className
   };
 }
@@ -70,24 +65,27 @@ Page({
   onLoad(options) {
     const requested = options.brand && brands.some(brand => brand.id === options.brand) ? options.brand : (getApp().activeBrand || 'nerf');
     getApp().activeBrand = requested;
-    this.coverStates = new Map();
+    this.covers = new ListCovers();
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
     this.setData({ brand: getBrand(requested), query: (getApp().catalogQueryByBrand || {})[requested] || '' });
     share.enable();
   },
   onShow() { if (!this.limit) this.limit = PAGE_SIZE; if (!this.seriesLimit) this.seriesLimit = SERIES_PAGE_SIZE; this.refresh(); },
-  refresh() {
+  refresh(append = false) {
     const app = getApp();
     const brandId = this.data.brand.id;
     const snapshot = ui.state();
+    this.covers.sync(snapshot.items);
     const filters = (app.filtersByBrand && app.filtersByBrand[brandId]) || {};
     const query = this.data.query || '';
-    const matchedModels = catalog.filterBrandModels(models, brandId, filters, query, snapshot);
     const sortKey = this.data.sortKey || 'series';
-    let scoped = matchedModels.slice();
+    // Paging must not reorder cards as their images finish loading or fail.
+    const keepOrder = append && sortKey === 'images';
+    let scoped = keepOrder ? this.currentMatched : catalog.filterBrandModels(models, brandId, filters, query, snapshot);
     let activeSeriesLabel = this.data.activeSeriesLabel || '';
-    if (this.data.activeSeries) scoped = matchedModels.filter(model => catalog.hierarchy(model).parent === activeSeriesLabel);
+    if (this.data.activeSeries) scoped = scoped.filter(model => catalog.hierarchy(model).parent === activeSeriesLabel);
+    if (sortKey === 'images' && !keepOrder) scoped.sort((a, b) => this.covers.priority(a.id) - this.covers.priority(b.id));
     if (sortKey === 'newest') scoped.sort((a, b) => (b.releaseYear || 0) - (a.releaseYear || 0) || a.name.localeCompare(b.name));
     if (sortKey === 'rating') scoped.sort((a, b) => {
       const aRating = ratingFor(a.id, snapshot);
@@ -100,10 +98,7 @@ Page({
     const visibleBaseGroups = focused ? fullGroups : fullGroups.slice(0, this.seriesLimit);
     const visibleModels = flatMode || focused ? scoped.slice(0, this.limit) : visibleBaseGroups.flatMap(group => group.items.slice(0, PREVIEW_PER_SERIES));
     const cardsById = new Map(visibleModels.map(model => {
-      const view = card(model, snapshot);
-      const state = this.coverStates.get(model.id);
-      view.coverAttempt = state ? state.attempt : 0;
-      if (state && state.failed) view.cover = null;
+      const view = Object.assign(card(model, snapshot), this.covers.card(model.id));
       return [model.id, view];
     }));
     const visibleGroups = flatMode ? [{
@@ -126,6 +121,7 @@ Page({
     this.currentMatched = scoped;
     this.setData({
       filters, groups: visibleGroups, visibleCount: visibleModels.length, resultCount: scoped.length,
+      hasImageErrors: visibleModels.some(model => this.covers.canRetry(model.id)),
       storageError: app.storageError || '', filterCount: countFilters(filters), focused,
       emptyState: visibleModels.length ? null : emptyState(this.data.brand, filters, snapshot),
       activeSeriesLabel, hasMore: focused ? visibleModels.length < scoped.length : visibleBaseGroups.length < fullGroups.length
@@ -167,7 +163,7 @@ Page({
   },
   sort(e) {
     const sortKey = e.currentTarget.dataset.sort;
-    if (!['series', 'newest', 'rating'].includes(sortKey) || sortKey === this.data.sortKey) return;
+    if (!['series', 'images', 'newest', 'rating'].includes(sortKey) || sortKey === this.data.sortKey) return;
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
     this.setData({ sortKey, activeSeries: '', activeSeriesLabel: '' });
@@ -193,37 +189,22 @@ Page({
     if (wx.pageScrollTo) wx.pageScrollTo({ selector: '#catalog-heading', duration: 0 });
   },
   allSeries() { this.limit = PAGE_SIZE; this.seriesLimit = SERIES_PAGE_SIZE; this.setData({ activeSeries: '', activeSeriesLabel: '' }); this.refresh(); },
-  more() { if (this.data.focused) this.limit += PAGE_SIZE; else this.seriesLimit += SERIES_PAGE_SIZE; this.refresh(); },
+  more() { if (this.data.focused) this.limit += PAGE_SIZE; else this.seriesLimit += SERIES_PAGE_SIZE; this.refresh(true); },
   onReachBottom() { if (this.data.hasMore) this.more(); },
   open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
   retryImages() {
     if (!this.data.hasImageErrors) return;
     const changes = { hasImageErrors: false };
-    for (const [id, state] of this.coverStates) {
-      if (!state.failed || state.blocked) continue;
-      state.failed = false;
-      state.attempt++;
-      const path = this.coverPaths.get(id);
-      if (path) {
-        changes[path + '.cover'] = referenceImages[id];
-        changes[path + '.coverAttempt'] = state.attempt;
-      }
-    }
+    for (const [id, path] of this.coverPaths) this.covers.retry(id, path, changes);
     this.setData(changes);
   },
-  imageError(e) { this.dropCover(e, false); },
-  imageLoaded(e) {
-    const cover = referenceImages[e.currentTarget.dataset.id];
-    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(e, true);
-  },
-  // A blocked host refuses every request alike, so those covers offer no retry.
-  dropCover(e, blocked) {
-    const { id, attempt } = e.currentTarget.dataset;
-    const path = this.coverPaths.get(id);
-    const state = this.coverStates.get(id);
-    if (!path || (state && state.failed) || Number(attempt) !== (state ? state.attempt : 0)) return;
-    this.coverStates.set(id, { attempt: Number(attempt), failed: true, blocked });
-    this.setData(Object.assign({ [path + '.cover']: null }, blocked ? {} : { hasImageErrors: true }));
+  imageError(e) { this.updateCover(e, false); },
+  imageLoaded(e) { this.updateCover(e, true); },
+  updateCover(e, loaded) {
+    const path = this.coverPaths.get(e.currentTarget.dataset.id);
+    if (!path) return;
+    const changes = this.covers.result(e, path, loaded);
+    if (changes) this.setData(changes);
   },
   onShareAppMessage() { return share.catalog(this.data.brand); },
   onShareTimeline() { return share.catalogTimeline(this.data.brand); },

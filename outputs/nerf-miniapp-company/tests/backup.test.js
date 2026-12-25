@@ -89,6 +89,21 @@ test('新文字备份不含照片路径，并兼容没有收藏集的旧备份',
   assert.deepEqual(store.snapshot().collectionSets, []);
 });
 
+test('本机封面不随文字备份导出，也不能通过导入恢复照片或封面路径', () => {
+  const { store, adapter } = setup();
+  const item = store.snapshot().items[0];
+  store.saveItem({ ...item, coverPhoto: item.photos[0] });
+  assert.equal(store.snapshot().items[0].coverPhoto, item.photos[0]);
+  const exported = store.exportBackup();
+  assert.equal(exported.photosOmitted, 1);
+  assert.doesNotMatch(JSON.stringify(exported), /coverPhoto|saved:\/\//);
+  const incoming = backup();
+  Object.assign(incoming.data.items[0], { photos: ['saved://foreign.jpg'], coverPhoto: 'saved://foreign.jpg' });
+  store.restoreBackup(JSON.stringify(incoming), true);
+  assert.doesNotMatch(JSON.stringify(adapter.value), /coverPhoto|saved:\/\//);
+  assert.deepEqual(store.snapshot().items[0].photos, []);
+});
+
 function pageHarness(store) {
   let definition, modal;
   global.Page = value => { definition = value; };

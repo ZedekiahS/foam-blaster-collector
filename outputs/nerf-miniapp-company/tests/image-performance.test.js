@@ -58,6 +58,49 @@ test('catalogue retains product covers and sends each rendered card only once', 
   assert.ok(page.data.groups.every(group => !group.items), 'group.items duplicates subgroup cards');
 });
 
+test('有图优先在品牌内先按封面来源排序再分页，切回综合恢复原分组', () => {
+  const page = catalogPage();
+  const coverPhoto = 'wxfile://store/fury-x.jpg';
+  const modelId = 'xshot-xshot-pro-fury-x';
+  const items = [{ modelId, quantity: 1, photos: [coverPhoto], coverPhoto }];
+  const app = { store: { snapshot: () => ({ items, wanted: [], reviews: [], collectionSets: [] }) } };
+  global.getApp = () => app;
+  page.switchBrand({ currentTarget: { dataset: { brand: 'xshot' } } });
+  assert.equal(page.data.sortKey, 'series');
+  const original = page.data.groups;
+  const cards = () => visibleCards(page).map(entry => entry.item);
+  const sort = key => page.sort({ currentTarget: { dataset: { sort: key } } });
+  sort('images');
+  assert.equal(page.data.sortKey, 'images');
+  const first = cards();
+  assert.equal(first.length, 24);
+  assert.equal(first[0].id, modelId);
+  assert.equal(first[0].cover.src, coverPhoto);
+  assert.match(first[1].cover.src, /^\/assets\/open\//);
+  assert.ok(first.slice(2, 7).every(item => /^https:/.test(item.cover.src) && !item.cover.src.includes('wikia')));
+  assert.ok(first.slice(7).every(item => item.cover.src.includes('wikia')));
+  page.more();
+  assert.equal(cards().length, 48);
+  page.more();
+  const all = cards();
+  assert.deepEqual(all.slice(0, 24), first);
+  assert.equal(all.length, 64);
+  assert.equal(new Set(all.map(item => item.id)).size, 64);
+  assert.ok(all.every(item => item.id.startsWith('xshot-')));
+  assert.ok(all.slice(7, -11).every(item => item.cover.src.includes('wikia')));
+  assert.ok(all.slice(-11).every(item => !item.cover));
+  sort('series');
+  assert.deepEqual(page.data.groups, original);
+
+  page.updateQuery('pro');
+  page.quick({ currentTarget: { dataset: { key: 'collection', value: 'missing' } } });
+  const filtered = cards().map(item => item.id).sort();
+  assert.ok(filtered.length > 0 && filtered.length < 24 && !filtered.includes(modelId));
+  sort('images');
+  assert.deepEqual(cards().map(item => item.id).sort(), filtered);
+  assert.equal(page.data.resultCount, filtered.length);
+});
+
 test('failed catalogue cover falls back without re-requesting on a subsequent refresh', () => {
   const page = catalogPage();
   const first = page.data.groups[0].subgroups[0].items[0];
@@ -208,6 +251,59 @@ test('detail gallery failures retain original sources and retry restores them', 
 });
 
 const BLOCKED = { width: 300, height: 171 };
+
+test('图鉴和收藏集换用本机封面后，忽略旧图事件，本机文件缺失则回退公共封面', () => {
+  const id = 'nerf-dir-3-in-1-spider-cycle-88378';
+  const catalog = catalogPage();
+  const set = collectionSetPage([id]);
+  const snapshot = getApp().store.snapshot();
+  const card = () => visibleCards(catalog).find(entry => entry.item.id === id).item;
+  const original = card().cover.src;
+  const stale = coverError(card());
+  const local = 'wxfile://store/local.jpg';
+  snapshot.items.push({ modelId: id, photos: [local], coverPhoto: local, quantity: 1 });
+  for (const [page, current] of [[catalog, card], [set, () => set.data.selected[0]]]) {
+    page.onShow();
+    assert.equal(current().cover.src, local);
+    page.imageError(stale);
+    page.imageLoaded({ ...coverError(current()), detail: BLOCKED });
+    assert.equal(current().cover.src, local, '同尺寸的私人照片不能被当作灰图');
+    const oldLocal = coverError(current());
+    page.imageError(oldLocal);
+    assert.equal(current().cover.src, original);
+    page.imageError(oldLocal);
+    assert.equal(current().cover.src, original);
+    page.imageLoaded({ ...coverError(current()), detail: BLOCKED });
+    assert.equal(current().cover, null);
+    assert.equal(page.data.hasImageErrors, false);
+    const replacement = 'wxfile://store/new.jpg';
+    snapshot.items[0] = { modelId: id, photos: [replacement], coverPhoto: replacement, quantity: 1 };
+    page.onShow();
+    assert.equal(current().cover.src, replacement);
+    snapshot.items.length = 0;
+    page.onShow();
+    assert.equal(current().cover, null, '删除私人封面不复活已拦截的灰图');
+    snapshot.items.push({ modelId: id, photos: [local], coverPhoto: local, quantity: 1 });
+  }
+  assert.equal(require('../miniprogram/data/image-covers')[id].src, original);
+  assert.doesNotMatch(JSON.stringify([catalog.onShareAppMessage(), catalog.onShareTimeline()]), /wxfile/);
+});
+
+test('有图优先加载更多时，已显示的卡片不会因图片回调而被挤到末页', () => {
+  const page = catalogPage();
+  page.sort({ currentTarget: { dataset: { sort: 'images' } } });
+  const cards = visibleCards(page).map(entry => entry.item);
+  assert.equal(cards.filter(item => item.cover.src.startsWith('/assets/open/')).length, 20);
+  page.imageError(coverError(cards[0]));
+  page.imageLoaded({ ...coverError(cards[20]), detail: BLOCKED });
+  page.more();
+  assert.deepEqual(visibleCards(page).slice(0, cards.length).map(entry => entry.item.id), cards.map(item => item.id));
+  page.retryImages();
+  assert.ok(visibleCards(page)[0].item.cover);
+  assert.equal(visibleCards(page)[20].item.cover, null);
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/catalog/catalog.wxml'), 'utf8');
+  assert.match(template, /data-sort="images" bindtap="sort">有图优先/);
+});
 
 test('收藏集混合灰图和网络错误时，只重试普通失败的封面，忽略迟到事件', () => {
   const page = collectionSetPage(['saturn', 'dart-zone-ptt-renegade', 'prometheus']);

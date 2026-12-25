@@ -1,8 +1,7 @@
 const { models } = require('../../data/unified-catalog');
 const { getBrand } = require('../../data/brands');
-const referenceImages = require('../../data/image-covers');
+const ListCovers = require('../../utils/list-covers');
 const { matchesText, searchTokens } = require('../../core/catalog');
-const { isBlockedImage } = require('../../utils/image-source');
 const ui = require('../../utils/ui');
 
 const SEARCH_LIMIT = 16;
@@ -24,7 +23,6 @@ function modelView(model, ownedIds) {
     releaseYear: model.releaseYear || '',
     brandLabel: brand.shortLabel,
     brandClass: brand.className,
-    cover: referenceImages[model.id] || null,
     owned: ownedIds.has(model.id)
   };
 }
@@ -37,7 +35,7 @@ Page({
   onLoad(options) {
     this.setId = options.id || '';
     this.selectedIds = [];
-    this.coverStates = new Map();
+    this.covers = new ListCovers();
     const today = new Date().toISOString().slice(0, 10);
     const app = getApp();
     if (!app.store) {
@@ -65,17 +63,11 @@ Page({
   refreshSelected() {
     const snapshot = ui.state();
     const ownedIds = new Set(snapshot.items.map(item => item.modelId));
-    let hasImageErrors = false;
+    this.covers.sync(snapshot.items);
     const selected = this.selectedIds.map(id => models.find(model => model.id === id)).filter(Boolean).map(model => {
-      const view = modelView(model, ownedIds);
-      const state = this.coverStates.get(model.id);
-      view.coverAttempt = state ? state.attempt : 0;
-      if (state && state.failed) {
-        view.cover = null;
-        if (!state.blocked) hasImageErrors = true;
-      }
-      return view;
+      return Object.assign(modelView(model, ownedIds), this.covers.card(model.id));
     });
+    const hasImageErrors = selected.some(item => this.covers.canRetry(item.id));
     const ownedCount = selected.filter(item => item.owned).length;
     this.setData({ selected, ownedCount, hasImageErrors, progress: selected.length ? Math.round(ownedCount / selected.length * 100) : 0 });
     this.refreshResults();
@@ -83,31 +75,17 @@ Page({
   retryImages() {
     if (!this.data.hasImageErrors) return;
     const changes = { hasImageErrors: false };
-    this.data.selected.forEach((item, index) => {
-      const state = this.coverStates.get(item.id);
-      if (!state || !state.failed || state.blocked) return;
-      state.failed = false;
-      state.attempt++;
-      changes['selected[' + index + '].cover'] = referenceImages[item.id];
-      changes['selected[' + index + '].coverAttempt'] = state.attempt;
-    });
+    this.data.selected.forEach((item, index) => this.covers.retry(item.id, 'selected[' + index + ']', changes));
     this.setData(changes);
   },
-  imageError(e) { this.dropCover(e, false); },
-  imageLoaded(e) {
-    const id = e.currentTarget.dataset.id;
-    const cover = referenceImages[id];
-    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(e, true);
-  },
-  dropCover(e, blocked) {
-    const { id, attempt = 0 } = e.currentTarget.dataset;
-    const index = this.data.selected.findIndex(item => item.id === id);
+  imageError(e) { this.updateCover(e, false); },
+  imageLoaded(e) { this.updateCover(e, true); },
+  updateCover(e, loaded) {
+    const index = this.data.selected.findIndex(item => item.id === e.currentTarget.dataset.id);
     if (index < 0) return;
-    if (!this.coverStates) this.coverStates = new Map();
-    const state = this.coverStates.get(id);
-    if ((state && state.failed) || Number(attempt) !== (state ? state.attempt : 0)) return;
-    this.coverStates.set(id, { attempt: Number(attempt), failed: true, blocked });
-    this.setData(Object.assign({ ['selected[' + index + '].cover']: null }, blocked ? {} : { hasImageErrors: true }));
+    if (!this.covers) this.covers = new ListCovers();
+    const changes = this.covers.result(e, 'selected[' + index + ']', loaded);
+    if (changes) this.setData(changes);
   },
   refreshResults() {
     const tokens = searchTokens(this.data.query);

@@ -31,8 +31,12 @@ function knownValue(value) {
 }
 
 
+function withLocalCover(gallery,src) {
+  return src?[{src,displaySrc:src,thumbSrc:src,localCover:true},...gallery]:gallery;
+}
+
 Page({
-  data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],itemId:null,score:8,hasPrivateScore:false,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,coverPreviewReady:false,activeImage:null,activeImageIndex:0},
+  data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],coverPhoto:'',itemId:null,score:8,hasPrivateScore:false,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,coverPreviewReady:false,activeImage:null,activeImageIndex:0},
   onLoad(options){
     this.unloaded=false;
     this.pendingPhotos=[];
@@ -59,15 +63,16 @@ Page({
     const detailFacts=(detail.facts||fallbackFacts).map((fact,index)=>Object.assign({key:'fact-'+index},fact));
     const variantNotes=(detail.editions||variants.map(variant=>({name:variant.name||model.englishName||model.name,type:VERSION_TYPE_LABELS[variant.type]||'版本资料',year:variant.year||'',region:variant.regionLabel||ui.label('region',variant.region),productCode:variant.productCode||'',note:variant.regionNote||''}))).map((entry,index)=>Object.assign({key:'edition-'+index},entry));
     const openImage=openImages[model.id]||null;
-    const gallery=(imageGalleries[model.id]||[]).map(src=>{
+    this.originalGallery=(imageGalleries[model.id]||[]).map(src=>{
       const image=openImage&&openImage.src===src?openImage:{src,publicationRights:'reference-only',remote:!src.startsWith('/')};
       return Object.assign({},image,{displaySrc:compactImageSource(src,640),thumbSrc:compactImageSource(src,320),reusable:image.publicationRights==='licensed'||image.publicationRights==='public-domain'});
     });
-    this.originalGallery=gallery.slice();
+    const owner=items.find(entry=>entry.coverPhoto);
+    const gallery=withLocalCover(this.originalGallery,owner&&owner.coverPhoto);
     const cover=gallery[0]||null;
     const brand=getBrand(model.brandId);
     const requestedTab=options.tab==='info'?'info':options.tab==='review'?'score':options.tab==='collection'?'collection':'';
-    this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,coverPreviewReady:false,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
+    this.setData({model,brand,brandClass:brand.className,cover,gallery,imageLoading:!!cover,coverPreviewReady:false,galleryFailed:false,activeImage:cover,activeImageIndex:0,units,detailFacts,variantNotes,hasDetails:detailFacts.length>0||units.length>0||variantNotes.length>0,missingDetailCopy:detail.missingDetailCopy||'',overview:detail.overview||userFacingSummary(model.summary),selectedVariant,itemId:item?item.id:null,quantity:item?String(item.quantity):'1',note:item?item.note:'',photos:item?item.photos:[],coverPhoto:item&&item.coverPhoto||'',storageError:getApp().storageError,canWrite:!!getApp().store,activeTab:requestedTab||(item?'collection':'info')});
     wx.setNavigationBarTitle({title:model.name});
     share.enable();
     this.savedItem=this.itemDraft();
@@ -88,7 +93,7 @@ Page({
     this.setData({activeTab:'collection',formFocused:false},()=>{if(typeof wx.pageScrollTo==='function')wx.pageScrollTo({selector:'#detail-tabs',duration:200});});
   },
   draftChanged(){ui.guardLeave(this,this.itemDraft()!==this.savedItem||this.data.score!==this.savedScore);},
-  itemDraft(){const {quantity,note,photos}=this.data;return JSON.stringify([quantity,note,photos]);},
+  itemDraft(){const {quantity,note,photos,coverPhoto}=this.data;return JSON.stringify([quantity,note,photos,coverPhoto]);},
   formFocus(){this.setData({formFocused:true});},
   formBlur(){this.setData({formFocused:false});},
   input(e){this.setData({[e.currentTarget.dataset.field]:e.detail.value,error:''});this.draftChanged();},
@@ -98,10 +103,14 @@ Page({
       if(!getApp().store)throw new Error('收藏暂时无法保存，请稍后重试。');
       const previous=getApp().store.snapshot().items.find(i=>i.id===this.data.itemId);
       const cleanup=(previous?previous.photos:[]).concat(this.pendingPhotos);
-      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:previous?previous.variantId:(this.data.selectedVariant?this.data.selectedVariant.id:null),quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos});
+      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:previous?previous.variantId:(this.data.selectedVariant?this.data.selectedVariant.id:null),quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos,coverPhoto:this.data.coverPhoto});
       photos.removeUnreferenced(cleanup,getApp().store.snapshot());
       this.pendingPhotos=[];
       this.setData({itemId:item.id});
+      if((previous&&previous.coverPhoto||'')!==this.data.coverPhoto){
+        const gallery=this.data.gallery.filter(image=>!image.localCover);
+        this.showGallery(withLocalCover(gallery,item.coverPhoto));
+      }
       this.savedItem=this.itemDraft();this.draftChanged();
       wx.showToast({title:'收藏已保存',icon:'success'});
     });
@@ -149,23 +158,44 @@ Page({
     }catch(error){const message=error.errMsg||error.message||'';if(!this.unloaded&&!/cancel/i.test(message))this.setData({error:'照片未添加。请检查微信照片授权。'+message});}
     finally{if(!this.unloaded)this.setData({photoBusy:false});}
   },
-  removePhoto(e){this.setData({photos:this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index)),error:''});this.draftChanged();},
+  toggleCover(e){
+    const src=this.data.photos[Number(e.currentTarget.dataset.index)];
+    if(!src)return;
+    this.setData({coverPhoto:this.data.coverPhoto===src?'':src,error:''});
+    this.draftChanged();
+  },
+  removePhoto(e){
+    const remaining=this.data.photos.filter((p,i)=>i!==Number(e.currentTarget.dataset.index));
+    this.setData({photos:remaining,coverPhoto:remaining.includes(this.data.coverPhoto)?this.data.coverPhoto:'',error:''});
+    this.draftChanged();
+  },
   preview(e){wx.previewImage({current:e.currentTarget.dataset.path,urls:this.data.photos});},
-  selectImage(e){const index=Number(e.currentTarget.dataset.index);if(this.data.gallery[index])this.setData({activeImageIndex:index,activeImage:this.data.gallery[index],cover:this.data.gallery[index],imageLoading:true,coverPreviewReady:false});},
+  selectImage(e){
+    const index=Number(e.currentTarget.dataset.index);
+    const activeImage=this.data.gallery[index];
+    if(activeImage&&index!==this.data.activeImageIndex)this.setData({activeImageIndex:index,activeImage,cover:activeImage,imageLoading:true,coverPreviewReady:false});
+  },
+  showGallery(gallery,index=0){
+    const activeImage=gallery[index]||null;
+    // Keeping the same image on screen won't trigger another load event.
+    if(activeImage&&this.data.activeImage&&activeImage.src===this.data.activeImage.src){
+      this.setData({gallery,activeImageIndex:index});
+      return;
+    }
+    this.setData({gallery,activeImageIndex:index,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:!activeImage&&this.originalGallery.length>0});
+  },
   // The 320 rendition (already cached from the catalogue or thumbnail strip) stands in while the 640 one loads.
   coverPreviewLoaded(e){if(this.dropBlockedImages(e))return;if(this.data.activeImage&&e.currentTarget.dataset.src===this.data.activeImage.thumbSrc)this.setData({coverPreviewReady:true});},
   imageLoaded(e){if(this.dropBlockedImages(e))return;if(this.data.activeImage&&(!e.currentTarget.dataset.src||e.currentTarget.dataset.src===this.data.activeImage.src))this.setData({imageLoading:false});},
   // The host blocks all of its images alike, so drop them together instead of flashing through each one.
   dropBlockedImages(e){
     if(!isBlockedImage(e.currentTarget.dataset.src,e.detail))return false;
+    this.originalGallery=this.originalGallery.filter(image=>!isFandomImage(image.src));
     const gallery=this.data.gallery.filter(image=>!isFandomImage(image.src));
     if(gallery.length===this.data.gallery.length)return true;
     const activeSrc=this.data.activeImage&&this.data.activeImage.src;
     const retained=gallery.findIndex(image=>image.src===activeSrc);
-    // A picture that stays on screen fires no second load event, so leave its state alone.
-    if(retained>=0){this.setData({gallery,activeImageIndex:retained});return true;}
-    const activeImage=gallery[0]||null;
-    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:false});
+    this.showGallery(gallery,Math.max(0,retained));
     return true;
   },
   galleryError(e){
@@ -175,13 +205,9 @@ Page({
     const activeSrc=this.data.activeImage&&this.data.activeImage.src;
     const retained=gallery.findIndex(image=>image.src===activeSrc);
     const nextIndex=retained>=0?retained:Math.min(this.data.activeImageIndex,gallery.length-1);
-    const activeImage=nextIndex>=0?gallery[nextIndex]:null;
-    this.setData({gallery,activeImageIndex:Math.max(0,nextIndex),activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:gallery.length===0});
+    this.showGallery(gallery,Math.max(0,nextIndex));
   },
-  retryGallery(){
-    const gallery=(this.originalGallery||[]).slice(), activeImage=gallery[0]||null;
-    this.setData({gallery,activeImageIndex:0,activeImage,cover:activeImage,imageLoading:!!activeImage,coverPreviewReady:false,galleryFailed:false});
-  },
+  retryGallery(){this.showGallery(this.originalGallery.slice());},
   previewGallery(){if(this.data.activeImage)wx.previewImage({current:this.data.activeImage.src,urls:this.data.gallery.map(image=>image.src)});},
   onShareAppMessage(){return share.detail(this.model||this.data.model);},
   onShareTimeline(){return share.detailTimeline(this.model||this.data.model);}

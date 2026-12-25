@@ -8,6 +8,7 @@
   </view>
   <view class="catalog-sortbar" aria-label="排序与筛选">
     <button class="sort-option {{sortKey === 'series' ? 'active' : ''}}" data-sort="series" bindtap="sort">综合</button>
+    <button class="sort-option {{sortKey === 'images' ? 'active' : ''}}" data-sort="images" bindtap="sort">有图优先</button>
     <button class="sort-option {{sortKey === 'newest' ? 'active' : ''}}" data-sort="newest" bindtap="sort">最新</button>
     <button class="sort-option {{sortKey === 'name' ? 'active' : ''}}" data-sort="name" bindtap="sort">名称</button>
     <button class="sort-option filter-option {{filterCount ? 'has-filters' : ''}}" bindtap="filters" aria-label="筛选，已选 {{filterCount || 0}} 项"><text>筛选</text><text wx:if="{{filterCount}}" class="filter-count">{{filterCount}}</text></button>

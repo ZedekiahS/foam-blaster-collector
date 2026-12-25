@@ -66,6 +66,48 @@ test('收藏、照片路径、想收、当前体验、追评及回复都能重�
   assert.equal(reopened.snapshot().scope, 'private-local');
 });
 
+test('实物照片可选作本机封面，重新打开、编辑、取消和移除照片后状态一致', function () {
+  const storage = memoryStorage();
+  const store = createStore(storage, catalog);
+  const photos = ['saved://one.jpg', 'saved://two.jpg'];
+  const original = store.saveItem(makeItem({ photos }));
+  assert.equal(original.coverPhoto, undefined);
+  const chosen = store.saveItem({ ...original, coverPhoto: photos[1] });
+  assert.equal(chosen.coverPhoto, photos[1]);
+  const reopened = createStore(storage, catalog);
+  assert.deepEqual(reopened.snapshot().items[0], chosen);
+  assert.equal(reopened.saveItem({ ...original, note: '改备注', photos: photos.slice().reverse() }).coverPhoto, photos[1]);
+  assert.equal(reopened.saveItem({ ...original, photos: [photos[0]] }).coverPhoto, undefined);
+  for (const clear of [null, '']) {
+    reopened.saveItem(chosen);
+    assert.deepEqual(reopened.saveItem({ ...chosen, coverPhoto: clear }), original);
+  }
+});
+
+test('同型号不同实物只保留一个本机封面，切换失败不会清除旧选择', function () {
+  const storage = memoryStorage();
+  const store = createStore(storage, catalog);
+  const first = store.saveItem(makeItem({ photos: ['a'], coverPhoto: 'a' }));
+  const second = store.saveItem(makeItem({ variantId: 'alpha-other', photos: ['b'] }));
+  const other = store.saveItem(makeItem({ modelId: 'beta', variantId: 'beta-one', photos: ['c'], coverPhoto: 'c' }));
+  const before = store.snapshot();
+  assert.deepEqual(before.items, [first, second, other]);
+  assert.throws(() => store.saveItem({ ...second, coverPhoto: 'a' }), { code: 'INVALID_INPUT' });
+  storage.fail = true;
+  assert.throws(() => store.saveItem({ ...second, coverPhoto: 'b' }), { code: 'STORAGE_WRITE_FAILED' });
+  assert.deepEqual(store.snapshot(), before);
+  assert.deepEqual(createStore(storage, catalog).snapshot(), before);
+  storage.fail = false;
+  store.saveItem({ ...second, coverPhoto: 'b' });
+  const items = createStore(storage, catalog).snapshot().items;
+  assert.deepEqual(items.map(item => item.coverPhoto), [undefined, 'b', 'c']);
+  assert.deepEqual(items[0].photos, ['a']);
+  store.saveItem({ ...items[0], coverPhoto: '' });
+  assert.equal(store.snapshot().items[1].coverPhoto, 'b');
+  store.removeItem(second.id);
+  assert.deepEqual(createStore(storage, catalog).snapshot().items.map(item => item.coverPhoto), [undefined, 'c']);
+});
+
 test('草稿版本可以记私人评分，同分追评仍保留记录', function () {
   const store = createStore(memoryStorage(), catalog);
   store.saveReview({ modelId: 'beta', variantId: 'beta-one', score: 8, text: '第一天' });

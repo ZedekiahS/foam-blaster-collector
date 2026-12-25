@@ -840,6 +840,106 @@ test('照片先转为持久路径，保存收藏后退出不删除仍引用的�
   assert.deepEqual(h.unlinked, []);
 });
 
+test('本机封面随收藏保存，可改选、取消和预览，分享始终用公共图', async () => {
+  const h = harness();
+  const view = detail();
+  const publicImage = view.data.activeImage.src;
+  const share = [view.onShareAppMessage(), view.onShareTimeline()];
+  await view.addPhoto();
+  await view.addPhoto();
+  view.saveItem();
+  const [first, second] = view.data.photos;
+  view.toggleCover(dataset({ index: 0 }));
+  assert.ok(h.leaveMessage);
+  assert.equal(view.data.activeImage.src, publicImage);
+  assert.equal(h.app.store.snapshot().items[0].coverPhoto, undefined);
+  view.toggleCover(dataset({ index: 1 }));
+  h.failWrites = true;
+  view.saveItem();
+  assert.equal(view.data.coverPhoto, second);
+  assert.equal(view.data.activeImage.src, publicImage);
+  assert.ok(view.data.error);
+  h.failWrites = false;
+  view.saveItem();
+  assert.equal(h.leaveMessage, '');
+  assert.equal(view.data.activeImage.src, second);
+  assert.equal(view.data.gallery[1].src, publicImage);
+  assert.deepEqual([view.onShareAppMessage(), view.onShareTimeline()], share);
+  const reopened = detail();
+  assert.equal(reopened.data.coverPhoto, second);
+  reopened.previewGallery();
+  assert.equal(h.preview.current, second);
+  reopened.toggleCover(dataset({ index: 0 }));
+  reopened.saveItem();
+  assert.equal(reopened.data.activeImage.src, first);
+  reopened.toggleCover(dataset({ index: 0 }));
+  reopened.saveItem();
+  assert.equal(reopened.data.activeImage.src, publicImage);
+  assert.equal(h.app.store.snapshot().items[0].coverPhoto, undefined);
+  assert.deepEqual(h.unlinked, []);
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /bindtap="toggleCover"/);
+});
+
+test('同型号共用本机封面，编辑其他记录不抢占，移除封面照片须保存才生效', () => {
+  const h = harness();
+  const publicImage = detail().data.activeImage.src;
+  const src = 'saved://first.jpg';
+  const first = saveItem(h, { photos: [src], coverPhoto: src });
+  const second = saveItem(h, { photos: ['saved://second.jpg'] });
+  const other = detail({ item: second.id });
+  assert.equal(other.data.activeImage.src, src);
+  assert.equal(other.data.coverPhoto, '');
+  other.input(event('note', '第二条'));
+  other.saveItem();
+  assert.equal(h.app.store.snapshot().items[0].coverPhoto, src);
+  const view = detail({ item: first.id });
+  view.removePhoto(dataset({ index: 0 }));
+  assert.equal(view.data.coverPhoto, '');
+  assert.equal(view.data.activeImage.src, src);
+  assert.equal(h.app.store.snapshot().items[0].coverPhoto, src);
+  view.saveItem();
+  assert.equal(view.data.activeImage.src, publicImage);
+  assert.equal(h.app.store.snapshot().items[0].coverPhoto, undefined);
+  assert.deepEqual(h.unlinked, [src]);
+});
+
+test('本机封面失效回退公共图，重试和更换封面不再加载已拦截的灰图', () => {
+  const h = harness();
+  const src = 'saved://missing.jpg';
+  const fallback = detail().data.activeImage.src;
+  saveItem(h, { photos: [src], coverPhoto: src });
+  const view = detail();
+  assert.equal(view.data.activeImage.src, src);
+  view.galleryError(dataset({ src }));
+  assert.equal(view.data.activeImage.src, fallback);
+  const id = 'nerf-dir-3-in-1-spider-cycle-88378';
+  h.app.store.saveItem({ modelId: id, variantId: null, quantity: 1, photos: [src] });
+  const blocked = page('detail', { id });
+  blocked.imageLoaded({ ...dataset({ src: blocked.data.activeImage.src }), detail: { width: 300, height: 171 } });
+  assert.equal(blocked.data.gallery.length, 0);
+  blocked.toggleCover(dataset({ index: 0 }));
+  blocked.saveItem();
+  assert.deepEqual(blocked.data.gallery.map(image => image.src), [src]);
+  blocked.galleryError(dataset({ src }));
+  assert.equal(blocked.data.activeImage, null);
+  assert.equal(blocked.data.galleryFailed, false);
+  blocked.retryGallery();
+  assert.deepEqual(blocked.data.gallery, []);
+});
+
+test('新照片设为本机封面后放弃草稿，保留原封面并清理新文件', async () => {
+  const h = harness();
+  const src = 'saved://original.jpg';
+  saveItem(h, { photos: [src], coverPhoto: src });
+  const view = detail();
+  await view.addPhoto();
+  view.toggleCover(dataset({ index: 1 }));
+  unload(view);
+  assert.deepEqual(h.unlinked, [view.data.photos[1]]);
+  assert.equal(detail().data.activeImage.src, src);
+});
+
 test('新增照片后不保存退出，只删除本次未引用照片', async () => {
   const h = harness();
   const item = saveItem(h, { photos: ['saved://old.jpg'] });

@@ -1237,6 +1237,42 @@ test('作者可以删除自己的公开评价，收藏记录保留，删除失�
   assert.equal(h.toasts.at(-1).title, '评价已删除');
 });
 
+test('删除评价后，迟到的旧列表不能恢复已删除的评价和评分统计', async () => {
+  const h = harness();
+  const view = detail();
+  view.input(event('reviewText', '即将删除'));
+  await view.saveReview();
+  const old = await h.app.publicReviews.list(model.id);
+  let finish;
+  h.app.publicReviews.list = () => new Promise(resolve => { finish = resolve; });
+  const pending = view.loadPublicReviews();
+  view.removeReview();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.cloudReviews.size, 0);
+  assert.equal(view.data.removing, false);
+  finish(old);
+  await pending;
+  assert.equal(view.data.publicMine, null);
+  assert.equal(view.data.publicCount, 0);
+  assert.equal(view.data.publicAverage, null);
+  assert.deepEqual(view.data.publicComments, []);
+  assert.equal(view.data.publicState, 'ready');
+});
+
+test('发布成功后，迟到的首次加载失败不能覆盖新评分', async () => {
+  const h = harness();
+  let fail;
+  h.app.publicReviews.list = () => new Promise((resolve, reject) => { fail = reject; });
+  const view = detail();
+  view.input(event('reviewText', '首次发布'));
+  await view.saveReview();
+  fail(new Error('网络中断'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(view.data.publicState, 'ready');
+  assert.equal(view.data.publicMine.text, '首次发布');
+  assert.equal(view.data.publicCount, 1);
+});
+
 test('玩家评分加载失败可以原地重试', async () => {
   const h = harness();
   const list = h.app.publicReviews.list;

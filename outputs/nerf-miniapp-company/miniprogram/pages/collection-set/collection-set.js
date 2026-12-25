@@ -37,7 +37,7 @@ Page({
   onLoad(options) {
     this.setId = options.id || '';
     this.selectedIds = [];
-    this.failedCoverIds = new Set();
+    this.coverStates = new Map();
     const today = new Date().toISOString().slice(0, 10);
     const app = getApp();
     if (!app.store) {
@@ -65,27 +65,49 @@ Page({
   refreshSelected() {
     const snapshot = ui.state();
     const ownedIds = new Set(snapshot.items.map(item => item.modelId));
+    let hasImageErrors = false;
     const selected = this.selectedIds.map(id => models.find(model => model.id === id)).filter(Boolean).map(model => {
       const view = modelView(model, ownedIds);
-      if (this.failedCoverIds && this.failedCoverIds.has(model.id)) view.cover = null;
+      const state = this.coverStates.get(model.id);
+      view.coverAttempt = state ? state.attempt : 0;
+      if (state && state.failed) {
+        view.cover = null;
+        if (!state.blocked) hasImageErrors = true;
+      }
       return view;
     });
     const ownedCount = selected.filter(item => item.owned).length;
-    this.setData({ selected, ownedCount, progress: selected.length ? Math.round(ownedCount / selected.length * 100) : 0 });
+    this.setData({ selected, ownedCount, hasImageErrors, progress: selected.length ? Math.round(ownedCount / selected.length * 100) : 0 });
     this.refreshResults();
   },
-  retryImages() { this.failedCoverIds = new Set(); this.setData({ hasImageErrors: false }); this.refreshSelected(); },
-  imageError(e) { this.dropCover(e.currentTarget.dataset.id, false); },
+  retryImages() {
+    if (!this.data.hasImageErrors) return;
+    const changes = { hasImageErrors: false };
+    this.data.selected.forEach((item, index) => {
+      const state = this.coverStates.get(item.id);
+      if (!state || !state.failed || state.blocked) return;
+      state.failed = false;
+      state.attempt++;
+      changes['selected[' + index + '].cover'] = referenceImages[item.id];
+      changes['selected[' + index + '].coverAttempt'] = state.attempt;
+    });
+    this.setData(changes);
+  },
+  imageError(e) { this.dropCover(e, false); },
   imageLoaded(e) {
     const id = e.currentTarget.dataset.id;
     const cover = referenceImages[id];
-    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(id, true);
+    if (cover && isBlockedImage(cover.src, e.detail)) this.dropCover(e, true);
   },
-  dropCover(id, blocked) {
-    if (!this.failedCoverIds) this.failedCoverIds = new Set();
-    this.failedCoverIds.add(id);
+  dropCover(e, blocked) {
+    const { id, attempt = 0 } = e.currentTarget.dataset;
     const index = this.data.selected.findIndex(item => item.id === id);
-    if (index >= 0) this.setData(Object.assign({ ['selected[' + index + '].cover']: null }, blocked ? {} : { hasImageErrors: true }));
+    if (index < 0) return;
+    if (!this.coverStates) this.coverStates = new Map();
+    const state = this.coverStates.get(id);
+    if ((state && state.failed) || Number(attempt) !== (state ? state.attempt : 0)) return;
+    this.coverStates.set(id, { attempt: Number(attempt), failed: true, blocked });
+    this.setData(Object.assign({ ['selected[' + index + '].cover']: null }, blocked ? {} : { hasImageErrors: true }));
   },
   refreshResults() {
     const tokens = searchTokens(this.data.query);

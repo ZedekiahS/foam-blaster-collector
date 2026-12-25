@@ -84,13 +84,21 @@ Page({
   },
   applyPublic(result){
     if(this.unloaded)return;
+    // A successful save or deletion supersedes any pending list response.
+    this.publicListRequest=null;
     this.setData({publicMine:result.mine||null,publicAverage:result.average,publicCount:result.count,publicComments:(result.comments||[]).map(comment=>Object.assign({},comment,{date:comment.date?ui.dateText(comment.date):''})),publicState:result.available===false?'unavailable':'ready'});
   },
   loadPublicReviews(){
+    const request={};
+    this.publicListRequest=request;
     const service=getApp().publicReviews;
     if(!service){this.setData({publicState:'unavailable'});return Promise.resolve();}
     this.setData({publicState:'loading'});
-    return service.list(this.model.id).then(result=>this.applyPublic(result)).catch(()=>{if(!this.unloaded)this.setData({publicState:'error'});});
+    return service.list(this.model.id).then(result=>{
+      if(request===this.publicListRequest)this.applyPublic(result);
+    },()=>{
+      if(!this.unloaded&&request===this.publicListRequest)this.setData({publicState:'error'});
+    });
   },
   reportReview(e){
     const id=e.currentTarget.dataset.id;

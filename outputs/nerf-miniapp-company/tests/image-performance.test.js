@@ -150,23 +150,30 @@ test('cover index preserves licensed local photos and omits known brand-only log
   assert.equal(covers['xshot-xshot-ranger-x8'], undefined);
 });
 
-test('collection-set image failure switches only that row to a persistent placeholder', () => {
+function collectionSetPage(modelIds) {
   let definition;
   global.Page = value => { definition = value; };
-  const snapshot = { items: [], wanted: [], reviews: [], collectionSets: [{ id: 'targets', name: 'Rival', modelIds: ['saturn', 'prometheus'] }] };
+  const snapshot = { items: [], wanted: [], reviews: [], collectionSets: [{ id: 'targets', name: 'Rival', modelIds }] };
   global.getApp = () => ({ store: { snapshot: () => snapshot } });
   global.wx = { setNavigationBarTitle() {} };
   delete require.cache[require.resolve('../miniprogram/pages/collection-set/collection-set')];
   require('../miniprogram/pages/collection-set/collection-set');
   const page = Object.assign({}, definition, { data: JSON.parse(JSON.stringify(definition.data)) });
+  page.patches = [];
   page.setData = changes => {
+    page.patches.push(changes);
     for (const [key, value] of Object.entries(changes)) {
-      const match = key.match(/^selected\[(\d+)\]\.cover$/);
-      if (match) page.data.selected[Number(match[1])].cover = value;
+      const match = key.match(/^selected\[(\d+)\]\.(cover|coverAttempt)$/);
+      if (match) page.data.selected[Number(match[1])][match[2]] = value;
       else page.data[key] = value;
     }
   };
   page.onLoad({ id: 'targets' });
+  return page;
+}
+
+test('collection-set image failure switches only that row to a persistent placeholder', () => {
+  const page = collectionSetPage(['saturn', 'prometheus']);
   assert.ok(page.data.selected.every(item => item.cover));
   page.imageError({ currentTarget: { dataset: { id: 'saturn' } } });
   assert.equal(page.data.selected[0].cover, null);
@@ -201,6 +208,37 @@ test('detail gallery failures retain original sources and retry restores them', 
 });
 
 const BLOCKED = { width: 300, height: 171 };
+
+test('收藏集混合灰图和网络错误时，只重试普通失败的封面，忽略迟到事件', () => {
+  const page = collectionSetPage(['saturn', 'dart-zone-ptt-renegade', 'prometheus']);
+  const [blocked, broken, loaded] = page.data.selected;
+  const original = broken.cover;
+  const stale = coverError(broken);
+  page.imageLoaded({ ...coverError(blocked), detail: BLOCKED });
+  page.imageError(stale);
+  page.onShow();
+  assert.equal(page.data.hasImageErrors, true);
+  page.patches.length = 0;
+  page.retryImages();
+  assert.equal(page.data.selected[0].cover, null);
+  assert.deepEqual(page.data.selected[1].cover, original);
+  assert.deepEqual(page.data.selected[2].cover, loaded.cover);
+  assert.equal(page.data.hasImageErrors, false);
+  assert.deepEqual(coverPatchKeys(page), ['selected[1].cover', 'selected[1].coverAttempt']);
+  page.imageError(stale);
+  assert.equal(page.patches.length, 0);
+  const current = coverError(page.data.selected[1]);
+  page.imageError(current);
+  assert.equal(page.data.hasImageErrors, true);
+  page.removeModel(current);
+  page.imageError(current);
+  assert.equal(page.data.hasImageErrors, false);
+  assert.equal(page.data.selected[0].cover, null);
+  assert.ok(page.data.selected[1].cover);
+  const template = fs.readFileSync(path.resolve(__dirname, '../miniprogram/pages/collection-set/collection-set.wxml'), 'utf8');
+  assert.match(template.match(/<image\b[^>]*\bbinderror="imageError"[^>]*>/)[0], /data-attempt="{{item\.coverAttempt}}"/);
+});
+
 const fandom = name => 'https://static.wikia.nocookie.net/nerf/images/a/a/' + name + '/revision/latest/scale-to-width-down/480';
 
 test('only the grey Fandom picture counts as blocked', () => {

@@ -99,8 +99,18 @@ function versionCodes(version) {
   return unique(String(version.productCode || '').split(/[\s/,]+/).map(value => value.trim()));
 }
 
+// The source concatenates parent and full Mega labels. Match only these
+// strings to preserve distinct series, trigger notes and unrelated families.
+const megaSeriesLabels = new Map([
+  ['N-Strike N-Strike Mega / N-Strike Mega', 'N-Strike Mega'],
+  ['N-Strike Elite N-Strike Elite Mega', 'N-Strike Elite Mega'],
+  ['N-Strike Elite N-Strike Elite Mega / N-Strike Elite N-Strike Mega', 'N-Strike Elite Mega / N-Strike Mega'],
+  ['N-Strike Elite N-Strike Elite Mega / N-Strike N-Strike Mega (gray trigger) / N-Strike Mega', 'N-Strike Elite Mega / N-Strike Mega (gray trigger)']
+]);
+
 function buildNerfModel(entity) {
   const primary = nerfEntriesById[String(entity.primaryEntryId)] || {};
+  const series = clean(primary.series);
   const rich = entity.verifiedModelId ? richNerfById[entity.verifiedModelId] : null;
   const genericVariants = entity.releases.map((release, index) => genericNerfVariant(entity, release, index));
   let variants = genericVariants;
@@ -136,7 +146,7 @@ function buildNerfModel(entity) {
     name: rich ? rich.name : entity.name,
     englishName: rich ? rich.englishName : entity.name,
     aliases: unique(primary.aliases || []),
-    series: rich ? rich.series : clean(primary.series) || '系列待整理',
+    series: rich ? rich.series : megaSeriesLabels.get(series) || series || '系列待整理',
     summary: rich ? rich.summary : '',
     ammo: rich ? rich.ammo : clean(primary.ammo) || '弹种待核',
     projectileKind: projectileKind(ammo),

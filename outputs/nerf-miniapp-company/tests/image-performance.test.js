@@ -4,11 +4,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-function catalogPage() {
+function catalogPage(savedSort = '') {
   let definition;
   global.Page = value => { definition = value; };
-  global.wx = { setNavigationBarTitle() {}, showShareMenu() {} };
-  global.getApp = () => ({ store: { snapshot: () => ({ items: [], wanted: [], reviews: [], collectionSets: [] }) } });
+  global.wx = { setNavigationBarTitle() {}, showShareMenu() {}, getStorageSync: () => savedSort, setStorageSync() {} };
+  const app = { store: { snapshot: () => ({ items: [], wanted: [], reviews: [], collectionSets: [] }) } };
+  global.getApp = () => app;
   delete require.cache[require.resolve('../miniprogram/pages/catalog/catalog')];
   require('../miniprogram/pages/catalog/catalog');
   const page = Object.assign({}, definition, { data: JSON.parse(JSON.stringify(definition.data)) });
@@ -50,7 +51,7 @@ test('catalogue and UI load only the compact cover index, not every product gall
 });
 
 test('catalogue retains product covers and sends each rendered card only once', () => {
-  const page = catalogPage();
+  const page = catalogPage('series');
   const cards = page.data.groups.flatMap(group => group.subgroups.flatMap(subgroup => subgroup.items));
   assert.ok(cards.length > 10);
   assert.ok(cards.every(card => card.cover && card.cover.src), 'available remote covers must remain visible');
@@ -59,7 +60,7 @@ test('catalogue retains product covers and sends each rendered card only once', 
 });
 
 test('有图优先在品牌内先按封面来源排序再分页，切回综合恢复原分组', () => {
-  const page = catalogPage();
+  const page = catalogPage('series');
   const coverPhoto = 'wxfile://store/fury-x.jpg';
   const modelId = 'xshot-xshot-pro-fury-x';
   const items = [{ modelId, quantity: 1, photos: [coverPhoto], coverPhoto }];
@@ -102,7 +103,7 @@ test('有图优先在品牌内先按封面来源排序再分页，切回综合�
 });
 
 test('failed catalogue cover falls back without re-requesting on a subsequent refresh', () => {
-  const page = catalogPage();
+  const page = catalogPage('series');
   const first = page.data.groups[0].subgroups[0].items[0];
   const id = first.id;
   page.imageError(coverError(first));
@@ -254,7 +255,7 @@ const BLOCKED = { width: 300, height: 171 };
 
 test('图鉴和收藏集换用本机封面后，忽略旧图事件，本机文件缺失则回退公共封面', () => {
   const id = 'nerf-dir-3-in-1-spider-cycle-88378';
-  const catalog = catalogPage();
+  const catalog = catalogPage('series');
   const set = collectionSetPage([id]);
   const snapshot = getApp().store.snapshot();
   const card = () => visibleCards(catalog).find(entry => entry.item.id === id).item;
@@ -346,7 +347,7 @@ test('only the grey Fandom picture counts as blocked', () => {
 });
 
 test('blocked catalogue covers become text covers without offering a retry', () => {
-  const page = catalogPage();
+  const page = catalogPage('series');
   const [blocked, broken, loaded] = visibleCards(page).filter(entry => entry.item.cover && /wikia/.test(entry.item.cover.src));
   const event = (item, detail) => Object.assign(coverError(item), { detail });
   page.imageLoaded(event(loaded.item, { width: 320, height: 200 }));

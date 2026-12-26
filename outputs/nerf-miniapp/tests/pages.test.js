@@ -153,6 +153,57 @@ function unload(instance) {
   if (instance.onUnload) instance.onUnload();
 }
 
+test('图鉴首次有图优先，切换品牌、重进和重启后沿用最后一次选择', () => {
+  const h = harness();
+  const view = page('catalog', { brand: 'nerf' });
+  view.onShow();
+  assert.equal(view.data.sortKey, 'images');
+  assert.match(view.data.groups[0].subgroups[0].items[0].cover.src, /^\/assets\/open\//);
+  assert.equal(h.writes, 0);
+  view.sort(dataset({ sort: 'newest' }));
+  view.switchBrand(dataset({ brand: 'xshot' }));
+  assert.equal(view.data.sortKey, 'newest');
+  assert.equal(page('catalog', { brand: 'nerf' }).data.sortKey, 'newest');
+  const restarted = harness();
+  restarted.storage = h.storage;
+  const next = page('catalog', { brand: 'dart-zone' });
+  assert.equal(next.data.sortKey, 'newest');
+  for (const sort of ['name', 'images', 'series']) {
+    next.sort(dataset({ sort }));
+    assert.equal(restarted.storage.get('nerf-atlas.catalog-sort.v1'), sort);
+  }
+  assert.equal(restarted.storage.has(STORAGE_KEY), false);
+  const again = harness();
+  again.storage = restarted.storage;
+  const grouped = page('catalog');
+  grouped.onShow();
+  assert.equal(grouped.data.sortKey, 'series');
+  assert.ok(grouped.data.groups.length > 1);
+});
+
+test('图鉴忽略不支持的排序，偏好读写失败不影响浏览和收藏', () => {
+  const h = harness();
+  h.storage.set('nerf-atlas.catalog-sort.v1', 'rating');
+  assert.equal(page('catalog').data.sortKey, 'images');
+  h.failReads = true;
+  const view = page('catalog');
+  view.onShow();
+  assert.equal(view.data.sortKey, 'images');
+  assert.ok(view.data.visibleCount > 0);
+  assert.match(h.toasts.at(-1).title, /排序/);
+  h.failReads = false;
+  h.failWrites = true;
+  view.sort(dataset({ sort: 'series' }));
+  assert.match(h.toasts.at(-1).title, /仅本次/);
+  assert.equal(view.data.sortKey, 'series');
+  assert.equal(page('catalog').data.sortKey, 'series');
+  assert.equal(h.storage.get('nerf-atlas.catalog-sort.v1'), 'rating');
+  assert.equal(h.app.storageError, '');
+  h.failWrites = false;
+  saveItem(h);
+  assert.equal(h.app.store.snapshot().items.length, 1);
+});
+
 test('品牌首页进入独立图鉴，NERF 可按主系列与子系列浏览', () => {
   const h=harness();const home=page('brands');home.onShow();
   assert.equal(home.data.brands.length,3);
@@ -161,6 +212,7 @@ test('品牌首页进入独立图鉴，NERF 可按主系列与子系列浏览', 
   assert.equal(home.data.brands.find(brand=>brand.id==='xshot').modelCount,64);
   home.open(dataset({brand:'dart-zone'}));assert.match(h.navigation,/brand=dart-zone/);
   const p=page('catalog',{brand:'nerf'});p.onShow();
+  p.sort(dataset({sort:'series'}));
   assert.equal(p.data.resultCount,unifiedMeta.byBrand.nerf.mainModels);
   assert.ok(p.data.visibleCount<p.data.resultCount);
   while (!p.data.groups.some(group=>group.label==='RIVAL') && p.data.hasMore) p.more();
@@ -301,6 +353,7 @@ test('查找页只给少量匹配预览，并默认排除 XSHOT Hyper Gel', () =
 
 test('XSHOT 按主系列归组，并把主题系列放到子系列层', () => {
   harness(); const p = page('catalog', { brand: 'xshot' }); p.onShow();
+  p.sort(dataset({ sort: 'series' }));
   while (p.data.hasMore) p.more();
   const labels = p.data.groups.map(group => group.label);
   assert.ok(labels.includes('Excel'));
@@ -764,6 +817,7 @@ test('系列展开按钮绑定实际传给模板的可见数量', () => {
   harness();
   const view = page('catalog', { brand: 'nerf' });
   view.onShow();
+  view.sort(dataset({ sort: 'series' }));
   const group = view.data.groups.find(row => row.count > row.visibleCount);
   assert.ok(group);
   const markup = fs.readFileSync(require.resolve('../miniprogram/pages/catalog/catalog.wxml'), 'utf8');

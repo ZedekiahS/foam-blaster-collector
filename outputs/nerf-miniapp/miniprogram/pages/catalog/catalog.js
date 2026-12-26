@@ -8,6 +8,8 @@ const share = require('../../utils/share');
 const PAGE_SIZE = 24;
 const SERIES_PAGE_SIZE = 8;
 const PREVIEW_PER_SERIES = 4;
+const SORT_STORAGE_KEY = 'nerf-atlas.catalog-sort.v1';
+const SORT_KEYS = ['series', 'images', 'newest', 'name'];
 const KIND_LABELS = { dart: '软镖', round: '球形弹', missile: '泡棉火箭', arrow: '泡棉箭', disc: '飞盘', gel: '凝胶弹' };
 
 function countFilters(filters) {
@@ -49,18 +51,27 @@ function card(model, snapshot) {
 
 Page({
   data: {
-    brand: getBrand('nerf'), brands, query: '', filters: {}, visibleCount: 0, groups: [], hasImageErrors: false, sortKey: 'series',
+    brand: getBrand('nerf'), brands, query: '', filters: {}, visibleCount: 0, groups: [], hasImageErrors: false, sortKey: 'images',
     filterCount: 0, resultCount: 0, storageError: '', emptyState: null,
     activeSeries: '', activeSeriesLabel: '', focused: false, hasMore: false,
     collectionOptions: [{ value: 'all', label: '全部' }, { value: 'missing', label: '未拥有' }, { value: 'owned', label: '已拥有' }, { value: 'wanted', label: '想收' }]
   },
   onLoad(options) {
-    const requested = options.brand && brands.some(brand => brand.id === options.brand) ? options.brand : (getApp().activeBrand || 'nerf');
-    getApp().activeBrand = requested;
+    const app = getApp();
+    const requested = options.brand && brands.some(brand => brand.id === options.brand) ? options.brand : (app.activeBrand || 'nerf');
+    app.activeBrand = requested;
+    let sortKey = app.catalogSort;
+    if (!sortKey) {
+      try { sortKey = wx.getStorageSync(SORT_STORAGE_KEY); }
+      catch { wx.showToast({ title: '排序读取失败，已用有图优先', icon: 'none' }); }
+    }
     this.covers = new ListCovers();
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
-    this.setData({ brand: getBrand(requested), query: (getApp().catalogQueryByBrand || {})[requested] || '' });
+    this.setData({
+      brand: getBrand(requested), query: (app.catalogQueryByBrand || {})[requested] || '',
+      sortKey: SORT_KEYS.includes(sortKey) ? sortKey : 'images'
+    });
     share.enable();
   },
   onShow() { if (!this.limit) this.limit = PAGE_SIZE; if (!this.seriesLimit) this.seriesLimit = SERIES_PAGE_SIZE; this.refresh(); },
@@ -71,7 +82,7 @@ Page({
     this.covers.sync(snapshot.items);
     const filters = (app.filtersByBrand && app.filtersByBrand[brandId]) || {};
     const query = this.data.query || '';
-    const sortKey = this.data.sortKey || 'series';
+    const sortKey = this.data.sortKey;
     // Paging must not reorder cards as their images finish loading or fail.
     const keepOrder = append && sortKey === 'images';
     let scoped = keepOrder ? this.currentMatched : catalog.filterBrandModels(models, brandId, filters, query, snapshot);
@@ -151,7 +162,10 @@ Page({
   },
   sort(e) {
     const sortKey = e.currentTarget.dataset.sort;
-    if (!['series', 'images', 'newest', 'name'].includes(sortKey) || sortKey === this.data.sortKey) return;
+    if (!SORT_KEYS.includes(sortKey) || sortKey === this.data.sortKey) return;
+    getApp().catalogSort = sortKey;
+    try { wx.setStorageSync(SORT_STORAGE_KEY, sortKey); }
+    catch { wx.showToast({ title: '排序未保存，仅本次有效', icon: 'none' }); }
     this.limit = PAGE_SIZE;
     this.seriesLimit = SERIES_PAGE_SIZE;
     this.setData({ sortKey, activeSeries: '', activeSeriesLabel: '' });

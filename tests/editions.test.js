@@ -4,6 +4,22 @@ const root=path.resolve(__dirname,'..');
 const personal=path.join(root,'outputs/nerf-miniapp');
 const company=path.join(root,'outputs/nerf-miniapp-company');
 
+test('两版 Mega 系列去掉重复前缀，保留分支、扳机说明和系列筛选', () => {
+  for (const edition of [personal, company]) {
+    const { models, getModel } = require(path.join(edition, 'miniprogram/data/unified-catalog'));
+    const { filterBrandModels } = require(path.join(edition, 'miniprogram/core/multibrand-catalog'));
+    const elite = 'N-Strike Elite Mega';
+    const both = 'N-Strike Elite Mega / N-Strike Mega';
+    assert.equal(getModel('nerf-dir-cycloneshock-29530').series, both);
+    assert.equal(getModel('nerf-dir-rotofury-30064').series, both + ' (gray trigger)');
+    assert.equal(getModel('nerf-dir-bigshock-30203').series, 'N-Strike Mega');
+    assert.equal(getModel('nerf-dir-bowstrike-35515').series, 'N-Strike / N-Strike Elite');
+    const filtered = filterBrandModels(models, 'nerf', { series: elite }, '');
+    assert.deepEqual(filtered.map(model => model.name).sort(), ['Lightning Bow', 'Magnus', 'Mega ThunderBow']);
+    assert.ok(filterBrandModels(models, 'nerf', {}, 'N-Strike Mega CycloneShock').some(model => model.id === 'nerf-dir-cycloneshock-29530'));
+  }
+});
+
 test('两版设置与收藏集的按钮宽度能覆盖微信 style v2 的默认宽度', () => {
   for (const edition of [personal, company]) {
     const styles = page => fs.readFileSync(path.join(edition, 'miniprogram/pages', page, page + '.wxss'), 'utf8');

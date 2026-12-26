@@ -31,7 +31,8 @@ class ListCovers {
   }
 
   priority(id) {
-    const cover = this.current(id);
+    // A transient error keeps its place for retry. Known blocks still sort last.
+    const cover = this.current(id) || (this.canRetry(id) && references[id]);
     if (!cover) return 4;
     if (cover.local) return 0;
     if (cover.src.startsWith('/')) return 1;

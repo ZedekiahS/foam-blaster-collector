@@ -89,6 +89,14 @@ function createStore(storageAdapter, catalogModels) {
       ids.add(id);
     }
     const coveredModels = new Set();
+    if (data.photoArchive !== undefined) {
+      requireValue(Array.isArray(data.photoArchive), '未关联的本机照片记录无效。');
+      data.photoArchive.forEach(group => {
+        checkReference(group.modelId, group.variantId, true);
+        checkPhotos(group.photos);
+        requireValue(group.photos.length && (!group.coverPhoto || group.photos.includes(group.coverPhoto)), '本机照片组无效。');
+      });
+    }
     data.items.forEach(function (item) {
       requireValue(isObject(item), '收藏记录无效。');
       checkRecordId(item.id);
@@ -338,7 +346,7 @@ function createStore(storageAdapter, catalogModels) {
     };
   }
 
-  // Text backups never carry file paths or public/community data into another device.
+  // Whitelist the fields shared by both editions. Imported data cannot set publication flags.
   function textRecords(data) {
     return {
       schemaVersion: SCHEMA_VERSION, scope: 'private-local', nextId: data.nextId,
@@ -364,7 +372,7 @@ function createStore(storageAdapter, catalogModels) {
     return {
       app: '软弹收藏家', backupVersion: 1, exportedAt: new Date().toISOString(),
       photosOmitted: state.items.reduce(function (count, item) { return count + item.photos.length; }, 0),
-      data: textRecords(state)
+      data: textRecords(Object.assign({}, state, { reviews: state.reviews.map(privateReview).filter(Boolean) }))
     };
   }
 
@@ -380,6 +388,8 @@ function createStore(storageAdapter, catalogModels) {
       requireValue(timestampIsValid(backup.exportedAt), '备份时间无效，请检查备份内容。');
       requireValue(isObject(backup.data), '备份缺少收藏记录。');
       const data = backup.data;
+      // Never treat a pasted path as an on-device file, including archived photos.
+      delete data.photoArchive;
       if (data.collectionSets === undefined) data.collectionSets = [];
       validateData(data);
       if (backup.photosOmitted !== undefined) requireValue(Number.isSafeInteger(backup.photosOmitted) && backup.photosOmitted >= 0, '备份照片数量无效。');
@@ -398,17 +408,45 @@ function createStore(storageAdapter, catalogModels) {
 
   function inspectBackup(text) { return readBackup(text).summary; }
 
-  function restoreBackup(text, confirmed) {
+  function restoreBackup(text, confirmed, { keepLocalPhotos = false } = {}) {
     requireValue(confirmed === true, '请先确认替换当前设备的文字记录。');
     const backup = readBackup(text);
     return change(function (next) {
+      const archive = next.photoArchive || [];
+      if (keepLocalPhotos) {
+        const byId = new Map(backup.data.items.map(item => [item.id, item]));
+        for (const local of next.items) {
+          if (!local.photos.length) continue;
+          const item = byId.get(local.id);
+          const { modelId, variantId, photos, coverPhoto } = local;
+          if (item && item.modelId === modelId && item.variantId === variantId) {
+            item.photos = photos;
+            if (coverPhoto) item.coverPhoto = coverPhoto;
+          } else {
+            archive.push({ modelId, variantId, photos, coverPhoto });
+          }
+        }
+      }
       Object.keys(next).forEach(function (key) { delete next[key]; });
       Object.assign(next, backup.data);
+      if (archive.length) next.photoArchive = archive;
       return backup.summary;
     });
   }
 
-  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, removePublishedReviews, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup: restoreBackup };
+  function recoverPhotos(index) {
+    return change(next => {
+      const group = next.photoArchive && next.photoArchive[index];
+      requireValue(Number.isInteger(index) && group, '这组照片已取回，请刷新后重试。');
+      const item = { id: nextId(next, 'item'), modelId: group.modelId, variantId: group.variantId, quantity: 1, note: '', photos: group.photos };
+      if (group.coverPhoto && !next.items.some(other => other.modelId === group.modelId && other.coverPhoto)) item.coverPhoto = group.coverPhoto;
+      next.items.push(item);
+      next.photoArchive.splice(index, 1);
+      return item;
+    });
+  }
+
+  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, removePublishedReviews, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup, recoverPhotos };
 }
 
 // Aggregate one variant only. A later current record replaces the same user's old vote.

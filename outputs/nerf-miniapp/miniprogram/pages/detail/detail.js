@@ -155,7 +155,7 @@ Page({
       const paths=await photos.chooseSavedPhotos(6-this.data.photos.length);
       if(this.unloaded){photos.removeUnreferenced(paths,ui.state());return;}
       this.pendingPhotos.push(...paths);this.setData({photos:this.data.photos.concat(paths)});this.draftChanged();
-    }catch(error){const message=error.errMsg||error.message||'';if(!this.unloaded&&!/cancel/i.test(message))this.setData({error:'照片未添加。请检查微信照片授权。'+message});}
+    }catch(error){if(!this.unloaded)this.setData({error:photos.photoError(error)});}
     finally{if(!this.unloaded)this.setData({photoBusy:false});}
   },
   toggleCover(e){

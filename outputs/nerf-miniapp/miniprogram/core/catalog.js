@@ -76,6 +76,10 @@ function matchesQuery(model, variant, unit, mode, tokens) {
   if (!tokens.length) return true;
   const words = [model.id, model.name, model.englishName, model.series, model.summary, model.ammo, model.releaseYear,
     model.localizedName && model.localizedName.regionalProductCode].concat(model.aliases || []);
+  if (model.series === 'N Series') words.push('N-Series');
+  if (model.ammo && tokens.some(token => /[\u4e00-\u9fff]/.test(token))) {
+    words.push(require('../data/product-details').ammoLabel(model.ammo));
+  }
   if (variant) words.push(variant.name, variant.productCode, variant.year,
     facetText('region', variant.region), facetText('trigger', variant.trigger));
   if (unit) words.push(unit.name);

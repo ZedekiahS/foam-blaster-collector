@@ -12,7 +12,7 @@ function normalizeThread(result) {
   return {
     available: value.available !== false,
     nextCursor: value.nextCursor || null,
-    post: value.post || null,
+    post: value.post,
     replies: Array.isArray(value.replies) ? value.replies : []
   };
 }
@@ -29,6 +29,7 @@ function checked(response) {
   if (typeof value.error === 'string' && value.error) {
     const error = new Error(value.error);
     error.userFacing = true;
+    error.code = value.code;
     throw error;
   }
   return response;

@@ -290,6 +290,44 @@ test('图鉴和收藏集换用本机封面后，忽略旧图事件，本机文�
   assert.doesNotMatch(JSON.stringify([catalog.onShareAppMessage(), catalog.onShareTimeline()]), /wxfile/);
 });
 
+test('N Series 预览、展开和系列筛选都包含 Flex', () => {
+  const page = catalogPage('series');
+  while (page.data.hasMore) page.more();
+  const group = page.data.groups.find(group => group.key === 'n-series');
+  assert.equal(group.count, 13);
+  page.series({ currentTarget: { dataset: { series: group.key } } });
+  const ids = () => visibleCards(page).map(entry => entry.item.id).sort();
+  assert.equal(page.data.resultCount, group.count);
+  const expanded = ids();
+  assert.ok(expanded.includes('nerf-dir-flex-91709'));
+  page.quick({ currentTarget: { dataset: { key: 'series', value: group.label } } });
+  assert.deepEqual(ids(), expanded);
+  page.quick({ currentTarget: { dataset: { key: 'series', value: '' } } });
+  page.updateQuery('N-Series');
+  assert.deepEqual(ids(), expanded);
+});
+
+test('有图优先从详情返回后仍可原位重试临时失败的封面，不重试灰图', () => {
+  const page = catalogPage('images');
+  page.switchBrand({ currentTarget: { dataset: { brand: 'xshot' } } });
+  const cards = visibleCards(page);
+  const failed = cards[1];
+  const blocked = cards.find(entry => entry.item.cover.src.includes('wikia'));
+  const original = failed.item.cover.src;
+  page.imageError(coverError(failed.item));
+  page.imageLoaded({ ...coverError(blocked.item), detail: BLOCKED });
+  page.onShow();
+  const retry = visibleCards(page)[1];
+  assert.equal(retry.item.id, failed.item.id);
+  assert.equal(retry.item.cover, null);
+  assert.equal(page.data.hasImageErrors, true);
+  page.patches.length = 0;
+  page.retryImages();
+  assert.deepEqual(coverPatchKeys(page), [retry.path + '.cover', retry.path + '.coverAttempt']);
+  assert.equal(retry.item.cover.src, original);
+  assert.equal(page.data.hasImageErrors, false);
+});
+
 test('有图优先加载更多时，已显示的卡片不会因图片回调而被挤到末页', () => {
   const page = catalogPage();
   page.sort({ currentTarget: { dataset: { sort: 'images' } } });

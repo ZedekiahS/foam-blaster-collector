@@ -115,6 +115,62 @@ function pageHarness(store) {
   return { page, modal: () => modal };
 }
 
+test('从本机文字备份恢复时保留匹配的实物照片和封面，不接受粘贴的路径', () => {
+  const { store } = setup();
+  const item = store.snapshot().items[0];
+  const local = store.saveItem({ ...item, coverPhoto: item.photos[0] });
+  const text = JSON.stringify(store.exportBackup());
+  store.saveItem({ ...local, note: '新备注' });
+  const h = pageHarness(store);
+  h.page.backupInput({ detail: { value: text } });
+  h.page.importData();
+  assert.match(h.modal().content, /本机照片/);
+  h.modal().success({ confirm: true });
+  assert.deepEqual(store.snapshot().items, [local]);
+  const tampered = JSON.parse(text);
+  tampered.data.items[0].photos = ['saved://other.jpg'];
+  tampered.data.items[0].coverPhoto = 'saved://other.jpg';
+  tampered.data.photoArchive = [{ photos: ['saved://injected.jpg'] }];
+  h.page.backupInput({ detail: { value: JSON.stringify(tampered) } });
+  h.page.importData();
+  h.modal().success({ confirm: true });
+  assert.deepEqual(store.snapshot().items, [local]);
+  assert.doesNotMatch(JSON.stringify(store.snapshot()), /other.jpg|injected/);
+});
+
+test('编号相同但型号不同的本机照片单独保留，重复恢复和重启后可取回', () => {
+  const { store, adapter } = setup();
+  const item = store.snapshot().items[0];
+  store.saveItem({ ...item, coverPhoto: item.photos[0] });
+  const backup = store.exportBackup();
+  Object.assign(backup.data.items[0], { modelId: 'beta', variantId: 'beta-one' });
+  const h = pageHarness(store);
+  for (let i = 0; i < 2; i++) {
+    h.page.backupInput({ detail: { value: JSON.stringify(backup) } });
+    h.page.importData();
+    h.modal().success({ confirm: true });
+    assert.deepEqual(store.snapshot().items[0].photos, []);
+    assert.equal(store.stats().recordCount, 1);
+    assert.equal(h.page.data.archives.length, 1);
+    assert.doesNotMatch(JSON.stringify(store.exportBackup()), /saved:|photoArchive/);
+  }
+  const reloaded = createStore(adapter, catalog), view = pageHarness(reloaded);
+  view.page.onShow();
+  assert.equal(view.page.data.archives.length, 1);
+  const event = { currentTarget: { dataset: { index: 0 } } };
+  view.page.recoverPhotos(event);
+  view.modal().success({ confirm: false });
+  assert.equal(reloaded.stats().recordCount, 1);
+  view.page.recoverPhotos(event);
+  view.modal().success({ confirm: true });
+  assert.equal(view.page.data.archives.length, 0);
+  const added = reloaded.snapshot().items[1];
+  assert.equal(added.modelId, 'alpha');
+  assert.notEqual(added.id, backup.data.items[0].id);
+  assert.deepEqual(added.photos, item.photos);
+  assert.equal(added.coverPhoto, item.photos[0]);
+});
+
 test('恢复页面要求确认覆盖，取消不修改；成功后清除输入', () => {
   const { store, adapter } = setup(), h = pageHarness(store), writes = adapter.writes;
   h.page.backupInput({ detail: { value: JSON.stringify(backup()) } });

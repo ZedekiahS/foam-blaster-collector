@@ -448,6 +448,70 @@ const mediaPush = (traceId, suggest, errcode = 0) => ({
   result: { suggest, label: suggest === 'pass' ? 100 : 20002 }
 });
 
+test('早于资料落库的头像回调只使用首次结果，重复和超期的收据不会放行', async () => {
+  for (const suggest of ['pass', 'risky']) {
+    const h = cloudHarness();
+    await h.push(mediaPush('trace-1', suggest));
+    await h.push(mediaPush('trace-1', suggest === 'pass' ? 'risky' : 'pass'));
+    const saved = await saveAvatar(h, AVATAR_A);
+    assert.equal(saved.avatarStatus, suggest === 'pass' ? '' : 'rejected');
+    assert.equal(saved.avatarUrl, suggest === 'pass' ? AVATAR_A : '');
+    assert.equal(saved.pendingAvatarUrl, '');
+    await h.push(mediaPush('trace-1', 'pass'));
+    assert.deepEqual(await h.call({ action: 'profile' }), saved);
+  }
+  const h = cloudHarness();
+  await h.push(mediaPush('trace-1', 'pass'));
+  const early = h.rows('community_users').find(row => row.receipts);
+  early.receipts[0].expiresAt = Date.now() - 1;
+  assert.equal((await saveAvatar(h, AVATAR_A)).avatarStatus, 'pending');
+});
+
+test('回调查询与资料提交交错时再次匹配，未知结果保存数量受限', async () => {
+  const h = cloudHarness();
+  h.afterNextProfileRead = () => saveAvatar(h, AVATAR_A);
+  await h.push(mediaPush('trace-1', 'pass'));
+  const user = h.rows('community_users').find(row => row.openid);
+  assert.equal(user.avatarUrl, AVATAR_A);
+  assert.equal(user.avatarStatus, '');
+  for (let i = 0; i < 70; i++) await h.push(mediaPush('unknown-' + i, 'pass'));
+  const receiptRows = h.rows('community_users').filter(row => row.receipts);
+  assert.equal(receiptRows.length, 1);
+  assert.equal(receiptRows[0].receipts.length, 64);
+  assert.doesNotMatch(JSON.stringify(receiptRows), /unknown-|cloud:\/\//);
+});
+
+test('头像回调丢失后可重新送审，超时及替换后的旧结果都不会公开', async () => {
+  const h = cloudHarness();
+  await saveAvatar(h, AVATAR_A);
+  await h.push(mediaPush('trace-1', 'pass'));
+  await saveAvatar(h, AVATAR_B);
+  h.rows('community_users').find(row => row.openid).avatarDeadline = Date.now() - 1;
+  const expired = await h.call({ action: 'profile' });
+  assert.equal(expired.avatarStatus, 'failed');
+  assert.equal(expired.pendingAvatarUrl, '');
+  assert.equal(expired.avatarUrl, AVATAR_A);
+  assert.equal((await saveAvatar(h, AVATAR_B)).avatarStatus, 'pending');
+  assert.equal(h.mediaChecks.length, 3);
+  await h.push(mediaPush('trace-2', 'pass'));
+  assert.equal((await h.call({ action: 'profile' })).avatarStatus, 'pending');
+  h.rows('community_users').find(row => row.openid).avatarDeadline = Date.now() - 1;
+  await h.push(mediaPush('trace-3', 'pass'));
+  assert.equal((await h.call({ action: 'profile' })).avatarUrl, AVATAR_A);
+  assert.equal((await h.call({ action: 'profile' })).avatarStatus, 'failed');
+});
+
+test('主题和回复均明确告知客户端主题已移除', async () => {
+  const h = cloudHarness();
+  h.seed('community_posts', [{ _id: 'post', status: 'removed' }]);
+  for (const event of [{ action: 'thread', id: 'post' }, { action: 'reply', postId: 'post', text: '回复' }]) {
+    const result = await h.call(event);
+    assert.equal(result.code, 'THREAD_GONE');
+    assert.match(result.error, /已被移除/);
+  }
+  assert.equal(h.rows('community_replies').length, 0);
+});
+
 test('新头像提交异步检查，审核通过前不公开，通过后才用于新帖子', async () => {
   const h = cloudHarness();
   const saved = await saveAvatar(h, AVATAR_A);

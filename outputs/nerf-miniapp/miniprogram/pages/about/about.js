@@ -1,4 +1,5 @@
 const ui=require('../../utils/ui');
+const { getModel }=require('../../data/unified-catalog');
 const openImages=require('../../data/open-images');
 const openImageCredits=Object.values(openImages).map(image=>({
   title:image.title,
@@ -8,7 +9,32 @@ const openImageCredits=Object.values(openImages).map(image=>({
   licenseUrl:image.licenseUrl
 }));
 Page({
-  data:{openImageCount:Object.keys(openImages).length,openImageCredits,showImageCredits:false,showImport:false,backupText:'',error:''},
+  data:{openImageCount:Object.keys(openImages).length,openImageCredits,showImageCredits:false,showImport:false,backupText:'',error:'',archives:[]},
+  onShow(){this.refreshPhotos();},
+  refreshPhotos(){
+    const groups=ui.state().photoArchive||[];
+    this.setData({archives:groups.map((group,index)=>{
+      const model=getModel(group.modelId);
+      return {index,name:model?model.name:group.modelId,count:group.photos.length};
+    })});
+  },
+  previewPhotos(e){
+    const group=(ui.state().photoArchive||[])[Number(e.currentTarget.dataset.index)];
+    if(group)wx.previewImage({urls:group.photos});
+  },
+  recoverPhotos(e){
+    const index=Number(e.currentTarget.dataset.index);
+    const group=this.data.archives[index];
+    if(!group)return;
+    wx.showModal({title:'取回本机照片？',content:`将用这 ${group.count} 张照片为 ${group.name} 新建一条收藏，数量为 1。已有收藏和封面不变。`,confirmText:'取回',success:result=>{
+      if(!result.confirm)return;
+      ui.run(this,()=>{
+        getApp().store.recoverPhotos(index);
+        this.refreshPhotos();
+        wx.showToast({title:'已存入收藏',icon:'success'});
+      });
+    }});
+  },
   toggleImageCredits(){this.setData({showImageCredits:!this.data.showImageCredits});},
   copyImageCredit(e){
     const image=this.data.openImageCredits[Number(e.currentTarget.dataset.index)];
@@ -34,13 +60,14 @@ Page({
       this.importPending=true;
       wx.showModal({
         title:'替换本机文字记录？',
-        content:`将恢复 ${summary.itemCount} 条收藏、${summary.wantedCount} 个想收、${summary.collectionSetCount} 个收藏集和 ${summary.reviewCount} 条私人评分。现有文字记录将被替换，请先备份。照片需重新添加，原照片文件不会删除。`,
+        content:`将恢复 ${summary.itemCount} 条收藏、${summary.wantedCount} 个想收、${summary.collectionSetCount} 个收藏集和 ${summary.reviewCount} 条本机评分。现有文字记录将被替换，请先备份。编号、型号和版本一致时保留本机照片和封面，其余照片可在本页取回。`,
         confirmText:'确认恢复',
         success:result=>{
           this.importPending=false;
           if(!result.confirm) return;
           ui.run(this,()=>{
-            store.restoreBackup(text,true);
+            store.restoreBackup(text,true,{keepLocalPhotos:true});
+            this.refreshPhotos();
             this.setData({backupText:'',showImport:false});
             wx.showToast({title:'文字记录已恢复',icon:'success'});
           });

@@ -13,7 +13,7 @@ const reviewReports = db.collection('review_reports');
 const users = db.collection('community_users');
 
 // Expected refusals carry a userFacing flag; main() returns their text so the client can show it.
-function fail(message) { const error = new Error(message); error.userFacing = true; throw error; }
+function fail(message, code) { const error = new Error(message); error.userFacing = true; error.code = code; throw error; }
 function validModelId(value) { return value === '' || (typeof value === 'string' && /^[a-z0-9-]{1,120}$/i.test(value)); }
 function validTargetId(value) { return typeof value === 'string' && /^[a-z0-9_-]{1,128}$/i.test(value); }
 // Only files this app uploaded to community-avatars/ (see core/community.js); never arbitrary web images.
@@ -47,8 +47,22 @@ function profileView(row, openid) {
 }
 
 async function profileRow(openid) {
-  const result = await users.doc(recordId('profile', openid, 'self')).get();
-  return result && result.data ? result.data : {};
+  const ref = users.doc(recordId('profile', openid, 'self'));
+  const { data: row } = await ref.get();
+  if (!row || row.avatarStatus !== 'pending') return row || {};
+  const deadline = row.avatarDeadline || +new Date(row.updatedAt) + 30 * 60000;
+  let status = 'failed';
+  if (deadline > Date.now()) {
+    const { data } = await users.doc('avatar-receipts').get();
+    const key = crypto.createHash('sha256').update(row.avatarTraceId).digest('hex');
+    const early = data && data.receipts.find(item => item.key === key && item.expiresAt > Date.now());
+    if (!early) return row;
+    status = early.status;
+  }
+  const update = { pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: status === 'passed' ? '' : status, avatarCheckedAt: db.serverDate() };
+  if (status === 'passed') update.avatarUrl = row.pendingAvatarUrl;
+  await users.where({ _id: row._id, avatarStatus: 'pending', avatarTraceId: row.avatarTraceId }).update({ data: update });
+  return (await ref.get()).data;
 }
 
 async function profile(openid) {
@@ -81,7 +95,7 @@ async function saveProfile(event, openid) {
         Object.assign(changes, { avatarUrl, pendingAvatarUrl: '', avatarTraceId: '', avatarStatus: '' });
       }
     } else if (avatarUrl !== row.pendingAvatarUrl || row.avatarStatus !== 'pending') {
-      Object.assign(changes, { pendingAvatarUrl: avatarUrl, avatarTraceId: await submitAvatarCheck(avatarUrl, openid), avatarStatus: 'pending' });
+      Object.assign(changes, { pendingAvatarUrl: avatarUrl, avatarTraceId: await submitAvatarCheck(avatarUrl, openid), avatarStatus: 'pending', avatarDeadline: Date.now() + 30 * 60000 });
     }
   }
   // Keep the external moderation request outside transaction retries.
@@ -93,7 +107,8 @@ async function saveProfile(event, openid) {
     else await ref.set({ data: { openid, ...changes } });
     saved = profileView({ ...current, ...changes }, openid);
   });
-  return saved;
+  // Read the handoff after committing so a concurrent push always sees the pending trace or is recovered here.
+  return changes.avatarTraceId ? profile(openid) : saved;
 }
 
 async function checkText(content, openid) {
@@ -131,7 +146,7 @@ async function thread(event, openid) {
   const id = String(event.id || '');
   if (!validTargetId(id)) fail('主题地址无效。');
   const { data: post } = await posts.doc(id).get();
-  if (!post || post.status !== 'published') fail('主题不存在或已被移除。');
+  if (!post || post.status !== 'published') fail('主题不存在或已被移除。', 'THREAD_GONE');
   const { rows, nextCursor } = await readPage(replies, { postId: id, status: 'published' }, 'createdAt', event.cursor);
   return { available: true, post: postView(post, openid), replies: rows.reverse().map(row => replyView(row, openid)), nextCursor };
 }
@@ -180,7 +195,7 @@ async function reply(event, openid) {
   await db.runTransaction(async transaction => {
     const postRef = transaction.collection('community_posts').doc(postId);
     const { data: post } = await postRef.get();
-    if (!post || post.status !== 'published') fail('主题不存在或已被移除。');
+    if (!post || post.status !== 'published') fail('主题不存在或已被移除。', 'THREAD_GONE');
     const replyRef = transaction.collection('community_replies').doc(id);
     const { data: previous } = await replyRef.get();
     if (previous) {
@@ -290,7 +305,7 @@ exports.main = async function (event) {
   try {
     return await dispatch(event);
   } catch (error) {
-    if (error && error.userFacing) return { error: error.message };
+    if (error && error.userFacing) return error.code ? { error: error.message, code: error.code } : { error: error.message };
     throw error;
   }
 };

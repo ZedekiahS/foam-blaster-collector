@@ -430,6 +430,53 @@ test('更多主题加载失败时提示留在列表底部，重试仍接着加�
   assert.equal(forum.data.retryAppend, false, '整页刷新失败的提示仍在顶部');
 });
 
+test('主题明确下架时清空正文和回复，迟到的发布结果不能恢复旧页面', async () => {
+  const h = harness();
+  const thread = page('forum-thread', { id: 'topic' });
+  const content = { post: {id:'topic',text:'正文'}, replies:[{id:'recent'}], nextCursor:{ time:1,id:'recent' } };
+  h.wx.cloud.callFunction = async () => ({result:content});
+  await thread.load();
+  thread.input({detail:{value:'待发布'}});
+  let finish;
+  h.app.community.reply = () => new Promise(resolve => { finish = resolve; });
+  const send = thread.reply();
+  h.wx.cloud.callFunction = async () => ({result:{error:'主题已撤下。',code:'THREAD_GONE'}});
+  await thread.olderReplies();
+  finish(content);
+  await send;
+  assert.equal(thread.data.post, null);
+  assert.deepEqual(thread.data.replies, []);
+  assert.equal(thread.data.nextCursor, null);
+  assert.equal(thread.data.replyText, '');
+  assert.equal(thread.data.retryOlder, false);
+  assert.equal(thread.data.publishing, false);
+  assert.match(thread.data.loadError, /已撤下/);
+  assert.equal(h.toasts.length, 0);
+});
+
+test('普通网络故障保留主题与草稿，回复确认主题消失时忽略迟到的刷新', async () => {
+  const h = harness();
+  const thread = page('forum-thread', { id:'topic' });
+  const content = {post:{id:'topic'},replies:[{id:'recent'}]};
+  h.app.community.thread = async () => content;
+  await thread.load();
+  thread.input({detail:{value:'草稿'}});
+  h.app.community.thread = async () => { throw new Error('断网'); };
+  await thread.load();
+  assert.equal(thread.data.post.id, 'topic');
+  assert.equal(thread.data.replyText, '草稿');
+  let finish;
+  h.app.community.thread = () => new Promise(resolve => { finish = resolve; });
+  const refresh = thread.load();
+  h.wx.cloud.callFunction = async () => ({result:{error:'主题不存在或已被移除。',code:'THREAD_GONE'}});
+  await thread.reply();
+  finish(content);
+  await refresh;
+  assert.equal(thread.data.post, null);
+  assert.deepEqual(thread.data.replies, []);
+  assert.match(thread.data.loadError, /已被移除/);
+});
+
 test('更早回复加载失败时在回复区重试原游标，首屏和整页刷新失败仍在顶部', async () => {
   const h = harness();
   const thread = page('forum-thread', { id: 'topic' });
@@ -876,6 +923,72 @@ test('本地存储失败保留收藏和评语输入，且不显示保存成功',
   assert.equal(view.data.reviewText, '我的体验');
   assert.equal(h.app.store.snapshot().reviews.length, 0);
   assert.equal(h.toasts.length, 0);
+});
+
+test('收藏集日期下限按设备本地日期计算，跨午夜返回时刷新', () => {
+  harness();
+  const NativeDate = Date, previous = process.env.TZ;
+  let now = '2026-01-01T00:45:00Z';
+  try {
+    global.Date = class extends NativeDate {
+      constructor(...args) { super(...(args.length ? args : [now])); }
+    };
+    process.env.TZ = 'America/New_York';
+    const view = page('collection-set');
+    assert.equal(view.data.today, '2025-12-31');
+    now = '2026-01-01T05:05:00Z';
+    view.onShow();
+    assert.equal(view.data.today, '2026-01-01');
+    process.env.TZ = 'Asia/Shanghai';
+    now = '2025-12-31T17:30:00Z';
+    assert.equal(page('collection-set').data.today, '2026-01-01');
+  } finally {
+    global.Date = NativeDate;
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
+});
+
+test('压缩失败或返回原路径时只允许保存不超过 5 MB 的原图', async () => {
+  for (const compress of [o => o.fail({ errMsg: 'compressImage:fail' }), o => o.success({ tempFilePath: o.src }), undefined]) {
+    const h = harness();
+    h.wx.compressImage = compress;
+    h.mediaFiles[0].size = 18 * 1024 * 1024;
+    const view = detail();
+    await view.addPhoto();
+    assert.match(view.data.error, /压缩.*5 MB/);
+    assert.equal(h.saveCount, 0);
+    h.mediaFiles[0].size = 5 * 1024 * 1024;
+    await view.addPhoto();
+    assert.deepEqual(h.savedTempPaths, [h.mediaFiles[0].tempFilePath]);
+    assert.equal(view.data.error, '');
+  }
+});
+
+test('按实际压缩文件大小把关，空间不足、授权拒绝和取消选择分别处理', async () => {
+  const h = harness(), view = detail();
+  h.mediaFiles[0].size = 18 * 1024 * 1024;
+  let compressedSize = 6 * 1024 * 1024;
+  h.fs.stat = options => {
+    assert.match(options.path, /^compressed:/);
+    options.success({ stats: { size: compressedSize } });
+  };
+  await view.addPhoto();
+  assert.match(view.data.error, /5 MB/);
+  assert.equal(h.saveCount, 0);
+  compressedSize = 4000;
+  h.fs.saveFile = o => o.fail({ errMsg: 'saveFile:fail the maximum size of the file storage limit is exceeded' });
+  await view.addPhoto();
+  assert.match(view.data.error, /空间不足/);
+  assert.doesNotMatch(view.data.error, /授权/);
+  h.wx.chooseMedia = o => o.fail({ errMsg: 'chooseMedia:fail cancel' });
+  await view.addPhoto();
+  assert.equal(view.data.error, '');
+  h.wx.requirePrivacyAuthorize = o => o.fail({ errMsg: 'requirePrivacyAuthorize:fail privacy permission is not authorized' });
+  await view.addPhoto();
+  assert.match(view.data.error, /授权/);
+  assert.equal(view.data.photoBusy, false);
+  assert.deepEqual(view.data.photos, []);
 });
 
 test('照片先转为持久路径，保存收藏后退出不删除仍引用的文件', async () => {
@@ -1414,6 +1527,120 @@ test('搜索不要求输入连字符，收藏集与图鉴使用相同的分词�
   const search = value => { set.search({ detail: { value } }); return set.data.results.length; };
   assert.ok(search('rapid strike') > 0);
   assert.ok(search('longshot cs6') > 0);
+});
+
+test('换机按云端评价回填分值和文字，只改文字不改分，也不误报未保存', async () => {
+  const h = harness();
+  h.cloudReviews.set(model.id, { score: 2, text: '云端体验', mine: true });
+  const view = detail();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(view.data.score, 2);
+  assert.equal(view.data.reviewText, '云端体验');
+  view.toggleWanted();
+  assert.ok(!h.leaveMessage);
+  view.input(event('reviewText', '只改文字'));
+  assert.ok(h.leaveMessage);
+  await view.saveReview();
+  assert.equal(h.cloudReviews.get(model.id).score, 2);
+  assert.equal(h.cloudReviews.get(model.id).text, '只改文字');
+  assert.ok(!h.leaveMessage);
+});
+
+test('公开评价迟到时逐项保留用户输入，不拿私人评分预填公开表单', async () => {
+  const h = harness();
+  h.app.store.saveReview({ modelId: model.id, variantId: variant.id, score: 1, text: '私密备注' });
+  let finish;
+  h.app.publicReviews.list = () => new Promise(resolve => { finish = resolve; });
+  const view = detail();
+  assert.equal(view.data.score, 8);
+  assert.equal(view.data.reviewText, '');
+  const result = { mine: { score: 2, text: '旧评价' }, comments: [] };
+  view.input(event('reviewText', '新草稿'));
+  finish(result);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(view.data.score, 2);
+  assert.equal(view.data.reviewText, '新草稿');
+  const second = detail();
+  second.score({ detail: { value: 5 } });
+  finish(result);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(second.data.score, 5);
+  assert.equal(second.data.reviewText, '旧评价');
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/detail/detail.wxml'), 'utf8');
+  assert.match(markup, /disabled="[^"]*publicState !== 'ready'[^"]*" bindtap="saveReview"/);
+});
+
+test('换页后旧删除或旧发布回包都不能覆盖新发布的评分', async () => {
+  for (const operation of ['remove', 'save']) {
+    const h = harness();
+    const original = detail();
+    original.input(event('reviewText', '第一条'));
+    await original.saveReview();
+    const service = h.app.publicReviews;
+    const send = service[operation];
+    let release;
+    const wait = new Promise(resolve => { release = resolve; });
+    service[operation] = async input => {
+      const result = await send(input);
+      await wait;
+      return result;
+    };
+    if (operation === 'remove') original.removeReview();
+    else {
+      original.input(event('reviewText', '旧请求'));
+      original.saveReview();
+    }
+    unload(original);
+    service[operation] = send;
+    const current = detail();
+    await new Promise(resolve => setImmediate(resolve));
+    current.input(event('reviewText', '新评价'));
+    await current.saveReview();
+    release();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(h.cloudReviews.get(model.id).text, '新评价');
+    assert.equal(h.app.store.snapshot().reviews[0].text, '新评价');
+    assert.equal(original.writesAfterUnload, 0);
+  }
+});
+
+test('首次发布延迟返回时，重进详情保存收藏会复用刚自动创建的记录', async () => {
+  const h = harness();
+  const original = detail();
+  const save = h.app.publicReviews.save;
+  let release;
+  h.app.publicReviews.save = input => new Promise(resolve => { release = () => resolve(save(input)); });
+  original.input(event('reviewText', '首评'));
+  const pending = original.saveReview();
+  unload(original);
+  const current = detail();
+  current.input(event('note', '收藏备注'));
+  release();
+  await pending;
+  const id = h.app.store.snapshot().items[0].id;
+  current.saveItem();
+  assert.deepEqual(h.app.store.snapshot().items.map(item => [item.id, item.note]), [[id, '收藏备注']]);
+  assert.equal(original.writesAfterUnload, 0);
+});
+
+test('公司版复制备份只保留私人和旧版未标明来源的评分，排除新发布的体验全文和历史', async () => {
+  const h = harness();
+  h.app.store.saveReview({ modelId: model.id, variantId: variant.id, score: 2, text: '旧版私人记录' });
+  const original = h.app.store.snapshot().reviews;
+  const view = detail();
+  for (const text of ['首条公开内容', '第二条公开内容']) {
+    view.input(event('reviewText', text));
+    await view.saveReview();
+  }
+  const other = detail({ id: 'retaliator', variant: 'retaliator-au' });
+  other.input(event('reviewText', '其他型号公开内容'));
+  await other.saveReview();
+  page('about').exportData();
+  assert.doesNotMatch(h.clipboard, /公开内容/);
+  assert.deepEqual(JSON.parse(h.clipboard).data.reviews, original);
+  assert.equal(h.app.store.snapshot().reviews.length, 2);
+  const markup = fs.readFileSync(require.resolve('../miniprogram/pages/about/about.wxml'), 'utf8');
+  assert.match(markup, /旧版.*评分.*历史/);
 });
 
 test('作者可以删除自己的公开评价，收藏记录保留，删除失败时不改动本机评分', async () => {

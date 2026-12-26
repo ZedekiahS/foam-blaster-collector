@@ -38,6 +38,35 @@ test('个人版评分导入公司版后，删除同型号的公开评价不丢�
   assert.deepEqual(store.snapshot().items, original.snapshot().items);
 });
 
+test('两版图鉴能搜到详情展示的中文弹种，英文搜索不受影响', () => {
+  for (const edition of [personal, company]) {
+    const { models } = require(path.join(edition, 'miniprogram/data/unified-catalog'));
+    const { getProductDetails } = require(path.join(edition, 'miniprogram/data/product-details'));
+    const { filterBrandModels } = require(path.join(edition, 'miniprogram/core/multibrand-catalog'));
+    for (const [brand, ammo] of [['dart-zone', '全长软弹'], ['xshot', 'XSHOT 泡棉软弹'], ['nerf', 'N1 软弹']]) {
+      const displayed = models.filter(model => model.brandId === brand && getProductDetails(model).facts.some(
+        fact => fact.title === '适用弹种' && fact.value.includes(ammo)));
+      assert.ok(displayed.length > 0);
+      const results = filterBrandModels(models, brand, {}, ammo);
+      assert.deepEqual(displayed.filter(model => !results.includes(model)).map(model => model.id), [], ammo);
+    }
+    assert.equal(filterBrandModels(models, 'dart-zone', {}, 'full length darts').length > 0, true);
+  }
+});
+
+test('两版详情移除引用标记并保留产品编号、随附件和动力筛选依据', () => {
+  for (const edition of [personal, company]) {
+    const { models } = require(path.join(edition, 'miniprogram/data/unified-catalog'));
+    const { getProductDetails, getFilterSpecs } = require(path.join(edition, 'miniprogram/data/product-details'));
+    for (const model of models) {
+      for (const fact of getProductDetails(model).facts) assert.doesNotMatch(String(fact.value), /\{\{cite web|&#9[13];/, model.id);
+    }
+    assert.equal(getFilterSpecs('dart-zone-ptt-talon').n, '6330');
+    assert.equal(getFilterSpecs('nerf-dir-mega-mastodon-35457').f, '全自动');
+    assert.equal(getFilterSpecs('nerf-dir-clear-shot-26846').k, '1 Clear Shot、1 Clear Shot 瞄具、4 Zombie Strike 软弹');
+  }
+});
+
 test('两版 Mega 系列去掉重复前缀，保留分支、扳机说明和系列筛选', () => {
   for (const edition of [personal, company]) {
     const { models, getModel } = require(path.join(edition, 'miniprogram/data/unified-catalog'));

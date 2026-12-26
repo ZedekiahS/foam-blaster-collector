@@ -36,7 +36,7 @@ Page({
     this.setId = options.id || '';
     this.selectedIds = [];
     this.covers = new ListCovers();
-    const today = new Date().toISOString().slice(0, 10);
+    const today = ui.dateText(new Date()).slice(0, 10);
     const app = getApp();
     if (!app.store) {
       this.setData({ storageError: app.storageError || '本机记录暂时无法读取。', today });
@@ -69,7 +69,7 @@ Page({
     });
     const hasImageErrors = selected.some(item => this.covers.canRetry(item.id));
     const ownedCount = selected.filter(item => item.owned).length;
-    this.setData({ selected, ownedCount, hasImageErrors, progress: selected.length ? Math.round(ownedCount / selected.length * 100) : 0 });
+    this.setData({ today: ui.dateText(new Date()).slice(0, 10), selected, ownedCount, hasImageErrors, progress: selected.length ? Math.round(ownedCount / selected.length * 100) : 0 });
     this.refreshResults();
   },
   retryImages() {

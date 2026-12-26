@@ -567,6 +567,72 @@ test('本地存储失败保留收藏输入，且不显示保存成功', () => {
   assert.ok(view.data.error);
   assert.equal(h.toasts.length, 0);
 });
+test('收藏集日期下限按设备本地日期计算，跨午夜返回时刷新', () => {
+  harness();
+  const NativeDate = Date, previous = process.env.TZ;
+  let now = '2026-01-01T00:45:00Z';
+  try {
+    global.Date = class extends NativeDate {
+      constructor(...args) { super(...(args.length ? args : [now])); }
+    };
+    process.env.TZ = 'America/New_York';
+    const view = page('collection-set');
+    assert.equal(view.data.today, '2025-12-31');
+    now = '2026-01-01T05:05:00Z';
+    view.onShow();
+    assert.equal(view.data.today, '2026-01-01');
+    process.env.TZ = 'Asia/Shanghai';
+    now = '2025-12-31T17:30:00Z';
+    assert.equal(page('collection-set').data.today, '2026-01-01');
+  } finally {
+    global.Date = NativeDate;
+    if (previous === undefined) delete process.env.TZ;
+    else process.env.TZ = previous;
+  }
+});
+
+test('压缩失败或返回原路径时只允许保存不超过 5 MB 的原图', async () => {
+  for (const compress of [o => o.fail({ errMsg: 'compressImage:fail' }), o => o.success({ tempFilePath: o.src }), undefined]) {
+    const h = harness();
+    h.wx.compressImage = compress;
+    h.mediaFiles[0].size = 18 * 1024 * 1024;
+    const view = detail();
+    await view.addPhoto();
+    assert.match(view.data.error, /压缩.*5 MB/);
+    assert.equal(h.saveCount, 0);
+    h.mediaFiles[0].size = 5 * 1024 * 1024;
+    await view.addPhoto();
+    assert.deepEqual(h.savedTempPaths, [h.mediaFiles[0].tempFilePath]);
+    assert.equal(view.data.error, '');
+  }
+});
+
+test('按实际压缩文件大小把关，空间不足、授权拒绝和取消选择分别处理', async () => {
+  const h = harness(), view = detail();
+  h.mediaFiles[0].size = 18 * 1024 * 1024;
+  let compressedSize = 6 * 1024 * 1024;
+  h.fs.stat = options => {
+    assert.match(options.path, /^compressed:/);
+    options.success({ stats: { size: compressedSize } });
+  };
+  await view.addPhoto();
+  assert.match(view.data.error, /5 MB/);
+  assert.equal(h.saveCount, 0);
+  compressedSize = 4000;
+  h.fs.saveFile = o => o.fail({ errMsg: 'saveFile:fail the maximum size of the file storage limit is exceeded' });
+  await view.addPhoto();
+  assert.match(view.data.error, /空间不足/);
+  assert.doesNotMatch(view.data.error, /授权/);
+  h.wx.chooseMedia = o => o.fail({ errMsg: 'chooseMedia:fail cancel' });
+  await view.addPhoto();
+  assert.equal(view.data.error, '');
+  h.wx.requirePrivacyAuthorize = o => o.fail({ errMsg: 'requirePrivacyAuthorize:fail privacy permission is not authorized' });
+  await view.addPhoto();
+  assert.match(view.data.error, /授权/);
+  assert.equal(view.data.photoBusy, false);
+  assert.deepEqual(view.data.photos, []);
+});
+
 test('照片先转为持久路径，保存收藏后退出不删除仍引用的文件', async () => {
   const h = harness();
   const view = detail();

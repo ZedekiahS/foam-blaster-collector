@@ -29,6 +29,19 @@ function withLocalCover(gallery,src) {
   return src?[{src,displaySrc:src,thumbSrc:src,localCover:true},...gallery]:gallery;
 }
 
+// A request can outlive its detail page. Only a newer successful write supersedes it.
+function beginReviewWrite(modelId) {
+  const app=getApp();
+  if(!app.reviewWrites)app.reviewWrites=new Map();
+  const state=app.reviewWrites.get(modelId)||{issued:0,applied:0};
+  app.reviewWrites.set(modelId,state);
+  const number=++state.issued;
+  return ()=>{
+    if(number<state.applied)throw new Error('评价已在其他页面更新，请重新加载。');
+    state.applied=number;
+  };
+}
+
 Page({
   data:{model:null,selectedVariant:null,quantity:'1',note:'',photos:[],coverPhoto:'',itemId:null,score:8,reviewText:'',review:null,error:'',storageError:'',wanted:false,photoBusy:false,canWrite:false,activeTab:'info',specsExpanded:false,formFocused:false,units:[],detailFacts:[],variantNotes:[],hasDetails:false,missingDetailCopy:'',overview:'',gallery:[],galleryFailed:false,imageLoading:false,coverPreviewReady:false,activeImage:null,activeImageIndex:0,publicAverage:null,publicCount:0,publicComments:[],publicState:'loading',publicMine:null,publishing:false,removing:false},
   onLoad(options){
@@ -70,28 +83,37 @@ Page({
     wx.setNavigationBarTitle({title:model.name});
     share.enable();
     this.savedItem=this.itemDraft();
+    this.savedScore=this.data.score;
+    this.savedReviewText='';
     this.refreshLocalReview();
     this.loadPublicReviews();
   },
   onShareAppMessage(){return share.detail(this.model);},
   onShareTimeline(){return share.detailTimeline(this.model);},
   onUnload(){this.unloaded=true;if(this.pendingPhotos&&this.pendingPhotos.length)photos.removeUnreferenced(this.pendingPhotos,ui.state());},
-  refreshLocalReview(resetDraft){
+  refreshLocalReview(){
     const variant=this.data.selectedVariant;
     const snapshot=ui.state();
     const review=variant?snapshot.reviews.find(r=>r.variantId===variant.id):null;
     const displayReview=review?Object.assign({},review,{history:review.history.map((h,index)=>Object.assign({},h,{key:review.id+'-'+index,date:ui.dateText(h.at)}))}):null;
-    const update={wanted:!!(variant&&snapshot.wanted.includes(variant.id)),review:displayReview};
-    this.savedScore=review?review.currentScore:8;
-    if(resetDraft!==false)Object.assign(update,{score:this.savedScore,reviewText:''});
-    this.setData(update);
+    this.setData({wanted:!!(variant&&snapshot.wanted.includes(variant.id)),review:displayReview});
     this.draftChanged();
   },
-  applyPublic(result){
+  applyPublic(result,fillEditor=false){
     if(this.unloaded)return;
     // A successful save or deletion supersedes any pending list response.
     this.publicListRequest=null;
-    this.setData({publicMine:result.mine||null,publicAverage:result.average,publicCount:result.count,publicComments:(result.comments||[]).map(comment=>Object.assign({},comment,{date:comment.date?ui.dateText(comment.date):''})),publicState:result.available===false?'unavailable':'ready'});
+    const update={publicMine:result.mine||null,publicAverage:result.average,publicCount:result.count,publicComments:(result.comments||[]).map(comment=>Object.assign({},comment,{date:comment.date?ui.dateText(comment.date):''})),publicState:result.available===false?'unavailable':'ready'};
+    if(fillEditor&&update.publicState==='ready'){
+      const score=result.mine?result.mine.score:8;
+      const text=result.mine?result.mine.text:'';
+      if(this.data.score===this.savedScore)update.score=score;
+      if(this.data.reviewText===this.savedReviewText)update.reviewText=text;
+      this.savedScore=score;
+      this.savedReviewText=text;
+    }
+    this.setData(update);
+    this.draftChanged();
   },
   loadPublicReviews(){
     const request={};
@@ -100,7 +122,7 @@ Page({
     if(!service){this.setData({publicState:'unavailable'});return Promise.resolve();}
     this.setData({publicState:'loading'});
     return service.list(this.model.id).then(result=>{
-      if(request===this.publicListRequest)this.applyPublic(result);
+      if(request===this.publicListRequest)this.applyPublic(result,true);
     },()=>{
       if(!this.unloaded&&request===this.publicListRequest)this.setData({publicState:'error'});
     });
@@ -119,7 +141,7 @@ Page({
     if(this.data.activeTab==='collection'){this.saveItem();return;}
     this.setData({activeTab:'collection',formFocused:false},()=>{if(typeof wx.pageScrollTo==='function')wx.pageScrollTo({selector:'#detail-tabs',duration:200});});
   },
-  draftChanged(){ui.guardLeave(this,this.itemDraft()!==this.savedItem||!!this.data.reviewText.trim()||this.data.score!==this.savedScore);},
+  draftChanged(){ui.guardLeave(this,this.itemDraft()!==this.savedItem||this.data.reviewText.trim()!==this.savedReviewText||this.data.score!==this.savedScore);},
   itemDraft(){const {quantity,note,photos,coverPhoto}=this.data;return JSON.stringify([quantity,note,photos,coverPhoto]);},
   formFocus(){this.setData({formFocused:true});},
   formBlur(){this.setData({formFocused:false});},
@@ -128,9 +150,15 @@ Page({
   saveItem(){
     ui.run(this,()=>{
       if(!getApp().store)throw new Error('收藏暂时无法保存，请稍后重试。');
-      const previous=getApp().store.snapshot().items.find(i=>i.id===this.data.itemId);
+      const items=getApp().store.snapshot().items;
+      let previous=items.find(i=>i.id===this.data.itemId);
+      if(!this.data.itemId&&this.data.selectedVariant){
+        // A publish started on another page may have just added the default item.
+        previous=items.find(i=>i.modelId===this.model.id&&i.variantId===this.data.selectedVariant.id);
+        if(previous&&(previous.note||previous.photos.length||previous.quantity!==1))throw new Error('收藏已在其他页面更新，请重新打开后编辑。');
+      }
       const cleanup=(previous?previous.photos:[]).concat(this.pendingPhotos);
-      const item=getApp().store.saveItem({id:this.data.itemId||undefined,modelId:this.model.id,variantId:previous?previous.variantId:(this.data.selectedVariant?this.data.selectedVariant.id:null),quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos,coverPhoto:this.data.coverPhoto});
+      const item=getApp().store.saveItem({id:previous?previous.id:this.data.itemId||undefined,modelId:this.model.id,variantId:previous?previous.variantId:(this.data.selectedVariant?this.data.selectedVariant.id:null),quantity:Number(this.data.quantity),note:this.data.note,photos:this.data.photos,coverPhoto:this.data.coverPhoto});
       photos.removeUnreferenced(cleanup,getApp().store.snapshot());
       this.pendingPhotos=[];
       this.setData({itemId:item.id});
@@ -146,7 +174,7 @@ Page({
     ui.run(this,()=>{
       if(!this.data.selectedVariant)throw new Error('这款暂时无法加入想收。');
       if(!getApp().store)throw new Error('想收清单暂时无法保存。');
-      getApp().store.toggleWanted(this.data.selectedVariant.id);this.refreshLocalReview(false);
+      getApp().store.toggleWanted(this.data.selectedVariant.id);this.refreshLocalReview();
     });
   },
   async saveReview(){
@@ -161,10 +189,12 @@ Page({
       const variantId=this.data.selectedVariant.id;
       const score=this.data.score;
       if(!this.publishedDraft || this.publishedDraft.score!==score || this.publishedDraft.text!==text){
+        const accept=beginReviewWrite(this.model.id);
         const result=await getApp().publicReviews.save({modelId:this.model.id,score,text});
-        this.publishedDraft={score,text};
+        accept();
+        this.publishedDraft={score,text,accept};
         this.applyPublic(result);
-      }
+      }else this.publishedDraft.accept();
       try {
         store.saveReview({modelId:this.model.id,variantId,score,text,published:true}, true);
       } catch (error) {
@@ -173,8 +203,10 @@ Page({
       this.publishedDraft=null;
       if(this.unloaded)return;
       const owned=store.snapshot().items.find(item=>item.modelId===this.model.id&&item.variantId===variantId);
-      this.setData({itemId:this.data.itemId||(owned&&owned.id)||null,reviewText:''});
-      this.refreshLocalReview(false);
+      this.savedScore=score;
+      this.savedReviewText='';
+      this.setData({itemId:this.data.itemId||(owned&&owned.id)||null,score,reviewText:''});
+      this.refreshLocalReview();
       wx.showToast({title:'评分与体验已发布',icon:'success'});
     }catch(error){if(!this.unloaded)this.setData({error:error.message||'发布失败，请稍后重试。'});}
     finally{if(!this.unloaded)this.setData({publishing:false});}
@@ -185,14 +217,16 @@ Page({
       if(!result.confirm||this.unloaded||this.data.publishing||this.data.removing||!this.data.publicMine)return;
       this.setData({removing:true,error:''});
       try{
-        this.applyPublic(await getApp().publicReviews.remove({modelId:this.model.id}));
+        const accept=beginReviewWrite(this.model.id);
+        const removed=await getApp().publicReviews.remove({modelId:this.model.id});
+        accept();
+        this.applyPublic(removed,true);
         this.publishedDraft=null;
         const store=getApp().store;
         try{store.removePublishedReviews(this.model.id);}
         catch(error){throw new Error('评价已不再公开，但本机公开评价副本清理失败。');}
         if(this.unloaded)return;
-        this.refreshLocalReview(false);
-        this.setData({score:this.savedScore});this.draftChanged();
+        this.refreshLocalReview();
         wx.showToast({title:'评价已删除',icon:'none'});
       }catch(error){if(!this.unloaded)this.setData({error:error.message||'评价删除失败，请稍后重试。'});}
       finally{if(!this.unloaded)this.setData({removing:false});}
@@ -206,7 +240,7 @@ Page({
       const paths=await photos.chooseSavedPhotos(6-this.data.photos.length);
       if(this.unloaded){photos.removeUnreferenced(paths,ui.state());return;}
       this.pendingPhotos.push(...paths);this.setData({photos:this.data.photos.concat(paths)});this.draftChanged();
-    }catch(error){const message=error.errMsg||error.message||'';if(!this.unloaded&&!/cancel/i.test(message))this.setData({error:'照片未添加。请检查微信照片授权。'+message});}
+    }catch(error){if(!this.unloaded)this.setData({error:photos.photoError(error)});}
     finally{if(!this.unloaded)this.setData({photoBusy:false});}
   },
   toggleCover(e){

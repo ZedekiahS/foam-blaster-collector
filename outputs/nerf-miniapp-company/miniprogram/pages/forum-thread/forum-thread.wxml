@@ -1,7 +1,7 @@
 <view class="page thread-page">
   <view wx:if="{{loading && !post}}" class="card empty">正在加载主题…</view>
   <view wx:elif="{{loadError && !retryOlder}}" class="card state-message">
-    <text>{{loadError}}</text><button wx:if="{{id}}" class="text-button" bindtap="retryLoad">重新加载</button>
+    <text>{{loadError}}</text><button wx:if="{{id && !removed}}" class="text-button" bindtap="retryLoad">重新加载</button>
   </view>
   <view wx:if="{{error}}" class="error">{{error}}</view>
   <block wx:if="{{post}}">

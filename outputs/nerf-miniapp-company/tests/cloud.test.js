@@ -259,6 +259,83 @@ function withAdmin(openid, fn) {
   });
 }
 
+test('同一读者举报改写后的评价，旧管理页不能移除新评价或关闭新举报', async () => {
+  const h = cloudHarness();
+  await withAdmin('moderator', async () => {
+    const save = { action: 'save', modelId: 'nerf-x', score: 6, text: '原评价' };
+    await h.review(save);
+    const report = { action: 'report', targetId: h.rows('reviews')[0]._id, reason: '内容不当' };
+    h.openid = 'reader';
+    await h.review(report);
+    h.openid = 'moderator';
+    const old = (await h.call({ action: 'moderationList' })).reports[0];
+    const decision = { action: 'moderate', targetType: 'review', reportId: old.id, decision: 'remove' };
+    h.openid = 'test-user';
+    await h.review({ ...save, text: '新评价' });
+    h.openid = 'reader';
+    await h.review(report);
+    h.openid = 'moderator';
+    assert.match((await h.call(decision)).error, /已更新/);
+    assert.equal(h.rows('reviews')[0].status, 'published');
+    const pending = (await h.call({ action: 'moderationList' })).reports;
+    assert.equal(pending.find(row => row.id === old.id).outdated, true);
+    const current = pending.find(row => row.targetText === '新评价');
+    assert.notEqual(current.id, old.id);
+    assert.equal(current.outdated, false);
+    const result = await h.call({ ...decision, decision: 'dismiss' });
+    assert.deepEqual(result.reports.map(row => row.id), [current.id]);
+    assert.match((await h.call(decision)).error, /已处理/);
+    assert.deepEqual((await h.call({ ...decision, reportId: current.id })).reports, []);
+    assert.equal(h.rows('reviews')[0].status, 'removed');
+  });
+});
+
+test('相同文字删后重发和其他读者举报时，旧举报只可结案，不可移除新版本', async () => {
+  const h = cloudHarness();
+  await withAdmin('moderator', async () => {
+    const save = { action: 'save', modelId: 'nerf-x', score: 6, text: '体验相同' };
+    await h.review(save);
+    const report = { action: 'report', targetId: h.rows('reviews')[0]._id, reason: '内容不当' };
+    h.openid = 'reader';
+    await h.review(report);
+    const oldId = h.rows('review_reports')[0]._id;
+    h.openid = 'test-user';
+    await h.review({ action: 'delete', modelId: save.modelId });
+    await h.review(save);
+    for (const reader of ['reader', 'other-reader', 'reader']) {
+      h.openid = reader;
+      await h.review(report);
+    }
+    h.openid = 'moderator';
+    const result = await h.call({ action: 'moderate', targetType: 'review', reportId: oldId, decision: 'remove' });
+    assert.match(result.error, /已更新/);
+    assert.equal(h.rows('reviews')[0].status, 'published');
+    const { reports } = await h.call({ action: 'moderationList' });
+    assert.equal(reports.length, 3);
+    assert.equal(reports.filter(row => !row.outdated).length, 2);
+  });
+});
+
+test('没有版本号的历史举报不能用旧请求下架评价，已有评价可重新提报并正常审核', async () => {
+  const h = cloudHarness();
+  await withAdmin('moderator', async () => {
+    const targetId = 'c'.repeat(64);
+    h.seed('reviews', [{ _id: targetId, status: 'published', text: '历史评价' }]);
+    h.seed('review_reports', [{ _id: 'legacy', targetId, status: 'pending', reportedText: '历史评价' }]);
+    h.openid = 'moderator';
+    const old = { action: 'moderate', targetType: 'review', reportId: 'legacy', decision: 'remove' };
+    assert.match((await h.call(old)).error, /已更新/);
+    assert.equal(h.rows('reviews')[0].status, 'published');
+    h.openid = 'reader';
+    await h.review({ action: 'report', targetId, reason: '内容不当' });
+    h.openid = 'moderator';
+    const { reports } = await h.call({ ...old, decision: 'dismiss' });
+    assert.equal(reports.length, 1);
+    await h.call({ ...old, reportId: reports[0].id });
+    assert.equal(h.rows('reviews')[0].status, 'removed');
+  });
+});
+
 test('被管理员移除的型号评价不能由作者重新发布', async () => {
   const h = cloudHarness();
   const reviewId = require('node:crypto').createHash('sha256').update('review:' + h.openid + ':nerf-x:base').digest('hex');
@@ -297,8 +374,14 @@ test('已处理的举报不会被同一用户重新打开，不存在的内容�
     assert.equal(h.rows('review_reports')[0].status, 'dismissed');
     h.rows('reviews')[0].text = '改写后的评价';
     await h.review(reportReview);
-    assert.equal(h.rows('review_reports')[0].status, 'pending');
-    assert.equal(h.rows('review_reports')[0].reportedText, '改写后的评价');
+    const reports = h.rows('review_reports');
+    assert.equal(reports.length, 2);
+    const old = reports.find(row => row._id === reviewReport._id);
+    assert.equal(old.status, 'dismissed');
+    assert.equal(old.reportedText, '原评价');
+    const current = reports.find(row => row._id !== reviewReport._id);
+    assert.equal(current.status, 'pending');
+    assert.equal(current.reportedText, '改写后的评价');
   });
 });
 

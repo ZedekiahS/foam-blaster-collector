@@ -10,9 +10,10 @@
       <view wx:if="{{item.targetTitle}}" class="report-title">{{item.targetTitle}}</view>
       <view class="report-text">{{item.targetText}}</view>
       <view class="report-reason"><text class="reason-label">举报原因</text>{{item.reason}}</view>
+      <view wx:if="{{item.outdated}}" class="handling-note">评价已更新或无法确认版本，仅可关闭这条举报。</view>
       <view class="report-actions">
-        <button class="keep" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="dismiss" disabled="{{!!handling || loading}}" bindtap="decide">保留内容</button>
-        <button class="remove" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="remove" disabled="{{!!handling || loading}}" bindtap="decide">移除内容</button>
+        <button class="keep" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="dismiss" disabled="{{!!handling || loading}}" bindtap="decide">{{item.outdated ? '关闭旧举报' : '保留内容'}}</button>
+        <button wx:if="{{!item.outdated}}" class="remove" data-id="{{item.id}}" data-type="{{item.targetType}}" data-decision="remove" disabled="{{!!handling || loading}}" bindtap="decide">移除内容</button>
       </view>
       <view wx:if="{{handling === item.id}}" class="handling-note">正在处理…</view>
     </view>

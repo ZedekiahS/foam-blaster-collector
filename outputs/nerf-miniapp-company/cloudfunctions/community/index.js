@@ -224,6 +224,10 @@ async function report(event, openid) {
   return { ok: true };
 }
 
+function outdatedReview(report, target) {
+  return !target || report.revision !== (target.revision || 'legacy') || report.reportedText !== target.text;
+}
+
 async function moderationList(openid) {
   if (!isAdmin(openid)) fail('无权访问内容管理。');
   const pending = collection => collection.where({ status: 'pending' }).orderBy('createdAt', 'asc').limit(100).get();
@@ -232,7 +236,9 @@ async function moderationList(openid) {
   const rows = await Promise.all(all.map(async row => {
     const collection = row.targetType === 'review' ? db.collection('reviews') : row.targetType === 'reply' ? replies : posts;
     const { data: target } = await collection.doc(row.targetId).get();
-    return { id: row._id, targetId: row.targetId, targetType: row.targetType, reason: row.reason, status: row.status, date: dateText(row.createdAt), targetTitle: target && target.title || '', targetText: row.reportedText || (target && target.text) || '内容已不存在' };
+    const isReview = row.targetType === 'review';
+    const targetText = isReview ? row.reportedText || '未记录举报时的评价内容' : (target && target.text) || '内容已不存在';
+    return { id: row._id, targetId: row.targetId, targetType: row.targetType, reason: row.reason, status: row.status, date: dateText(row.createdAt), targetTitle: target && target.title || '', targetText, outdated: isReview && outdatedReview(row, target) };
   }));
   return { available: true, reports: rows };
 }
@@ -252,7 +258,7 @@ async function moderate(event, openid) {
       const targetRef = transaction.collection(isReview ? 'reviews' : isReply ? 'community_replies' : 'community_posts').doc(report.targetId);
       const { data: target } = await targetRef.get();
       if (!target) fail('未能确认被举报内容的状态。');
-      if (isReview && report.reportedText !== undefined && report.reportedText !== target.text) fail('评价已更新，请保留当前内容并处理旧举报。');
+      if (isReview && outdatedReview(report, target)) fail('评价已更新或无法确认版本，请刷新后关闭旧举报。');
       // An author can delete a reported review and post it again, so removal also covers a deleted one.
       if (target.status === 'published' || (isReview && target.status === 'deleted')) {
         await targetRef.update({ data: { status: 'removed', removedAt: db.serverDate(), removedBy: openid } });

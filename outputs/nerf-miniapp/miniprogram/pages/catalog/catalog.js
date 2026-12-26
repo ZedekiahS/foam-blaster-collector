@@ -193,7 +193,13 @@ Page({
   allSeries() { this.limit = PAGE_SIZE; this.seriesLimit = SERIES_PAGE_SIZE; this.setData({ activeSeries: '', activeSeriesLabel: '' }); this.refresh(); },
   more() { if (this.data.focused) this.limit += PAGE_SIZE; else this.seriesLimit += SERIES_PAGE_SIZE; this.refresh(true); },
   onReachBottom() { if (this.data.hasMore) this.more(); },
-  open(e) { wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(e.currentTarget.dataset.id) }); },
+  open(e) {
+    const id = e.currentTarget.dataset.id;
+    const model = this.currentMatched.find(entry => entry.id === id);
+    if (!model) return;
+    const variant = catalog.detailVariant(model, this.data.filters, this.data.query, ui.state());
+    wx.navigateTo({ url: '/pages/detail/detail?id=' + encodeURIComponent(id) + (variant ? '&variant=' + encodeURIComponent(variant) : '') });
+  },
   retryImages() {
     if (!this.data.hasImageErrors) return;
     const changes = { hasImageErrors: false };

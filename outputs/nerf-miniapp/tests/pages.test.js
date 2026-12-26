@@ -826,6 +826,57 @@ test('系列展开按钮绑定实际传给模板的可见数量', () => {
   assert.equal(view.data.resultCount, group.count);
 });
 
+function openCatalogDetail(h, list, id) {
+  list.open(dataset({ id }));
+  return page('detail', Object.fromEntries(new URL(h.navigation, 'https://example.invalid').searchParams));
+}
+
+test('图鉴灰扳机筛选：想收、新增与编辑均命中灰扳机，不覆盖橙扳机', () => {
+  const h = harness();
+  const list = page('catalog', { brand: 'nerf' });
+  const filters = page('filters', { brand: 'nerf' });
+  filters.choose(dataset({ key: 'trigger', value: 'grey' }));
+  filters.apply();
+  list.onShow();
+  assert.deepEqual(list.currentMatched.map(model => model.id), ['retaliator']);
+  const first = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(first.data.selectedVariant.id, 'retaliator-au');
+  first.toggleWanted();
+  assert.deepEqual(h.app.store.snapshot().wanted, ['retaliator-au']);
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'retaliator-us', quantity: 1, note: '橙' });
+  const second = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(second.data.itemId, null);
+  second.input(event('note', '灰'));
+  second.saveItem();
+  list.quick(dataset({ key: 'collection', value: 'owned' }));
+  assert.equal(list.data.resultCount, 1);
+  const edit = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(edit.data.note, '灰');
+  edit.input(event('quantity', '2'));
+  edit.saveItem();
+  assert.deepEqual(h.app.store.snapshot().items.map(i => [i.variantId, i.note, i.quantity]),
+    [['retaliator-us', '橙', 1], ['retaliator-au', '灰', 2]]);
+  list.clear();
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.note, '橙');
+});
+
+test('图鉴按地区、搜索词和想收定位匹配版本，多个结果时保留已拥有的匹配项', () => {
+  const h = harness();
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'retaliator-us', quantity: 1 });
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'nerf-version-28568', quantity: 2 });
+  h.app.store.toggleWanted('retaliator-au');
+  const list = page('catalog', { brand: 'nerf' });
+  list.quick(dataset({ key: 'region', value: 'AU' }));
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'nerf-version-28568');
+  list.updateQuery('98696');
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'nerf-version-28568');
+  list.updateQuery('灰扳机');
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'retaliator-au');
+  list.clear();
+  list.quick(dataset({ key: 'collection', value: 'wanted' }));
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.wanted, true);
+});
+
 test('从想收的版本进入详情不会改动同型号的其他版本', () => {
   const h = harness();
   const multi = models.find(model => model.variants.length > 1);

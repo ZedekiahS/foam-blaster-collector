@@ -288,16 +288,26 @@ function createStore(storageAdapter, catalogModels) {
       review.currentScore = input.score;
       review.text = text;
       review.updatedAt = at;
-      review.history.push({ score: input.score, text: text, at: at });
+      const entry = { score: input.score, text: text, at: at };
+      if (input.published === true) entry.published = true;
+      review.history.push(entry);
       return review;
     });
   }
 
-  function removeReview(id) {
-    requireValue(validId(id), '评分记录 ID 无效。');
-    if (!state.reviews.some(function (review) { return review.id === id; })) return false;
+  // A model has one public review, but each version can have a private history.
+  // Old records have no provenance. Never infer publication from identical text or scores.
+  function privateReview(review) {
+    const history = review.history.filter(entry => entry.published !== true);
+    const latest = history[history.length - 1];
+    return latest && Object.assign({}, review, { history, currentScore: latest.score, text: latest.text, updatedAt: latest.at });
+  }
+
+  function removePublishedReviews(modelId) {
+    requireValue(catalog.models.has(modelId), '型号不存在。');
+    if (!state.reviews.some(review => review.modelId === modelId && review.history.some(entry => entry.published === true))) return false;
     return change(function (next) {
-      next.reviews = next.reviews.filter(function (review) { return review.id !== id; });
+      next.reviews = next.reviews.map(review => review.modelId === modelId ? privateReview(review) : review).filter(Boolean);
       return true;
     });
   }
@@ -398,7 +408,7 @@ function createStore(storageAdapter, catalogModels) {
     });
   }
 
-  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, removeReview: removeReview, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup: restoreBackup };
+  return { snapshot: function () { return copy(state); }, saveItem: saveItem, removeItem: removeItem, toggleWanted: toggleWanted, saveCollectionSet: saveCollectionSet, removeCollectionSet: removeCollectionSet, saveReview: saveReview, removePublishedReviews, addReply: addReply, stats: stats, exportBackup: exportBackup, inspectBackup: inspectBackup, restoreBackup: restoreBackup };
 }
 
 // Aggregate one variant only. A later current record replaces the same user's old vote.

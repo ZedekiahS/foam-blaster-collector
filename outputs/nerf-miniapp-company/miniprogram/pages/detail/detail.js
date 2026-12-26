@@ -166,7 +166,7 @@ Page({
         this.applyPublic(result);
       }
       try {
-        store.saveReview({modelId:this.model.id,variantId,score,text}, true);
+        store.saveReview({modelId:this.model.id,variantId,score,text,published:true}, true);
       } catch (error) {
         throw new Error('评分已公开，本机记录保存失败。请重试保存。');
       }
@@ -180,17 +180,16 @@ Page({
     finally{if(!this.unloaded)this.setData({publishing:false});}
   },
   removeReview(){
-    if(this.data.publishing||this.data.removing)return;
-    wx.showModal({title:'删除我的评价？',content:'评分和体验不再公开显示，收藏记录会保留。',confirmText:'确认删除',confirmColor:'#ab2424',success:async result=>{
-      if(!result.confirm||this.data.removing)return;
+    if(!this.data.publicMine||this.data.publishing||this.data.removing)return;
+    wx.showModal({title:'删除我的评价？',content:'删除这款的公开评价和本机公开评价副本，保留私人评分和收藏。',confirmText:'确认删除',confirmColor:'#ab2424',success:async result=>{
+      if(!result.confirm||this.unloaded||this.data.publishing||this.data.removing||!this.data.publicMine)return;
       this.setData({removing:true,error:''});
       try{
         this.applyPublic(await getApp().publicReviews.remove({modelId:this.model.id}));
         this.publishedDraft=null;
         const store=getApp().store;
-        const own=store&&this.data.selectedVariant&&store.snapshot().reviews.find(entry=>entry.variantId===this.data.selectedVariant.id);
-        try{if(own)store.removeReview(own.id);}
-        catch(error){throw new Error('评价已不再公开，本机评分记录删除失败，请重试。');}
+        try{store.removePublishedReviews(this.model.id);}
+        catch(error){throw new Error('评价已不再公开，但本机公开评价副本清理失败。');}
         if(this.unloaded)return;
         this.refreshLocalReview(false);
         this.setData({score:this.savedScore});this.draftChanged();

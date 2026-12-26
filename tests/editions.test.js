@@ -4,6 +4,40 @@ const root=path.resolve(__dirname,'..');
 const personal=path.join(root,'outputs/nerf-miniapp');
 const company=path.join(root,'outputs/nerf-miniapp-company');
 
+test('个人版评分导入公司版后，删除同型号的公开评价不丢失私人评分和历史', async t => {
+  function localStore(edition) {
+    const { models } = require(path.join(edition, 'miniprogram/data/unified-catalog'));
+    const { createStore } = require(path.join(edition, 'miniprogram/core/store'));
+    return createStore({ get() {}, set() {} }, models);
+  }
+  const original = localStore(personal);
+  const modelId = 'retaliator', variantId = 'retaliator-au';
+  for (const score of [5, 2]) original.saveReview({ modelId, variantId, score }, true);
+  const store = localStore(company);
+  store.restoreBackup(JSON.stringify(original.exportBackup()), true);
+  const mine = { score: 7, text: '公开评价' };
+  let removed;
+  const app = { store, publicReviews: {
+    async list() { return { mine, count: 1, average: 7, comments: [] }; },
+    async remove(input) { removed = input.modelId; return { mine: null, count: 0, average: null, comments: [] }; }
+  } };
+  let page, modal;
+  global.getApp = () => app;
+  global.Page = definition => { page = { ...definition, setData(changes) { Object.assign(this.data, changes); } }; };
+  global.wx = { setNavigationBarTitle() {}, showToast() {}, showModal(options) { modal = options; } };
+  t.after(() => { delete global.getApp; delete global.Page; delete global.wx; });
+  require(path.join(company, 'miniprogram/pages/detail/detail'));
+  page.onLoad({ id: modelId, variant: variantId });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(page.data.publicMine.score, 7);
+  page.removeReview();
+  await modal.success({ confirm: true });
+  assert.equal(removed, modelId);
+  assert.equal(page.data.publicMine, null);
+  assert.deepEqual(store.snapshot().reviews, original.snapshot().reviews);
+  assert.deepEqual(store.snapshot().items, original.snapshot().items);
+});
+
 test('两版 Mega 系列去掉重复前缀，保留分支、扳机说明和系列筛选', () => {
   for (const edition of [personal, company]) {
     const { models, getModel } = require(path.join(edition, 'miniprogram/data/unified-catalog'));

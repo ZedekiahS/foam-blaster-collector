@@ -61,6 +61,22 @@ function filterBrandModels(models, brandId, filters, query, snapshot) {
   return result;
 }
 
+// Reuse the list's exact rules on the tapped model only, including region arrays,
+// unknown values and queries that match just one edition's product code.
+function detailVariant(model, filters, query, snapshot) {
+  const byVariant = filters.region || filters.trigger;
+  const wanted = filters.collection === 'wanted';
+  if (!byVariant && !wanted && !query) return '';
+  const items = collectionItems(snapshot, [model]);
+  const criteria = Object.assign({}, filters, { q: query });
+  const matches = model.variants.filter(variant =>
+    filterModels([Object.assign({}, model, { variants: [variant] })], criteria, items).length
+  ).map(variant => variant.id);
+  if (!byVariant && !wanted && matches.length === model.variants.length) return '';
+  const recorded = items.find(item => item.modelId === model.id && matches.includes(item.variantId) && (!wanted || item.wanted));
+  return recorded ? recorded.variantId : matches[0];
+}
+
 function groupBySeries(models) {
   const parents = new Map();
   models.forEach(model => {
@@ -87,4 +103,4 @@ function distinct(models, key) {
   return Array.from(new Set(models.map(model => model[key]).filter(value => value !== null && value !== undefined && value !== '')));
 }
 
-module.exports = { filterBrandModels, groupBySeries, hierarchy, distinct, collectionItems };
+module.exports = { filterBrandModels, detailVariant, groupBySeries, hierarchy, distinct, collectionItems };

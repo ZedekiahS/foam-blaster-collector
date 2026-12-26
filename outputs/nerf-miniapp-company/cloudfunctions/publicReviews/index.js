@@ -7,7 +7,6 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database({ throwOnNotFound: false });
 const reviews = db.collection('reviews');
 const ownerships = db.collection('ownerships');
-const reports = db.collection('review_reports');
 
 // Expected refusals carry a userFacing flag; main() returns their text so the client can show it.
 function fail(message) { const error = new Error(message); error.userFacing = true; throw error; }
@@ -60,13 +59,22 @@ async function report(targetId, reason, openid) {
   if (!/^[a-f0-9]{64}$/i.test(String(targetId || ''))) fail('举报对象无效。');
   const text = String(reason || '').trim();
   if (!text || text.length > 80) fail('请选择举报原因。');
-  const id = crypto.createHash('sha256').update('review-report:' + openid + ':' + targetId).digest('hex');
-  const { data: target } = await reviews.doc(targetId).get();
-  if (!target || target.status !== 'published') fail('评价不存在或已移除。');
-  // A report already filed against this wording stays as handled; only rewritten text opens a new one.
-  const { data: existing } = await reports.doc(id).get();
-  if (existing && existing.reportedText === target.text) return { ok: true };
-  await reports.doc(id).set({ data: { targetId, reportedText: target.text, reason: text, status: 'pending', createdAt: db.serverDate() } });
+  await db.runTransaction(async transaction => {
+    const { data: target } = await transaction.collection('reviews').doc(targetId).get();
+    if (!target || target.status !== 'published') fail('评价不存在或已移除。');
+    // An old admin page still holds the previous report ID. Never reuse it across publications.
+    const revision = target.revision || 'legacy';
+    const key = 'review-report:' + openid + ':' + targetId;
+    const reports = transaction.collection('review_reports');
+    if (!target.revision) {
+      const { data: prior } = await reports.doc(crypto.createHash('sha256').update(key).digest('hex')).get();
+      if (prior && prior.status !== 'pending' && prior.reportedText === target.text) return;
+    }
+    const ref = reports.doc(crypto.createHash('sha256').update(key + ':' + revision + ':' + target.text).digest('hex'));
+    const { data: existing } = await ref.get();
+    if (existing) return;
+    await ref.set({ data: { targetId, revision, reportedText: target.text, reason: text, status: 'pending', createdAt: db.serverDate() } });
+  });
   return { ok: true };
 }
 
@@ -107,7 +115,7 @@ async function dispatch(event) {
     if (prior && prior.data && prior.data.status === 'removed') fail('你对这款型号的评价已被管理员移除，不能重新发布。');
     const owned = await transaction.collection('ownerships').doc(ownershipId).get();
     await transaction.collection('reviews').doc(reviewId).set({ data: {
-      modelId, versionId: 'base', score, text, displayName: '匿名玩家', status: 'published',
+      modelId, versionId: 'base', revision: crypto.randomBytes(16).toString('hex'), score, text, displayName: '匿名玩家', status: 'published',
       createdAt: prior && prior.data && prior.data.createdAt ? prior.data.createdAt : db.serverDate(),
       updatedAt: db.serverDate()
     } });

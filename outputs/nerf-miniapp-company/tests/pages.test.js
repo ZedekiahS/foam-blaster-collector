@@ -1138,6 +1138,57 @@ test('系列展开按钮绑定实际传给模板的可见数量', () => {
   assert.equal(view.data.resultCount, group.count);
 });
 
+function openCatalogDetail(h, list, id) {
+  list.open(dataset({ id }));
+  return page('detail', Object.fromEntries(new URL(h.navigation, 'https://example.invalid').searchParams));
+}
+
+test('图鉴灰扳机筛选：想收、新增与编辑均命中灰扳机，不覆盖橙扳机', () => {
+  const h = harness();
+  const list = page('catalog', { brand: 'nerf' });
+  const filters = page('filters', { brand: 'nerf' });
+  filters.choose(dataset({ key: 'trigger', value: 'grey' }));
+  filters.apply();
+  list.onShow();
+  assert.deepEqual(list.currentMatched.map(model => model.id), ['retaliator']);
+  const first = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(first.data.selectedVariant.id, 'retaliator-au');
+  first.toggleWanted();
+  assert.deepEqual(h.app.store.snapshot().wanted, ['retaliator-au']);
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'retaliator-us', quantity: 1, note: '橙' });
+  const second = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(second.data.itemId, null);
+  second.input(event('note', '灰'));
+  second.saveItem();
+  list.quick(dataset({ key: 'collection', value: 'owned' }));
+  assert.equal(list.data.resultCount, 1);
+  const edit = openCatalogDetail(h, list, 'retaliator');
+  assert.equal(edit.data.note, '灰');
+  edit.input(event('quantity', '2'));
+  edit.saveItem();
+  assert.deepEqual(h.app.store.snapshot().items.map(i => [i.variantId, i.note, i.quantity]),
+    [['retaliator-us', '橙', 1], ['retaliator-au', '灰', 2]]);
+  list.clear();
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.note, '橙');
+});
+
+test('图鉴按地区、搜索词和想收定位匹配版本，多个结果时保留已拥有的匹配项', () => {
+  const h = harness();
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'retaliator-us', quantity: 1 });
+  h.app.store.saveItem({ modelId: 'retaliator', variantId: 'nerf-version-28568', quantity: 2 });
+  h.app.store.toggleWanted('retaliator-au');
+  const list = page('catalog', { brand: 'nerf' });
+  list.quick(dataset({ key: 'region', value: 'AU' }));
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'nerf-version-28568');
+  list.updateQuery('98696');
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'nerf-version-28568');
+  list.updateQuery('灰扳机');
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.selectedVariant.id, 'retaliator-au');
+  list.clear();
+  list.quick(dataset({ key: 'collection', value: 'wanted' }));
+  assert.equal(openCatalogDetail(h, list, 'retaliator').data.wanted, true);
+});
+
 test('从想收的版本进入详情不会改动同型号的其他版本', () => {
   const h = harness();
   const multi = models.find(model => model.variants.length > 1);
@@ -1389,6 +1440,48 @@ test('作者可以删除自己的公开评价，收藏记录保留，删除失�
   assert.deepEqual(h.app.store.snapshot().reviews, []);
   assert.equal(h.app.store.snapshot().items.length, 1);
   assert.equal(h.toasts.at(-1).title, '评价已删除');
+});
+
+test('旧版私人记录不提供撤下入口，发布后撤下仅移除该型号各版本的公开副本', async () => {
+  const h = harness();
+  const target = models.find(entry => entry.id === 'retaliator');
+  const [first, second] = target.variants;
+  const targetDetail = version => detail({ id: target.id, variant: version.id });
+  const store = h.app.store;
+  const privateRating = store.saveReview({ modelId: target.id, variantId: first.id, score: 2, text: '私人记录' });
+  store.addReply(privateRating.id, '私人补充');
+  store.saveReview({ modelId: target.id, variantId: first.id, score: 4 });
+  const original = store.snapshot().reviews;
+  const view = targetDetail(first);
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  await settle();
+  assert.equal(view.data.publicMine, null);
+  const remove = h.app.publicReviews.remove;
+  let calls = 0;
+  h.app.publicReviews.remove = input => { calls++; return remove(input); };
+  view.removeReview();
+  await settle();
+  assert.equal(calls, 0);
+  assert.deepEqual(store.snapshot().reviews, original);
+  h.app.publicReviews.remove = remove;
+  view.input(event('reviewText', '第一次公开评价'));
+  await view.saveReview();
+  const other = targetDetail(second);
+  await settle();
+  other.input(event('reviewText', '更新公开评价'));
+  await other.saveReview();
+  const unrelated = detail();
+  unrelated.input(event('reviewText', '另一型号'));
+  await unrelated.saveReview();
+  h.app.onLaunch();
+  const reopened = targetDetail(first);
+  await settle();
+  reopened.removeReview();
+  await settle();
+  assert.equal(h.cloudReviews.has(target.id), false);
+  const records = h.app.store.snapshot().reviews;
+  assert.deepEqual(records.filter(r => r.modelId === target.id), original);
+  assert.equal(records.find(r => r.modelId === model.id).text, '另一型号');
 });
 
 test('删除评价后，迟到的旧列表不能恢复已删除的评价和评分统计', async () => {

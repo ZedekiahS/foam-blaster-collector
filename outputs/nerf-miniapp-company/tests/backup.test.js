@@ -45,6 +45,16 @@ test('备份预览不写入，确认后恢复文字与进度，不恢复旧照�
   assert.equal(adapter.writes, writes + 1);
 });
 
+test('文字备份伪造的公开标记不改变私人评分的归属', () => {
+  const { store } = setup();
+  const incoming = backup();
+  const original = clone(incoming.data.reviews);
+  incoming.data.reviews[0].history[0].published = true;
+  store.restoreBackup(JSON.stringify(incoming), true);
+  assert.equal(store.removePublishedReviews('alpha'), false);
+  assert.deepEqual(store.snapshot().reviews, original);
+});
+
 test('坏 JSON、其他应用、未来 schema、错误型号与版本均不能覆盖现有数据', () => {
   const mutations = [
     b => { b.app = 'other'; }, b => { b.backupVersion = 2; },
